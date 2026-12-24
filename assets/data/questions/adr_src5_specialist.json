@@ -1,0 +1,832 @@
+[
+  {
+    "id": "ad2_001",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tanker & Uzmanlık (SRC 5)",
+    "question": "ADR'ye göre sabit akaryakıt ve kimyasal tankerlerinin periyodik (tam) muayenesi ve ara muayenesi en geç kaç yılda bir yapılmalıdır?",
+    "options": [
+      "Her yıl ara, 2 yılda bir periyodik",
+      "3 yılda bir ara muayene (sızdırmazlık/dış kontrol), 6 yılda bir periyodik (hidrolik basınç/tam) muayene",
+      "5 yılda bir ara, 10 yılda bir periyodik",
+      "Sadece ilk üretimde yapılır"
+    ],
+    "correctIndex": 1,
+    "explanation": "ADR sabit tankerler (tank-araçlar) en geç 3 yılda bir ara muayeneye, en geç 6 yılda bir de periyodik tam muayeneye tabi tutulur (portatif tank ve tank-konteynerlerde 2,5 / 5 yıldır).",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ad2_002",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tanker & Uzmanlık (SRC 5)",
+    "question": "ADR tank kodlarında (örneğin 'LGBF' veya 'L4BN') baştaki 'L' ve 'S' harfleri neyi ifade eder?",
+    "options": [
+      "L: Sıvı madde tankı · S: Katı (toz/granül) madde tankı",
+      "L: Büyük tank · S: Küçük tank",
+      "L: LPG tankı · S: Su tankı",
+      "Sadece üretici baş harfidir"
+    ],
+    "correctIndex": 0,
+    "explanation": "ADR Tank Kodlamasının 1. hanesi: L = Sıvı madde için tank, S = Katı (toz/granül) madde için tank. Örn. LGBF benzin/motorin taşımada sık kullanılan yerçekimi boşaltmalı sıvı tank kodudur.",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_003",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tanker & Uzmanlık (SRC 5)",
+    "question": "ADR tank kodlamasında (LGBF örneğinde) son harf olan 'F' neyi gösterir?",
+    "options": [
+      "Tankın fırınlı olduğunu",
+      "Tankın alev tutucu (alev kapanı) içeren havalandırma tertibatına sahip olduğunu",
+      "Sadece soğuk gıda taşıdığını",
+      "Sadece patlayıcı taşıdığını"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tank kodunun 4. hanesi güvenlik tertibatını belirtir: F = Alev kapanlı havalandırma, N = Alev kapansız emniyet valfi, H = Hava sızdırmaz (hermetik kapalı) tank.",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_004",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tanker & Uzmanlık (SRC 5)",
+    "question": "Akaryakıt tankerlerinde dolum sırasında buharın atmosfere kaçmasını önleyip depoya geri yönlendiren sisteme ne ad verilir?",
+    "options": [
+      "Buhar geri kazanım (Vapor Recovery / Alttan Dolum) sistemi",
+      "Egzoz freni",
+      "Diferansiyel kilidi",
+      "Klima sistemi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Alttan dolum ve buhar geri kazanım sistemi, benzin gibi uçucu yakıtların dolumunda patlayıcı buhar bulutu oluşmasını ve hava kirliliğini engeller.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_005",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tanker & Uzmanlık (SRC 5)",
+    "question": "Dalgakıran bölmesi bulunmayan ve kapasitesi 7.500 litreden büyük bir tank bölmesinde, sıvı yükün çalkalanma (sloshing) tehlikesini önlemek için dolum oranı hangi aralıkta BIRAKILMAMALIDIR?",
+    "options": [
+      "%20'den az",
+      "%20 ile %80 arasında (ya %20'nin altında ya da %80'in üzerinde doldurulmalıdır)",
+      "%85 ile %95 arasında",
+      "%90 üzerinde"
+    ],
+    "correctIndex": 1,
+    "explanation": "ADR 4.3.2.2.4 kuralına göre 7.500 litreden büyük dalgakıransız tank/bölmeler ya %20'den az ya da %80'den fazla doldurulur; %20-%80 arası en şiddetli çalkalanma ve devrilme bölgesidir!",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ad2_006",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tanker & Uzmanlık (SRC 5)",
+    "question": "Alttan boşaltmalı ADR tankerlerinde bir kaza anında dış boru kopsa bile tanktaki sıvının dökülmesini önleyen, tank gövdesinin içinde yer alan emniyet vanasına ne ad verilir?",
+    "options": ["Hava filtresi", "Dip valfi (iç kapatma tertibatı)", "Termostat", "Yağ pompası"],
+    "correctIndex": 1,
+    "explanation": "Dip valfi (iç stop vanası), seyir sırasında daima kapalı tutulur; dış boşaltma tesisatı çarpışmada kırılsa bile sıvının yola dökülmesini engeller.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_007",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "UN 1017 numarası ve '268' Kemler kodu hangi çok tehlikeli maddeyi gösterir?",
+    "options": ["Motorin", "Klor (Zehirli ve aşındırıcı gaz — 2: Gaz, 6: Zehirli, 8: Aşındırıcı)", "Sıvı azot", "Aseton"],
+    "correctIndex": 1,
+    "explanation": "UN 1017 Klor gazıdır. Kemler 268 = Gaz (2), Zehirli (6), Aşındırıcı (8). Solunması ölümcüldür, kaçış maskesi zorunludur.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ad2_008",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "UN 1005 numarası ve '268' Kemler kodu hangi yaygın endüstriyel gazı ifade eder?",
+    "options": ["Amonyak (Susuz)", "Oksijen", "Karbondioksit", "Helyum"],
+    "correctIndex": 0,
+    "explanation": "UN 1005 Susuz Amonyak (Sınıf 2.3 zehirli ve aşındırıcı gaz); soğutma ve gübre sanayinde sık taşınır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_009",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "UN 1830 numarası ve '80' Kemler kodu hangi tehlikeli maddeye aittir?",
+    "options": ["Benzin", "Sülfürik Asit (Aşındırıcı madde)", "LPG", "Sıvı oksijen"],
+    "correctIndex": 1,
+    "explanation": "UN 1830 Sülfürik Asit (%51'den fazla asit içeren), Sınıf 8 aşındırıcıdır (Kemler 80).",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_010",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "UN 1977 (Kemler '22') numarası hangi maddeyi ve '22' kodu neyi ifade eder?",
+    "options": [
+      "Alevlenir benzin",
+      "Soğutulmuş sıvılaştırılmış Azot (22 = derin soğutulmuş/kriyojenik, boğucu gaz)",
+      "Patlayıcı dinamit",
+      "Radyoaktif uranyum"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kemler kodunda '22' derin soğutulmuş (kriyojenik) sıvılaştırılmış gazı gösterir; ciltle temasında ağır soğuk yanığı (donma) ve kapalı alanda oksijensiz boğulma riski taşır.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ad2_011",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "UN 3480 ve UN 3481 numaraları günümüzde taşımacılığı hızla artan hangi Sınıf 9 tehlikeli maddeyi tanımlar?",
+    "options": [
+      "Sıvı klor",
+      "Lityum İyon Piller / Bataryalar",
+      "Motorin",
+      "Tıbbi şırınga"
+    ],
+    "correctIndex": 1,
+    "explanation": "UN 3480 (tek başına lityum iyon piller) ve UN 3481 (ekipman içi/yanı lityum iyon piller) Sınıf 9 tehlikeli maddelerdir; kısa devre ve termal kaçak yangını riski taşırlar.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_012",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "UN 3291 numarası hangi Sınıf 6.2 tehlikeli maddeyi ifade eder?",
+    "options": [
+      "Tıbbi / Klinik Atık (Bulaşıcı madde)",
+      "Boya inceltici",
+      "LPG",
+      "Akü asidi"
+    ],
+    "correctIndex": 0,
+    "explanation": "UN 3291 hastane ve sağlık kuruluşlarından çıkan bulaşıcı tıbbi atıkları (Sınıf 6.2) ifade eder.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_013",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "UN 1072 (Kemler '25') numarası hangi gazı ve '5' rakamı hangi ikincil tehlikeyi belirtir?",
+    "options": [
+      "Sıkıştırılmış Oksijen — 5: Yükseltgen (yangını şiddetle körükleyici)",
+      "Asetilen — 5: Patlayıcı",
+      "Helyum — 5: Radyoaktif",
+      "Propan — 5: Aşındırıcı"
+    ],
+    "correctIndex": 0,
+    "explanation": "UN 1072 sıkıştırılmış oksijendir. Oksijen kendi yanmaz ama yükseltgen (5) olduğu için yağ veya gresle temasında bile şiddetli patlamaya/yangına yol açar!",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ad2_014",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "UN 1223 numarası hangi Sınıf 3 akaryakıt maddesidir?",
+    "options": ["Benzin", "Gazyağı / Kerosen (Jet yakıtı)", "Motorin", "LPG"],
+    "correctIndex": 1,
+    "explanation": "UN 1202 = Motorin, UN 1203 = Benzin, UN 1223 = Gazyağı/Kerosen. Bu üç yakıt aynı çok bölmeli tankerde taşınırken özel turuncu levha istisnasına (5.3.2.1.3) tabidir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_015",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "UN 1263 numarası günlük karayolu taşımacılığında çok sık karşılaşılan hangi Sınıf 3 ürünü tanımlar?",
+    "options": ["Boya veya Boya ile ilgili malzeme (tiner vb.)", "Sülfürik asit", "Klor", "Radyoaktif izotop"],
+    "correctIndex": 0,
+    "explanation": "UN 1263 alevlenir boya ve boya incelticilerini (Sınıf 3) tanımlar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_016",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Patlayıcı & Radyoaktif (SRC 5)",
+    "question": "Sınıf 1 (Patlayıcı maddeler) kendi içinde 1.1'den 1.6'ya kadar 6 alt bölüme ayrılır. Bunlardan EN YÜKSEK tehlikeye (tüm yükün bir anda kütle halinde patlaması riskine) sahip olan hangisidir?",
+    "options": ["Alt Bölüm 1.1", "Alt Bölüm 1.4", "Alt Bölüm 1.5", "Alt Bölüm 1.6"],
+    "correctIndex": 0,
+    "explanation": "Alt Bölüm 1.1 kütle halinde patlama tehlikesi taşıyan en riskli patlayıcılardır. Alt Bölüm 1.4 ise belirgin bir patlama tehlikesi arz etmeyen en düşük riskli gruptur.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_017",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Patlayıcı & Radyoaktif (SRC 5)",
+    "question": "Sınıf 1 (Patlayıcı madde) taşıyan araçlar konvoy halinde veya art arda seyrederken iki patlayıcı yüklü araç arasında en az kaç metre güvenlik mesafesi bırakılmalıdır?",
+    "options": ["15 metre", "25 metre", "50 metre", "100 metre"],
+    "correctIndex": 2,
+    "explanation": "ADR 8.5 (S1) uyarınca patlayıcı taşıyan araçlar birbirlerini (ve karayolunda diğer araçları) en az 50 metre mesafeden takip etmelidir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_018",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Patlayıcı & Radyoaktif (SRC 5)",
+    "question": "ADR'de 'EX/II' ve 'EX/III' tipi onaylı araçlar hangi tehlike sınıfını taşımak için özel olarak üretilir?",
+    "options": ["Sınıf 1 (Patlayıcı maddeler ve nesneler)", "Sınıf 3 (Akaryakıt)", "Sınıf 7 (Radyoaktif)", "Sınıf 8 (Asitler)"],
+    "correctIndex": 0,
+    "explanation": "EX/II ve EX/III (kapalı/kıvılcım korumalı kasa ve elektrik tesisatlı) araçlar yalnızca Sınıf 1 patlayıcı taşımacılığına özeldir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_019",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Patlayıcı & Radyoaktif (SRC 5)",
+    "question": "Sınıf 7 (Radyoaktif madde) taşımacılığında 'Taşıma İndeksi (TI)' neyi ölçer?",
+    "options": [
+      "Ambalajın kilogram cinsinden ağırlığını",
+      "Ambalajın dış yüzeyinden 1 metre mesafedeki azami radyasyon düzeyini ifade eden ve araçta toplam radyasyon maruziyetini sınırlayan sayı",
+      "Kamyonun hızını",
+      "Taşıma ücretini"
+    ],
+    "correctIndex": 1,
+    "explanation": "Taşıma İndeksi (TI), ambalajdan 1 m uzaklıktaki radyasyon seviyesini (mSv/saat × 100) gösterir; münhasır olmayan kullanımda bir araçtaki toplam TI kural olarak 50'yi geçemez.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ad2_020",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Patlayıcı & Radyoaktif (SRC 5)",
+    "question": "Sınıf 7 (Radyoaktif madde) taşımacılığında 'Tip B' ambalajların 'Tip A' ambalajlara göre temel farkı nedir?",
+    "options": [
+      "Tip B ambalajlar yalnızca kağıttan yapılır",
+      "Tip B ambalajlar yüksek aktiviteli radyoaktif maddeler içindir; ağır kaza, 9 metreden düşme, 800°C yangın ve suya batma testlerine dayanacak şekilde tasarlanır",
+      "Tip B daha zayıftır",
+      "Fark yoktur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tip A normal taşıma şartlarına dayanır; Tip B ise ağır kaza ve yüksek sıcaklık yangınlarında dahi radyasyon sızıntısını önleyecek zırhlı kask/konteyner yapısındadır.",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_021",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR'ye göre 'TMGD' (Tehlikeli Madde Güvenlik Danışmanı) kimdir?",
+    "options": [
+      "Trafik polisi",
+      "Tehlikeli madde gönderen, dolduran, paketleyen, yükleyen, taşıyan veya boşaltan işletmelere ADR mevzuatı uyumunda danışmanlık yapan bakanlık sertifikalı uzman",
+      "Araç tamircisi",
+      "Gümrük memuru"
+    ],
+    "correctIndex": 1,
+    "explanation": "TMGD, işletmelerin ADR mevzuatına uygun çalışmasını denetler, yıllık faaliyet raporlarını hazırlar ve kaza raporlarını düzenler.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_022",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Tehlikeli madde taşıyan bir araçta sürücü kabini içinde taşınan yanıcı/zehirli numune veya ambalajın açılması hakkında ADR kuralı nedir?",
+    "options": [
+      "Sürücü merak ederse ambalajı açıp koklayabilir",
+      "Sürücü ve araç mürettebatı tehlikeli madde içeren hiçbir ambalajı KESİNLİKLE AÇAMAZ",
+      "Sadece açık havada açabilir",
+      "Sadece PG III olanları açabilir"
+    ],
+    "correctIndex": 1,
+    "explanation": "ADR 8.3.3'e göre sürücü veya yardımcı personel tehlikeli madde içeren bir ambalajı kesinlikle açamaz.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_023",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Tehlikeli madde taşıyan bir araçla (örneğin tüplü gaz aracı) seyahat ederken araçta 'ısıtmalı kabin ısıtıcısı' (Webasto / yanmalı kalorifer) kullanımına ilişkin kural nedir?",
+    "options": [
+      "Yükleme ve boşaltma sırasında mutlaka sonuna kadar açılmalıdır",
+      "Alevlenir madde/gaz yükleme ve boşaltma işlemleri sırasında yanmalı ısıtıcılar KESİNLİKLE KAPATILMALIDIR",
+      "Hiçbir kural yoktur",
+      "Sadece gece açılır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yanmalı ısıtıcıların egzoz ve yanma odası sıcaklığı buharı tutuşturabilir; dolum/boşaltım sırasında ve kapalı depolarda mutlaka kapatılır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_024",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Gaz silindirleri (tüpler — LPG, oksijen, asetilen vb.) taşıyan bir araçta en kritik yükleme ve havalandırma kuralı nedir?",
+    "options": [
+      "Tüpler tamamen havasız kapalı kasada serbestçe yuvarlanacak şekilde konur",
+      "Tüpler devrilmeyecek ve vanaları zarar görmeyecek şekilde dik veya korumalı sabitlenir, vana koruma kapakları takılır ve kasa mutlaka havalandırmalı (açık veya üst-alt menfezli) olur",
+      "Tüpler üst üste 10 sıra dizilir",
+      "Tüpler sürücü kabinine konur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gaz tüplerinin vanası kırılırsa tüp roket gibi fırlar; ayrıca sızan gaz kapalı kasada patlayıcı atmosfer oluşturur. Havalandırma ve sabitleme şarttır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_025",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "LPG (propan/bütan) ve benzin buharı havadan AĞIR mıdır yoksa HAFİF midir? Bu durum sızıntıda neye yol açar?",
+    "options": [
+      "Havadan hafiftir, hızla gökyüzüne uçar",
+      "Havadan AĞIRDIR; yere çöker, çukurlara, bodrumlara ve kanalizasyon/rögar giderlerine dolup uzak mesafede bile bir kıvılcımla patlayabilir",
+      "Hava ile aynı yoğunluktadır",
+      "Su gibi donar"
+    ],
+    "correctIndex": 1,
+    "explanation": "LPG ve benzin buharı havadan ağırdır; bu nedenle sızıntıda derhal rögar/kanalizasyon örtüleri kapatılır ve çukur bölgelere kesinlikle inilmez!",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ad2_026",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR'ye göre bir tehlikeli madde taşıma evrakında 'BOŞ AMBALAJ, 3' veya 'BOŞ TANK-ARAÇ, SON YÜK: UN 1203 BENZİN, 3, II, (D/E)' yazılması ne zaman gereklidir?",
+    "options": [
+      "Tanker tamamen yıkanıp gazdan arındırıldığında",
+      "Tanker veya ambalaj boşaltılmış ancak henüz temizlenmemiş ve gazdan arındırılmamış olarak geri dönerken",
+      "Hiçbir zaman gerekmez",
+      "Sadece yurt dışında gerekir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Boş ve temizlenmemiş tank/ambalajlar hâlâ ADR kapsamındadır; taşıma evrakında 'BOŞ TANK-ARAÇ, SON YÜK: ...' ibaresi yer almalıdır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_027",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Bir tehlikeli maddeyi ambalajlı olarak taşıyan araçta 'Yön Okları' (iki siyah/kırmızı yukarı ok) işareti hangi ambalajlarda bulunmak zorundadır?",
+    "options": [
+      "Sadece katı taş kolilerinde",
+      "İçinde sıvı tehlikeli madde bulunan kombine ambalajlarda, havalandırmalı kaplarda ve kriyojenik kaplarda (karşılıklı iki dikey yüzde)",
+      "Sadece boş kutularda",
+      "Sadece tanker gövdesinde"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sıvı içeren kombine ambalajların ters çevrilip akmasını önlemek için karşılıklı iki yan yüzüne yukarı yön okları basılır ve oklar mutlaka yukarı bakacak şekilde istiflenir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_028",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR'de 'Yüksek Sıcaklıktaki Madde' işareti (kırmızı çerçeveli beyaz üçgen içinde kırmızı termometre) hangi maddeler taşınırken araca/tanka takılır?",
+    "options": [
+      "Sıvı halde 100°C ve üzeri veya katı halde 240°C ve üzeri sıcaklıkta taşınan maddelerde (örneğin sıcak sıvı asfalt/bitüm, erimiş metal)",
+      "Sadece yaz aylarında tüm kamyonlarda",
+      "0°C altındaki soğuk yüklerde",
+      "Sadece gıda tankerlerinde"
+    ],
+    "correctIndex": 0,
+    "explanation": "100°C+ sıvılar (UN 3257 sıcak bitüm gibi) veya 240°C+ katılar taşınırken ağır yanık tehlikesini bildiren kırmızı termometre üçgeni zorunludur.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_029",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR'ye göre tehlikeli madde taşıyan bir aracın park edilmesi ve gözetimi konusunda hangisi doğrudur?",
+    "options": [
+      "Şehir merkezinde okul veya hastane önüne gözetimsiz park edilebilir",
+      "Güvenli/gözetimli depo veya park alanı tercih edilmeli; el freni çekilmeli, mümkünse yerleşim/kalabalık alanlardan uzak durulmalı ve gözetim şartı (S14-S24) olan yükler asla sahipsiz bırakılmamalıdır",
+      "Anahtar kontakta bırakılabilir",
+      "El freni çekilmeden viteste bırakılır"
+    ],
+    "correctIndex": 1,
+    "explanation": "ADR Bölüm 8.4 gereği belirli miktarların üzerindeki tehlikeli maddeler güvenli otopark/depo dışında gözetimsiz bırakılamaz ve park sırasında mutlaka el freni çekilir (eğimde takoz konur).",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_030",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR'de 'İstisnai Miktarlar (Excepted Quantities - EQ)' işareti nasıl görünür?",
+    "options": [
+      "Kırmızı veya siyah taramalı kare çerçeve içinde daire içine alınmış 'E' harfi",
+      "Turuncu dikdörtgen",
+      "Yeşil üçgen",
+      "Mavi daire"
+    ],
+    "correctIndex": 0,
+    "explanation": "İstisnai Miktar (EQ), çok küçük laboratuvar/numune gramajları içindir (ör. 30 ml/g); taramalı kare içinde 'E' işaretiyle gösterilir ve çoğu ADR zorunluluğundan muaftır.",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_031",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Bir maddenin Kemler (Tehlike Tanımlama) kodu '336' ise bu rakamlar sırasıyla ne anlama gelir?",
+    "options": [
+      "33: Çok kolay alevlenir sıvı · 6: Zehirli (toksik)",
+      "3: Gaz · 3: Patlayıcı · 6: Radyoaktif",
+      "33: Aşındırıcı · 6: Oksitleyici",
+      "336 kilogram ağırlık"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kemler rakam anlamları: 2=Gaz, 3=Alevlenir sıvı, 4=Alevlenir katı, 5=Oksitleyici/peroksit, 6=Zehirli, 7=Radyoaktif, 8=Aşındırıcı, 9=Ani tehlikeli reaksiyon. '336' = Çok kolay alevlenir VE zehirli sıvı (ör. metanol UN 1230).",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ad2_032",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Kemler kodu 'X423' olan bir tehlikeli madde (örneğin sodyum metali) hangi tehlikeleri barındırır?",
+    "options": [
+      "Su ile tehlikeli tepkimeye giren (X), suyla temas ettiğinde alevlenir gaz (23) çıkaran katı (4) madde",
+      "Sadece soğuk gaz",
+      "Aşındırıcı sıvı",
+      "Radyoaktif katı"
+    ],
+    "correctIndex": 0,
+    "explanation": "X = Suyla tehlikeli reaksiyon (SU KULLANMA!), 4 = Katı, 2 = Gaz çıkışı, 3 = Alevlenirlik. Bu tür yangınlarda sadece özel D sınıfı kuru metal tozu veya kuru kum kullanılır.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ad2_033",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Kemler kodu '886' ne anlama gelir?",
+    "options": [
+      "Çok aşındırıcı (88) ve zehirli (6) madde",
+      "Alevlenir gaz",
+      "Hafif yanıcı sıvı",
+      "Çevreye zararsız madde"
+    ],
+    "correctIndex": 0,
+    "explanation": "88 = Çok şiddetli aşındırıcı (korozif), 6 = Zehirli (toksik). Hem cildi/metali hızla yakar hem de buharı zehirlidir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_034",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Kemler kodunda '90' rakamı (örneğin UN 3082 çevreye zararlı sıvı) neyi ifade eder?",
+    "options": [
+      "Aracın hız sınırını",
+      "Çevreye zararlı madde veya çeşitli (muhtelif) tehlikeli maddeler (Sınıf 9)",
+      "Çok zehirli gaz",
+      "Radyoaktif yakıt"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kemler 90, Sınıf 9 kapsamındaki çevreye zararlı maddeleri ve muhtelif tehlikeli maddeleri belirtir (99 ise yüksek sıcaklıkta taşınan muhtelif tehlikeli maddedir — ör. UN 3257 sıcak bitüm).",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_035",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR'ye göre 'Taşıma Evrakında' tünel kodu '(D/E)' şeklinde iki harfli yazılmışsa bu ne anlama gelir?",
+    "options": [
+      "D: Tanker veya dökme taşımada Kategori D ve E tünellerinden geçiş yasaktır · E: Ambalajlı (diğer) taşımalarda yalnızca Kategori E tünellerinden geçiş yasaktır",
+      "Sadece gündüz D, gece E geçerlidir",
+      "Sürücü hangisini isterse onu seçer",
+      "Tünel geçişi tamamen serbesttir"
+    ],
+    "correctIndex": 0,
+    "explanation": "Çift harfli tünel kodunda ilk harf (D) tanker ve dökme taşımacılık için, ikinci harf (E) ise ambalajlı taşımacılık için yasaklı tünel başlangıcını gösterir.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ad2_036",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Taşıma evrakında tünel kodu '(C)' yazan bir tehlikeli madde taşıyan araç, girişinde 'Kategori B', 'Kategori C' ve 'Kategori D' levhası bulunan tünellerden hangilerinden GEÇEMEZ?",
+    "options": [
+      "Sadece B'den geçemez",
+      "Kategori C, D ve E tünellerinden GEÇEMEZ (Kategori A ve B tünellerinden geçebilir)",
+      "Hiçbirinden geçemez",
+      "Hepsinden geçebilir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tünel kodu '(C)' olan yük, C ve C'den daha katı olan (D ve E) tünellerden geçemez; daha esnek olan A ve B tünellerinden geçebilir.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ad2_037",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR'de 'IBC' (Orta Boy Dökme Konteyner) nedir?",
+    "options": [
+      "Sürücü kimlik kartı",
+      "Mekanik elleçlemeye (forklift/vinç) uygun, genellikle 450 litreden büyük 3.000 litreye kadar kapasiteli sert veya esnek ara dökme ambalaj (örneğin kafesli 1.000 L plastik tank)",
+      "Yangın tüpü markası",
+      "Otoyol gişe cihazı"
+    ],
+    "correctIndex": 1,
+    "explanation": "IBC'ler (Intermediate Bulk Container) endüstride çok yaygın kullanılan 1.000 L kafesli kompozit/metal/plastik ambalajlardır ve 2,5 yılda bir periyodik muayeneye tabidirler.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_038",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Plastik bidon, varil ve kompozit IBC'lerin tehlikeli madde taşımada standart azami kullanım ömrü (üretim tarihinden itibaren) kural olarak kaç yıldır?",
+    "options": ["1 yıl", "2 yıl", "5 yıl", "15 yıl"],
+    "correctIndex": 2,
+    "explanation": "ADR 4.1.1.15 uyarınca aksi belirtilmedikçe plastik bidonlar, plastik variller ve sert/kompozit IBC iç haznelerinin kullanım süresi üretim tarihinden itibaren en fazla 5 yıldır.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ad2_039",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR'de tehlikeli madde yüklü bir araçta 'Ciddi Kaza veya Olay' (ölüm, hastanede yatışlı yaralanma, büyük ürün sızıntısı veya maddi/çevresel hasar) meydana gelirse kaza raporu yetkili makama en geç kaç ay/gün içinde sunulmalıdır?",
+    "options": [
+      "1 yıl içinde",
+      "Olaydan sonra en geç 1 ay (30 gün) içinde ilgili bakanlığa ADR 1.8.5 Kaza Raporu sunulur",
+      "Rapor sunulmasına gerek yoktur",
+      "6 ay içinde"
+    ],
+    "correctIndex": 1,
+    "explanation": "ADR 1.8.5 uyarınca belirlenen eşikleri aşan tehlikeli madde kazalarında yükleyici/doldurucu/taşımacı/alıcı, kazadan itibaren en geç 1 ay içinde yetkili idareye resmi kaza raporu sunmakla yükümlüdür.",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_040",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR'ye göre 'AT' tipi araç neyi ifade eder?",
+    "options": [
+      "Patlayıcı taşıyan araç",
+      "EX/III veya FL dışındaki diğer tehlikeli maddeleri (örneğin asit, baz, zehirli sıvı) taşımak için onaylı tanker / bataryalı araç",
+      "Yalnızca motosiklet",
+      "Yalnızca yolcu otobüsü"
+    ],
+    "correctIndex": 1,
+    "explanation": "FL alevlenir sıvı/gaz tankeridir; AT ise alevlenir olmayan aşındırıcı (Sınıf 8), zehirli (Sınıf 6.1) veya oksitleyici gibi tehlikeli maddeleri taşıyan ADR onaylı tankerdir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_041",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Aşağıdakilerden hangisi ADR'ye göre 'Gönderen'in (Consignor) birincil sorumluluğudur?",
+    "options": [
+      "Aracı kullanmak",
+      "Tehlikeli maddenin doğru sınıflandırılmış, UN onaylı ambalajlanmış, etiketlenmiş olmasını sağlamak ve eksiksiz ADR Taşıma Evrakını taşımacıya teslim etmek",
+      "Lastik havasını ölçmek",
+      "Gümrük mührünü koparmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "ADR Bölüm 1.4.2.1'e göre doğru sınıflandırma, onaylı ambalajlama ve eksiksiz taşıma evrakı temini Gönderen'in yasal sorumluluğudur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_042",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR'ye göre 'Taşımacı'nın (Carrier) sefere başlamadan önceki sorumluluklarından biri hangisidir?",
+    "options": [
+      "Maddenin kimyasal formülünü değiştirmek",
+      "Aracın aşırı yüklenmediğini, sızıntı/hasar bulunmadığını, gerekli evrak/ekipman/yangın tüpü/levhaların tam ve T9/SRC 5 belgelerinin geçerli olduğunu doğrulamak",
+      "Kimyasal analiz yapmak",
+      "Ürünü paketlemek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Taşımacı görsel kontrol, belge/sertifika geçerliliği, ekipman tamlığı ve doğru işaretleme/levhalandırmadan sorumludur; uygunsuzluk varsa sefere çıkmaz.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_043",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Sınıf 5.2 (Organik Peroksitler) ve kendiliğinden tepkimeye giren bazı Sınıf 4.1 maddeler için ADR'de neden 'Kontrol Sıcaklığı' ve 'Acil Durum Sıcaklığı' belirlenir?",
+    "options": [
+      "Daha lezzetli olması için",
+      "Belirli bir sıcaklığın üzerine çıktıklarında kendi kendilerine hızlanan ekzotermik bozunmaya girip patlayabilecekleri için soğutmalı (frigo) araçta sıcaklık kontrollü taşınmaları gerekir",
+      "Donmaması için",
+      "Ağırlığını azaltmak için"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sıcaklık kontrollü organik peroksitlerde soğutma sistemi arızalanıp sıcaklık Acil Durum Sıcaklığına yaklaşırsa patlama riski doğar; acil soğutma veya tahliye prosedürü uygulanır.",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_044",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR'ye göre tek başına 'Temel ADR (SRC 5 Temel)' eğitimini ve sınavını geçen bir sürücü aşağıdakilerden hangisini KULLANABİLİR?",
+    "options": [
+      "Akaryakıt tankeri",
+      "Patlayıcı (Sınıf 1) yüklü EX/III araç",
+      "Ambalajlı (koli, varil, IBC) tehlikeli madde taşıyan (Sınıf 1 ve Sınıf 7 hariç) araçlar",
+      "Radyoaktif (Sınıf 7) özel nakil aracı"
+    ],
+    "correctIndex": 2,
+    "explanation": "SRC 5 Temel sertifikası (Sınıf 1 ve 7 hariç) ambalajlı/dökme taşımayı kapsar. Tanker, Sınıf 1 (Patlayıcı) ve Sınıf 7 (Radyoaktif) için ayrıca ilgili uzmanlık eğitimleri ve sınavları alınmalıdır!",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ad2_045",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Sınıf 4.2 (Kendiliğinden yanmaya yatkın maddeler) tehlike etiketinin rengi nasıldır?",
+    "options": [
+      "Tamamen mavi",
+      "Üst yarısı beyaz, alt yarısı kırmızı zemin üzerinde siyah alev sembolü",
+      "Sarı-siyah dikey çizgili",
+      "Tamamen yeşil"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sınıf 4 etiket renkleri: 4.1 = Kırmızı-beyaz dikey çizgili, 4.2 = Üstü beyaz altı kırmızı, 4.3 = Tamamen mavi (suyla tepkime).",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_046",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Sınıf 8 (Aşındırıcı maddeler) tehlike etiketinin görünümü nasıldır?",
+    "options": [
+      "Üst yarısı beyaz (iki deney tüpünden el ve metal üzerine damlayan sıvı), alt yarısı siyah zemin ve '8' rakamı",
+      "Tamamen kırmızı alev",
+      "Sarı zemin üzerinde üç yapraklı pervane",
+      "Kırmızı-beyaz çizgili"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sınıf 8 etiketi deney tüplerinden metal çubuğa ve insan eline damlayıp aşındıran sıvı sembolüyle hemen tanınır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_047",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Sınıf 9 (Muhtelif tehlikeli maddeler) tehlike etiketinin görünümü nasıldır?",
+    "options": [
+      "Üst yarısı 7 siyah dikey çizgili beyaz zemin, alt yarısı beyaz zemin üzerinde altı çizili '9' rakamı",
+      "Tamamen turuncu",
+      "Mavi alev",
+      "Kuru kafa"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sınıf 9 etiketi üstte siyah-beyaz dikey çizgiler ve altta '9' rakamıyla gösterilir (Lityum piller için 9A etiketinde alt yarıda pil/alev simgesi de bulunur).",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_048",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR'ye göre araçta bulundurulan 'Göz Durulama Sıvısı' hangi tehlike sınıfları taşınırken ZORUNLU DEĞİLDİR?",
+    "options": [
+      "Sınıf 1 (1, 1.4, 1.5, 1.6) ve Sınıf 2 (2.1, 2.2, 2.3) maddeleri için (ADR 8.1.5 dipnotu uyarınca)",
+      "Sınıf 8 aşındırıcılar için",
+      "Sınıf 3 sıvılar için",
+      "Sınıf 6.1 zehirli maddeler için"
+    ],
+    "correctIndex": 0,
+    "explanation": "ADR 8.1.5.2 dipnotuna göre göz durulama sıvısı Sınıf 1 (1, 1.4, 1.5, 1.6) ve Sınıf 2 (2.1, 2.2, 2.3) tehlike etiket numaraları için zorunlu değildir; diğer tüm sınıflarda zorunludur.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ad2_049",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR'ye göre araçtaki her bir 'Tekerlek Takozu' neye uygun olarak seçilmelidir?",
+    "options": [
+      "Rastgele bir taş parçası",
+      "Aracın azami yüklü ağırlığına ve tekerlek çapına uygun, her taşıt (çekici + römork için ayrı ayrı en az birer adet) için uygun boyutta takoz",
+      "Sadece plastik küçük kama",
+      "Sadece çekiciye 1 adet yeterlidir"
+    ],
+    "correctIndex": 1,
+    "explanation": "ADR 8.1.5.2 uyarınca her araç (hem çekici hem yarı römork/römork) için aracın kütlesine ve tekerlek çapına uygun en az birer adet takoz bulunmalıdır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_050",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Tehlikeli madde boşaltılıp araç tamamen temizlendikten ve artık hiçbir ADR kapsamlı yük kalmadıktan sonra araç üzerindeki turuncu levhalar ve tehlike plakartları ne yapılmalıdır?",
+    "options": [
+      "Takılı bırakılabilir, zararı yoktur",
+      "Derhal sökülmeli veya tamamen kapatılmalıdır (boş ve temiz araçta levha bırakmak hem yasaktır hem acil ekipleri yanıltır)",
+      "Sadece ön levha çıkarılır",
+      "Üzeri çamurla kapatılır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tehlikeli madde taşımayan bir araçta turuncu levha açık bırakılırsa kaza anında itfaiye yanlış müdahale eder; ayrıca ağır idari para cezası uygulanır.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "ad2_051",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR'de 'Ambalajlar üzerinde UN kodunun hemen yanında 1A1, 1H1, 4G gibi kodlar' neyi tanımlar?",
+    "options": [
+      "Ambalajın tipini ve malzemesini (1A1 = Sabit kapaklı çelik varil, 1H1 = Plastik varil, 4G = Mukavva kutu)",
+      "Şoförün sicil numarasını",
+      "Sadece fiyatı",
+      "Tünel kodunu"
+    ],
+    "correctIndex": 0,
+    "explanation": "UN ambalaj kodlarında rakam ambalaj türünü (1=Varil, 3=Bidon, 4=Kutu, 5=Torba), harf malzemeyi (A=Çelik, H=Plastik, G=Mukavva) gösterir.",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_052",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Dökme (ambalajsız, örneğin özel damper/konteyner içinde katı tehlikeli atık) taşımacılık hangi durumlarda yapılabilir?",
+    "options": [
+      "Her tehlikeli madde dökme taşınabilir",
+      "Yalnızca ADR Tablo A'da dökme taşıma kodu (VC1, VC2, VC3 veya BK1, BK2, BK3) açıkça izin verilmiş katı maddeler için",
+      "Sadece sıvı asitlerde",
+      "Sadece patlayıcılarda"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tehlikeli maddeler ancak ADR mevzuatında (Tablo A Sütun 10/17) açıkça dökme taşıma izni tanımlıysa uygun sızdırmaz/örtülü kasalarda dökme taşınabilir.",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_053",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR'ye göre 'Kombine (Birleşik) Ambalaj' ne demektir?",
+    "options": [
+      "Tek bir varil",
+      "Bir veya daha fazla iç ambalajın (ör. cam/plastik şişeler) tek bir dış ambalajın (ör. mukavva/ahşap kutu) içine güvenlik amaçlı yerleştirilmesi",
+      "Açık palet",
+      "Sadece tanker bölmesi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kombine ambalajda iç kaplar kırılma/sızmaya karşı dış kutu ve emici/dolgu malzemesiyle korunur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_054",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR'ye göre 'Dış Ambalaj (Overpack)' kullanıldığında (örneğin birden fazla UN onaylı kolinin tek bir palet üzerinde streçle sarılması) ne yapılmalıdır?",
+    "options": [
+      "İçteki etiketler görünmüyorsa dışına 'OVERPACK / DIŞ AMBALAJ' yazısı ile içteki tüm UN numaraları ve tehlike etiketleri tekrar yapıştırılmalıdır",
+      "Hiçbir etiket gerekmez",
+      "Sadece firma logosu yeterlidir",
+      "Streç film siyah olmalıdır"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dış sarım içteki UN numaralarını ve tehlike etiketlerini kapatıyorsa, dış yüzeye 'OVERPACK' ibaresiyle tüm UN no, etiket ve yön okları aynen işlenmelidir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ad2_055",
+    "srcTypes": ["SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Tehlikeli madde sızıntısı olan bir kaza yerinde rüzgar yönüne göre sürücü ve çevredeki insanlar nerede durmalıdır?",
+    "options": [
+      "Rüzgarın estiği (gazın gittiği) yönde",
+      "Rüzgarı ARKASINA alarak (rüzgar üstü tarafta), zehirli/yanıcı buhar bulutundan uzak güvenli mesafede",
+      "Çukur bir dere yatağında",
+      "Aracın hemen egzoz dibinde"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sızan gaz/buhar rüzgarla sürüklenir; rüzgarı arkaya almak zehirli veya patlayıcı bulutun üzerinize gelmesini önler.",
+    "difficulty": "easy",
+    "isTrap": false
+  }
+]

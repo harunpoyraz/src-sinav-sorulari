@@ -1,0 +1,517 @@
+[
+  {
+    "id": "yuk_001",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Karayolları Trafik Yönetmeliği'ne göre yük taşıyan araçların azami yüklü yüksekliği (gabari) kaç metredir?",
+    "options": ["3,50 metre", "3,80 metre", "4,00 metre", "4,50 metre"],
+    "correctIndex": 2,
+    "explanation": "Karayolları Trafik Yönetmeliği Md. 128'e göre araçların azami yüksekliği (yüklü veya yüksüz) 4,00 metredir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_002",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Standart yük araçlarının ve frigorifik (ısı yalıtımlı/soğutuculu) araçların azami genişlikleri sırasıyla kaç metredir?",
+    "options": ["2,45 m - 2,55 m", "2,55 m - 2,60 m", "2,50 m - 2,70 m", "2,60 m - 2,80 m"],
+    "correctIndex": 1,
+    "explanation": "Standart ticari araçlarda azami genişlik 2,55 metre; duvar kalınlığı en az 45 mm olan frigorifik (ısı kontrollü) araçlarda ise 2,60 metredir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "yuk_003",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Yükün aracın kasasından öne ve arkaya doğru taşma sınırları (izin verilen azami taşma) nedir?",
+    "options": [
+      "Önden 2 metre, arkadan 3 metre",
+      "Önden en fazla 1 metre, arkadan en fazla 2 metre (işaretlenmek şartıyla)",
+      "Önden ve arkadan en fazla 50 cm",
+      "Taşma hiçbir şekilde yapılamaz"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bölünemeyen uzun yükler, görüşü ve dengeyi bozmamak ve ucuna kırmızı bez/lamba takılmak şartıyla önden en fazla 1 metre, arkadan en fazla 2 metre taşabilir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "yuk_004",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Yükleme sırasında ağırlık merkezinin doğru konumlandırılması için aşağıdakilerden hangisi yapılmalıdır?",
+    "options": [
+      "Ağır yükler üst kısma, hafif yükler alta konulmalıdır",
+      "Ağır yükler kasa tabanına (alta) ve dingiller arasında dengeli şekilde, hafif yükler üste yerleştirilmelidir",
+      "Tüm ağır yükler sadece kasanın en arkasına yığılmalıdır",
+      "Ağır yükler sadece sağ tarafa konulmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ağırlık merkezinin alçak ve dingiller arasında dengeli olması virajlarda devrilme riskini önler, direksiyon hakimiyetini ve fren performansını korur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_005",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Kamyon kasasının sadece arka ucuna aşırı yük konulması araçta hangi tehlikeye neden olur?",
+    "options": [
+      "Ön tekerleklerin yerle teması azalır, direksiyon hakimiyeti zayıflar ve farlar yukarı bakarak karşıdakinin gözünü alır",
+      "Fren mesafesi kısalır",
+      "Yakıt tüketimi düşer",
+      "Viraj dengesi mükemmelleşir"
+    ],
+    "correctIndex": 0,
+    "explanation": "Arka dingile aşırı yük binmesi ön aksı hafifletir; bu da direksiyon kontrolünün kaybolmasına ve ön frenlerin erken kilitlenmesine yol açar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_006",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Eşya taşımacılığında 'istiap haddi' (taşıma sınırı) ne anlama gelir?",
+    "options": [
+      "Aracın yakıt deposu hacmi",
+      "Bir aracın güvenle taşıyabileceği en çok yük ağırlığı veya yolcu ve hizmetli sayısı",
+      "Aracın yapabileceği en yüksek hız",
+      "Yükleme için verilen en fazla bekleme süresi"
+    ],
+    "correctIndex": 1,
+    "explanation": "İstiap haddi (taşıma sınırı), aracın ruhsatında belirtilen ve güvenle taşıyabileceği azami yük/yolcu kapasitesidir; aşılması fren arızasına, lastik patlamasına ve cezaya yol açar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_007",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "İki dingilli bir kamyonun (motorlu araç) Türkiye karayollarında izin verilen azami yüklü ağırlığı kaç tondur?",
+    "options": ["14 ton", "18 ton", "25 ton", "40 ton"],
+    "correctIndex": 1,
+    "explanation": "Karayolları Trafik Yönetmeliği'ne göre iki dingilli motorlu araçlarda azami yüklü ağırlık 18 ton, üç dingilli araçlarda 25-26 ton, beş veya daha fazla dingilli yarı römorklu (TIR) kombinasyonlarda 40 tondur.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "yuk_008",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "5 veya daha fazla dingilli standart bir çekici + yarı römork (TIR) kombinasyonunun azami yüklü ağırlığı kaç tondur?",
+    "options": ["32 ton", "36 ton", "40 ton", "48 ton"],
+    "correctIndex": 2,
+    "explanation": "Standart 5+ dingilli çekici + yarı römork kombinasyonları için azami yüklü ağırlık 40 tondur (40 ft ISO konteyner taşıyan belirli kombine taşımalarda 44 ton uygulanabilir).",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_009",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Yurt içi ticari eşya taşımalarında, taşınan malın cinsini, miktarını, gönderen ve alıcı bilgilerini gösteren ve araçta bulundurulması zorunlu mali belge hangisidir?",
+    "options": [
+      "Sevk İrsaliyesi (veya e-İrsaliye) ve Taşıma İrsaliyesi",
+      "Pasaport",
+      "ATA Karnesi",
+      "Sadece kasko poliçesi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vergi Usul Kanunu ve KTY uyarınca ticari mal naklinde göndericinin düzenlediği Sevk İrsaliyesi (veya e-İrsaliye) ile taşımacının düzenlediği Taşıma İrsaliyesi/Senedi araçta bulundurulmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_010",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Yükün taşıma sırasında öne, arkaya veya yanlara kaymasını önlemek için kullanılan gerdirmeli bağlama ekipmanına ne ad verilir?",
+    "options": ["Kriko", "Spanzet (yük gerdirme kayışı)", "Stepne", "Bijon anahtarı"],
+    "correctIndex": 1,
+    "explanation": "Spanzet (cırcırlı yük bağlama kayışı), kaydırmaz paspas ve takozlar yükün ani frende veya virajda savrulmasını/devrilmesini önlemek için kullanılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_011",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Ani bir frenleme sırasında kasa içindeki sabitlenmemiş yükün öne doğru (sürücü kabinine) yaptığı itme kuvveti neden çok tehlikelidir?",
+    "options": [
+      "Eylemsizlik (atalet) kanunu gereği yük ağırlığının %80'i ila %100'üne varan bir kuvvetle ön panele çarparak kabini ezebilir",
+      "Sadece kasanın boyasını çizer",
+      "Aracın daha hızlı durmasını sağlar",
+      "Hiçbir tehlikesi yoktur"
+    ],
+    "correctIndex": 0,
+    "explanation": "EN 12195 standardına göre ani frende öne doğru yük ağırlığının %80'i, yana ve arkaya doğru %50'si oranında kuvvet oluşur; sabitlenmemiş yük kabini parçalayabilir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_012",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Bozulabilir gıda ve ilaçların (soğuk zincir) taşınmasında kullanılan ısı kontrollü araçlara ne ad verilir?",
+    "options": ["Damperli kamyon", "Frigorifik (frigo) araç", "Sal kasa", "Silobas"],
+    "correctIndex": 1,
+    "explanation": "Frigorifik araçlar, soğutucu ünitesi ve ısı yalıtımlı kasası sayesinde gıda/ilaçların belirlenen sıcaklık aralığında bozulmadan taşınmasını sağlar (ATP Sözleşmesi kapsamı).",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_013",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Soğuk zincir taşımacılığında yükleme yapılmadan önce sürücünün yapması gereken en kritik hazırlık nedir?",
+    "options": [
+      "Kasayı tamamen sıcak bırakmak",
+      "Kasanın temizliğini kontrol edip yükleme öncesi kasayı ürünün gerektirdiği sıcaklığa önceden soğutmak (ön soğutma)",
+      "Soğutucuyu varışta açmak",
+      "Ürünleri kasanın tavanına değecek şekilde hava boşluğu bırakmadan sıkıştırmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ön soğutma yapılmadan yüklenen ürünler ısı şokuna uğrayıp bozulur. Ayrıca soğuk havanın dolaşması için tavan ve yan duvarlarda hava sirkülasyon boşluğu bırakılmalıdır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_014",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Standart bir Euro Palet'in (EPAL) ölçüleri kaç santimetredir?",
+    "options": ["60 x 80 cm", "80 x 120 cm", "100 x 100 cm", "120 x 150 cm"],
+    "correctIndex": 1,
+    "explanation": "Uluslararası standart Euro Palet 80 cm x 120 cm ölçülerindedir. Standart 13,60 m TIR dorsesine (2,45 m iç genişlik) yan yana ve enine dizilimle 33 adet Euro Palet sığar.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_015",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Ambalaj üzerindeki 'Şemsiye' (veya yağmur damlalı şemsiye) sembolü yükleme/taşıma personeline neyi bildirir?",
+    "options": [
+      "Kırılabilir eşya olduğunu",
+      "Nemden ve yağmurdan korunması (kuru tutulması) gerektiğini",
+      "Bu yönün yukarı gelmesi gerektiğini",
+      "Sıcak ortamda saklanacağını"
+    ],
+    "correctIndex": 1,
+    "explanation": "Koli işaretleri: Şemsiye = Kuru tutunuz/nemden koruyunuz; Kadeh = Kırılır eşya; Çift yukarı ok = Bu yüz yukarı; Güneş/ev = Güneşten/ısıdan koruyunuz.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_016",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Koli üzerindeki 'Kadeh (bardak)' sembolü ne anlama gelir?",
+    "options": [
+      "Sıvı içecek olduğunu",
+      "Kırılabilir/hassas eşya olduğunu, dikkatli taşınıp üstüne ağır yük konmaması gerektiğini",
+      "Buzdolabında saklanacağını",
+      "Geri dönüştürülebilir olduğunu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kadeh sembolü kolide kırılabilir hassas malzeme olduğunu gösterir; düşürülmemeli ve istifin üst katlarına yerleştirilmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_017",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Karayolu Taşıma Kanunu'na göre taşımacı, taşınan eşyanın hasar veya kaybından hangi durumda sorumluluktan kurtulabilir?",
+    "options": [
+      "Aracın lastiği patladığında",
+      "Zararın gönderenin kusurundan, eşyanın doğal yapısından (ayıbından) veya kaçınılması mümkün olmayan mücbir sebepten kaynaklandığını ispatlarsa",
+      "Sürücü uyuyakaldığında",
+      "Taşıma ücreti düşük olduğunda"
+    ],
+    "correctIndex": 1,
+    "explanation": "Taşımacı kendi veya şoförünün kusurundan (kaza, kötü istif, araç arızası) sorumludur; ancak gönderenin hatalı ambalajı, malın doğası veya mücbir sebep ispatlanırsa sorumluluk kalkar.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_018",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Aşağıdakilerden hangisi 'Parsiyel Taşımacılık' kavramının doğru tanımıdır?",
+    "options": [
+      "Bir aracın tamamının tek bir müşterinin yüküyle doldurulması (FTL)",
+      "Aynı güzergaha giden farklı müşterilere ait parça yüklerin tek bir araçta birleştirilerek taşınması (LTL)",
+      "Sadece sıvı tanker taşımacılığı",
+      "Sadece canlı hayvan taşımacılığı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Komple taşıma (FTL) tüm aracın tek göndericiye ayrılmasıdır; parsiyel (LTL) taşımada ise birden fazla müşterinin parça yükleri birleştirilerek maliyet düşürülür.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_019",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Yük teslim edilirken alıcının dıştan açıkça görülebilen hasar veya eksiklikleri taşımacıya ne zaman bildirmesi gerekir?",
+    "options": [
+      "En geç teslim anında tutanakla (ihtirazi kayıt koyarak)",
+      "6 ay sonra",
+      "1 yıl sonra",
+      "Bildirmesine gerek yoktur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dıştan belli olan hasar ve eksiklikler teslim anında tutanak altına alınmalıdır; aksi halde eşyanın eksiksiz ve hasarsız teslim edildiği varsayılır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_020",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Özel izin almadan karayolunda seyreden bir çekici + yarı römorkun (TIR) azami uzunluğu kaç metredir?",
+    "options": ["12,00 metre", "16,50 metre", "18,75 metre", "22,00 metre"],
+    "correctIndex": 1,
+    "explanation": "Karayolları Trafik Yönetmeliği'ne göre tek kamyon azami 12,00 m; çekici + yarı römork (TIR) azami 16,50 m; kamyon + römork (katar) azami 18,75 m uzunluğundadır.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "yuk_021",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Kamyon + römork (katar) kombinasyonunun azami uzunluğu kaç metredir?",
+    "options": ["12,00 metre", "16,50 metre", "18,75 metre", "20,00 metre"],
+    "correctIndex": 2,
+    "explanation": "Kamyon + römork katarı için azami uzunluk 18,75 metre, çekici + yarı römork (TIR) için 16,50 metre, tek kamyon için 12,00 metredir.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "yuk_022",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Açık kasalı kamyonlarla kum, çakıl, hafriyat veya dökme malzeme taşınırken aşağıdakilerden hangisi zorunludur?",
+    "options": [
+      "Yükün kasa kenarlarından taşacak kadar yüksek doldurulması",
+      "Malzemenin yola dökülmesini ve tozumasını önlemek için kasanın üzerinin branda ile sıkıca kapatılması",
+      "Sadece gece taşınması",
+      "Kapağın yarı açık bırakılması"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dökülecek, tozacak veya sızacak şekilde yükleme yapmak yasaktır; dökme yüklerin üzeri branda ile tamamen örtülmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_023",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Tankerle (sıvı yük) yarı dolu olarak seyretmenin tam dolu seyretmeye göre daha tehlikeli olmasının temel nedeni nedir?",
+    "options": [
+      "Araç daha hafif olduğu için",
+      "Frenleme ve virajlarda sıvının çalkalanarak (dalgalanma etkisi) ağırlık merkezini aniden değiştirmesi ve devrilme riskini artırması",
+      "Yakıt tüketiminin artması",
+      "Tanker kapağının açılması"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sıvı yükün dalgakıran bölmeleri olsa bile yarı dolu tankerde oluşan çalkalanma (sloshing) ani fren ve virajlarda aracı savurabilir veya devirebilir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_024",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Yarı römorku çekiciye bağlarken (beşinci teker / king-pin bağlantısı) bağlantı sonrası sürücü ne yapmalıdır?",
+    "options": [
+      "Hemen yüksek hızla yola çıkmalıdır",
+      "Kilit mekanizmasının tam kapandığını gözle kontrol etmeli, hava ve elektrik hortumlarını bağlamalı, destek ayaklarını toplayıp düşük hızda kısa bir çekme testi yapmalıdır",
+      "Sadece aynadan bakmalıdır",
+      "Hava hortumlarını varışta takmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "King-pin kilidinin tam oturmaması seyir halinde dorsenin çekiciden ayrılmasına neden olur; görsel kontrol + çekme testi + fren hava/elektrik bağlantısı kontrolü hayati önem taşır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_025",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Tedarik zinciri ve lojistikte 'İntermodal Taşımacılık' ne anlama gelir?",
+    "options": [
+      "Sadece karayolu ile yapılan taşıma",
+      "Yükün içinde bulunduğu taşıma kabı (konteyner, treyler) açılmadan ve yük elleçlenmeden birden fazla taşıma türüyle (karayolu + denizyolu/demiryolu) taşınması",
+      "Sadece şehir içi kurye dağıtımı",
+      "Tek yönlü boş dönüş"
+    ],
+    "correctIndex": 1,
+    "explanation": "İntermodal taşımacılıkta yük aynı konteyner/kap içinde kalarak karayolu, denizyolu (Ro-Ro) ve demiryolu gibi modlar arasında aktarılır; hasar riski ve maliyet düşer.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_026",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Yükleme sırasında sürücünün aracın plakalarını, arka lambalarını ve reflektörlerini kapatacak şekilde yükleme yapması hakkında hangisi doğrudur?",
+    "options": [
+      "Kısa mesafede serbesttir",
+      "Kesinlikle yasaktır; tescil plakası, fren/sinyal lambaları ve reflektörler her zaman görünür olmalıdır",
+      "Sadece gündüz serbesttir",
+      "Sadece köy yollarında serbesttir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yükün aracın aydınlatma tertibatını, fren lambalarını, sinyallerini ve plakasını kapatması trafik güvenliğini ciddi biçimde tehlikeye atar ve yasaktır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_027",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Kargo işletmeciliği (M1/M2) ile nakliyat ambarı işletmeciliği (N1/N2) arasındaki temel farklardan biri nedir?",
+    "options": [
+      "Kargo işletmeciliğinde tek parça ağırlık sınırı (genelde 100 kg'a kadar) ve adresten alıp adrese teslim esası vardır",
+      "Nakliyat ambarı sadece yolcu taşır",
+      "Kargo işletmeciliği sadece uluslararası yapılır",
+      "Aralarında hiçbir fark yoktur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Karayolu Taşıma Yönetmeliği'ne göre kargo, tek parçada en fazla 100 kg'ı geçmeyen, genellikle ambalajlı küçük gönderilerin kısa sürede teslimini ifade eder.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_028",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Karayolu denetim istasyonlarında (kantarlarda) ağırlık ve boyut kontrolüne girmemek veya dur ihtarına uymamak nasıl bir sonuç doğurur?",
+    "options": [
+      "Sadece sözlü uyarı verilir",
+      "Yüksek tutarlı idari para cezası uygulanır ve taşıt eksiklik giderilene kadar trafikten men edilebilir",
+      "Hiçbir yaptırımı yoktur",
+      "Sadece göndericiye ceza yazılır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ağırlık ve boyut kontrolünden kaçmak ve aşırı tonajla seyretmek ağır idari para cezalarına ve fazla yükün aktarılmasına kadar araç menine yol açar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_029",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Aşırı yükleme (tonaj aşımı) karayolu ve araç güvenliği açısından aşağıdakilerden hangisine yol açar?",
+    "options": [
+      "Fren mesafesi uzar, lastikler ve süspansiyon aşırı zorlanır, asfalt yol yüzeyi bozulur",
+      "Araç yola daha iyi yapışır ve daha kısa sürede durur",
+      "Balata ömrü uzar",
+      "Yakıt tüketimi düşer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tonaj aşımı fren sistemini aşırı ısıtır, lastik patlamasına neden olur, yol yapısını (asfaltı) tahrip eder ve virajda devrilme riskini ciddi oranda yükseltir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_030",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Yüksekliği 4 metreyi veya genişliği 2,55 metreyi aşan bölünemeyen özel yüklerin (rüzgar türbini, iş makinesi vb.) taşınması için ne gereklidir?",
+    "options": [
+      "Gece gizlice taşınması",
+      "Karayolları Genel Müdürlüğünden Özel Yük Taşıma İzin Belgesi almak ve gerekirse eskort/öncü araç kullanmak",
+      "Sadece K1 belgesi yeterlidir",
+      "Dörtlü flaşör yakmak yeterlidir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gabari dışı bölünemeyen yükler ancak Karayolları Genel Müdürlüğünün vereceği Özel İzin Belgesi, belirlenen güzergah ve saatlerde, eskort araç eşliğinde taşınabilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_031",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Yük güvenliğinde 'kaydırmaz paspas' (anti-slip mat) kullanılmasının amacı nedir?",
+    "options": [
+      "Kasanın güzel görünmesini sağlamak",
+      "Yük ile kasa tabanı arasındaki sürtünme katsayısını artırarak yükün kaymasını önlemek ve gereken bağlama sayısını azaltmak",
+      "Yükü ıslatmak",
+      "Aracı hafifletmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kaydırmaz paspas sürtünme katsayısını yaklaşık 0,2'den 0,6 seviyelerine çıkararak spanzetlerin yükü tutma etkinliğini katlar.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_032",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Bir kamyonet veya kamyonun kasasında (yük üzerinde) yolcu taşınması hakkında aşağıdakilerden hangisi doğrudur?",
+    "options": [
+      "Her zaman serbesttir",
+      "Kural olarak yasaktır (ancak mevzuatta belirtilen çok istisnai tarım/işçi şartları ve güvenlik önlemleri dışında yük üstünde insan taşınamaz)",
+      "Şehirlerarası otoyollarda serbesttir",
+      "Otururlarsa serbesttir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yük taşıtlarının kasasında ve yüklerin üzerinde insan taşınması can güvenliği nedeniyle yasaktır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_033",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Rampa veya depo yanaşmalarında ağır vasıta ile geri manevra yaparken en güvenli yöntem hangisidir?",
+    "options": [
+      "Sadece orta dikiz aynasına bakarak hızlıca geri gitmek",
+      "Gerekirse araçtan inip arkayı fiziksel kontrol etmek, varsa gözcüden/kameradan yararlanmak ve çok yavaş manevra yapmak",
+      "Korna çalmadan hızlıca yanaşmak",
+      "Kapıyı açıp ayak dışarıda geri gitmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Geri manevralar ağır vasıtalarda en sık iş kazası ve maddi hasar oluşan anlardır; kör nokta kontrolü, gözcü desteği ve yavaş hız zorunludur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_034",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Gıda maddeleri ile kimyasal/zehirli veya kötü kokulu temizlik maddelerinin aynı araçta taşınması konusunda hangisi doğrudur?",
+    "options": [
+      "Yan yana konulabilir",
+      "Çapraz bulaşma (kontaminasyon) ve koku sinmesi riski nedeniyle kesinlikle birlikte veya yalıtımsız taşınmamalıdır",
+      "Sadece kısa yolda taşınabilir",
+      "Üzerine gazete örtülürse sorun olmaz"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gıda güvenliği ve hijyen kuralları gereği gıda maddeleri zehirli, kimyasal veya koku yayan ürünlerle aynı ortamda bulaşma riski oluşturacak şekilde taşınamaz.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "yuk_035",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Lojistikte 'FIFO' (First In, First Out) ilkesi ne anlama gelir?",
+    "options": [
+      "Son giren ilk çıkar",
+      "İlk giren ilk çıkar (özellikle son kullanma tarihli gıda ve ilaçlarda eski stokun önce sevk edilmesi)",
+      "En ağır malın en son yüklenmesi",
+      "En pahalı ürünün depoda tutulması"
+    ],
+    "correctIndex": 1,
+    "explanation": "FIFO (İlk Giren İlk Çıkar), depo ve sevkiyat yönetiminde bozulabilir ürünlerin raf ömrünü kaybetmeden önce sevk edilmesini sağlayan temel yöntemdir.",
+    "difficulty": "easy",
+    "isTrap": false
+  }
+]

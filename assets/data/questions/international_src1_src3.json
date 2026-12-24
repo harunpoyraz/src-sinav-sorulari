@@ -1,0 +1,497 @@
+[
+  {
+    "id": "ulr_001",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Uluslararası karayolu taşımacılığı yapan taşıt personelinin çalışma, sürüş ve dinlenme sürelerini düzenleyen uluslararası sözleşme hangisidir?",
+    "options": ["CMR Sözleşmesi", "AETR Sözleşmesi", "TIR Sözleşmesi", "ADR Sözleşmesi"],
+    "correctIndex": 1,
+    "explanation": "AETR (Uluslararası Karayolu Taşımacılığı Yapan Taşıtların Mürettebatının Çalışmasına İlişkin Avrupa Anlaşması), sürücülerin sürüş ve dinlenme sürelerini düzenler.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_002",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Uluslararası Karayoluyla Eşya Taşıma Sözleşmesi (taşıma senedi ve taşımacının sorumluluğunu düzenleyen anlaşma) hangisidir?",
+    "options": ["AETR", "CMR", "ATP", "CEMT"],
+    "correctIndex": 1,
+    "explanation": "CMR Konvansiyonu, uluslararası karayolu eşya taşımalarında taşıma sözleşmesini (CMR Taşıma Senedi), gönderici-taşımacı-alıcı hak ve sorumluluklarını belirler.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_003",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "CMR Taşıma Senedi standart olarak en az kaç asıl nüsha halinde düzenlenir ve renkleri nasıldır?",
+    "options": [
+      "2 nüsha (Siyah - Beyaz)",
+      "3 asıl nüsha: 1. Kırmızı (Gönderici), 2. Mavi (Alıcı / malla gider), 3. Yeşil (Taşımacı)",
+      "Tek nüsha (Sarı)",
+      "5 nüsha (hepsi mavi)"
+    ],
+    "correctIndex": 1,
+    "explanation": "CMR senedi 3 asıl nüsha düzenlenir: 1. nüsha (kırmızı) göndericide kalır, 2. nüsha (mavi) eşya ile birlikte alıcıya teslim edilir, 3. nüsha (yeşil) taşımacıda kalır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ulr_004",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "CMR Konvansiyonu'na göre taşımacının kayıp veya hasar halinde tazminat sorumluluğu üst sınırı brüt kilogram başına kaç SDR'dir?",
+    "options": ["2 SDR", "8,33 SDR", "15 SDR", "25 SDR"],
+    "correctIndex": 1,
+    "explanation": "CMR Konvansiyonu Md. 23'e göre (özel değer beyanı yapılmamışsa) taşımacının sorumluluk sınırı eksik veya hasarlı brüt ağırlığın her kilogramı için 8,33 SDR'dir (Özel Çekme Hakkı).",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ulr_005",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "TIR (Transports Internationaux Routiers) Sözleşmesi'nin temel amacı nedir?",
+    "options": [
+      "Şoför maaşlarını belirlemek",
+      "Gümrük mührü altında taşınan eşyanın transit geçilen ülkelerde tekrar gümrük vergisi teminatı ödemeden ve fiziki muayeneye takılmadan hızla geçmesini sağlamak",
+      "Sadece yolcu biletlerini düzenlemek",
+      "Araç muayene standartlarını belirlemek"
+    ],
+    "correctIndex": 1,
+    "explanation": "TIR sistemi, hareket gümrüğünde mühürlenen aracın transit ülkelerden uluslararası garanti zinciri (TIR Karnesi) altında hızlı ve güvenli biçimde geçmesini sağlar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_006",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "TIR sistemi kapsamında taşıma yapan bir aracın önüne ve arkasına takılan standart TIR plakasının renkleri nasıldır?",
+    "options": [
+      "Sarı zemin üzerine siyah harfler",
+      "Mavi zemin üzerine beyaz harflerle 'TIR'",
+      "Kırmızı zemin üzerine beyaz harfler",
+      "Yeşil zemin üzerine sarı harfler"
+    ],
+    "correctIndex": 1,
+    "explanation": "TIR plakası 250x400 mm boyutlarında, mavi zemin üzerine 200 mm yüksekliğinde beyaz 'TIR' harflerinden oluşur. Araç TIR kapsamında yük taşımıyorsa plaka çıkarılmalı veya kapatılmalıdır!",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "ulr_007",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "TIR Sözleşmesi'ne göre bir TIR Karnesi ile en fazla kaç adet hareket ve varış gümrük idaresi arasında işlem yapılabilir?",
+    "options": ["2 gümrük idaresi", "4 gümrük idaresi", "6 gümrük idaresi", "Sınırsız"],
+    "correctIndex": 1,
+    "explanation": "Bir TIR taşımasında toplam hareket ve varış gümrük idaresi sayısı en fazla 4 olabilir (örneğin 1 hareket + 3 varış veya 2 hareket + 2 varış).",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ulr_008",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "TIR Karnesi taşıyan bir araç yolda kaza yapar veya gümrük mührü koparsa sürücü ne yapmalıdır?",
+    "options": [
+      "Mührü kendi eliyle yapıştırıp yola devam etmelidir",
+      "Derhal en yakın gümrük idaresine (yoksa en yakın polis/jandarmaya) başvurarak TIR Karnesindeki 'Onaylı Tutanak' sayfasını doldurtmalıdır",
+      "Hiçbir şey olmamış gibi sınır kapısına gitmelidir",
+      "Yükü başka bir araca izinsiz aktarmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gümrük mührünün kopması veya kaza halinde mutlaka yetkili makamlarca onaylı tutanak düzenlenmeli ve yeni mühür tatbik edilmelidir; aksi halde kaçakçılık şüphesi ve ağır ceza doğar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_009",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Sergi, fuar eşyası, mesleki ekipman veya ticari numunelerin gümrük vergisi ödenmeden geçici olarak yurt dışına çıkarılıp geri getirilmesinde kullanılan uluslararası gümrük belgesi hangisidir?",
+    "options": ["CMR Senedi", "ATA Karnesi", "AETR Belgesi", "Yeşil Kart"],
+    "correctIndex": 1,
+    "explanation": "ATA Karnesi, ticari numune, fuar malzemesi ve mesleki ekipmanların geçici ithalat/ihracatında 'eşyanın pasaportu' gibi kullanılan belgedir (genelde 1 yıl geçerlidir).",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_010",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Uluslararası karayolu taşımacılığında kullanılan 'Yeşil Kart (Green Card)' belgesi nedir?",
+    "options": [
+      "Şoförün çalışma izni belgesidir",
+      "Uluslararası Motorlu Taşıt Zorunlu Mali Sorumluluk (Trafik) Sigortası sertifikasıdır",
+      "Gümrük mühür belgesidir",
+      "Araç muayene raporudur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yeşil Kart, Zorunlu Trafik Sigortasının uluslararası geçerliliğini sağlayan ve gidilen ülkede karşı tarafa verilecek zararları teminat altına alan sigorta belgesidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_011",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Türkiye'de TIR Karnelerini basıp kefil kuruluş olarak taşımacılara dağıtmaya yetkili kurum hangisidir?",
+    "options": [
+      "Emniyet Genel Müdürlüğü",
+      "TOBB (Türkiye Odalar ve Borsalar Birliği)",
+      "TÜVTÜRK",
+      "Karayolları Genel Müdürlüğü"
+    ],
+    "correctIndex": 1,
+    "explanation": "Türkiye'de TIR sistemi kefil kuruluşu ve karne dağıtım yetkilisi TOBB'dur (uluslararası çatı kuruluşu ise IRU'dur).",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_012",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Uluslararası taşımacılıkta 'Kabotaj' yasağı ne anlama gelir?",
+    "options": [
+      "Gece araç kullanma yasağı",
+      "Yabancı plakalı bir taşıtın, Türkiye sınırları içindeki iki nokta arasında (örneğin İstanbul'dan Ankara'ya) yurt içi yolcu veya eşya taşıması yasağı",
+      "Soğuk zincir taşıma yasağı",
+      "Otoyol hız yasağı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kabotaj hakkı sadece kendi ülke bayrağını/plakasını taşıyan araçlara aittir; yabancı plakalı araçlar ülke içinde iki nokta arasında iç taşıma yapamaz.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ulr_013",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Uluslararası taşımalarda yabancı ülkelerden geçiş veya o ülkeye yük indirme-bindirme hakkı veren kotalı izin belgesine ne ad verilir?",
+    "options": [
+      "Geçiş Belgesi (Dozen / İzin Belgesi)",
+      "Psikoteknik Belgesi",
+      "Sevk İrsaliyesi",
+      "Sürücü Belgesi"
+    ],
+    "correctIndex": 0,
+    "explanation": "İkili anlaşmalar gereği ülkeler arası karşılıklı kotalarla verilen izinlere Geçiş Belgesi (Dozen), çok taraflı Avrupa kotalarına ise UBAK (ECMT/CEMT) izin belgesi denir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_014",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "UBAK (ECMT / CEMT) İzin Belgesi uluslararası eşya taşımacılığında hangi avantajı sağlar?",
+    "options": [
+      "Sadece Türkiye içinde yakıt indirimi sağlar",
+      "Tek bir belge ile üye ülkeler arasında çok taraflı geçiş ve 3. ülke taşıması yapma imkanı verir",
+      "Gümrük vergilerini sıfırlar",
+      "Vize yerine geçer"
+    ],
+    "correctIndex": 1,
+    "explanation": "UBAK izin belgesi, üye ülkeler (40'tan fazla Avrupa/Avrasya ülkesi) arasında tek tek ikili geçiş belgesi aramaksızın çok taraflı taşıma yapılmasını sağlar.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_015",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Bozulabilir gıda maddelerinin uluslararası taşınmasında kullanılacak özel donanımlı araçların standartlarını belirleyen sözleşme hangisidir?",
+    "options": ["ADR", "ATP", "AETR", "CMR"],
+    "correctIndex": 1,
+    "explanation": "ATP Sözleşmesi bozulabilir gıda maddelerinin uluslararası taşınmasını ve frigorifik araç test/sertifikasyon standartlarını düzenler.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_016",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "5607 sayılı Kaçakçılıkla Mücadele Kanunu'na göre aşağıdakilerden hangisi kaçakçılık suçu kapsamında değerlendirilir?",
+    "options": [
+      "Eşyayı belirlenen gümrük kapısından beyan ederek geçirmek",
+      "Eşyayı gümrük işlemlerine tabi tutmaksızın veya aracın gizli bölmelerinde (zula) ülkeye sokmak",
+      "TIR karnesi ile mühürlü transit geçmek",
+      "Vergisi ödenmiş faturaya sahip olmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gümrük dışı yollardan veya aracın gizli tertibatlarında beyansız eşya/akaryakıt/tütün sokmak 5607 sayılı Kanun kapsamında ağır hapis ve adli para cezasına, ayrıca aracın müsaderesine yol açar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_017",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Uluslararası taşımada 'Transit Rejimi' neyi ifade eder?",
+    "options": [
+      "Malın bir ülkeye kesin olarak ithal edilmesini",
+      "Gümrük vergileri ödenmemiş eşyanın gümrük gözetimi altında bir gümrük idaresinden diğerine (veya üçüncü bir ülkeye) taşınmasını",
+      "Malın imha edilmesini",
+      "Yolcuların vizesiz geçişini"
+    ],
+    "correctIndex": 1,
+    "explanation": "Transit rejimi, ithalat vergilerine ve ticaret politikası önlemlerine tabi tutulmamış serbest dolaşımda olmayan eşyanın gümrük gözetiminde taşınmasıdır (NCTS / T1-T2 veya TIR).",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_018",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Ortak Transit Sözleşmesi kapsamında elektronik ortamda (NCTS) düzenlenen T1 belgesi hangi eşyalar için kullanılır?",
+    "options": [
+      "Avrupa Birliği serbest dolaşımında olmayan (3. ülke menşeli, ör. Türkiye çıkışlı) eşyaların transit taşınmasında",
+      "Sadece yolcu otobüslerinde",
+      "Yalnızca canlı hayvanlarda",
+      "Sadece yurt içi kargolarda"
+    ],
+    "correctIndex": 0,
+    "explanation": "T1 belgesi serbest dolaşımda olmayan eşyanın (örneğin Türkiye'den AB'ye giden yüklerin) ortak transit rejiminde taşınmasında kullanılır; T2 ise AB serbest dolaşımındaki eşyalar içindir.",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_019",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Dış ticarette (Incoterms) satıcının malı kendi fabrikasında/deposunda hazır edip alıcıya teslim ettiği ve tüm taşıma/gümrük masraflarının alıcıya ait olduğu teslim şekli hangisidir?",
+    "options": ["EXW (Ex Works - İşyerinde Teslim)", "DDP (Gümrük Vergileri Ödenmiş Teslim)", "CIF", "DAP"],
+    "correctIndex": 0,
+    "explanation": "EXW satıcının en az sorumluluk aldığı teslim şeklidir. DDP ise satıcının gümrük vergileri dahil her şeyi ödeyip alıcının kapısına teslim ettiği en kapsamlı teslim şeklidir.",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_020",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Türkiye'den Bulgaristan'a açılan en yoğun uluslararası karayolu sınır kapısı hangisidir?",
+    "options": ["Habur", "Kapıkule", "Sarp", "Gürbulak"],
+    "correctIndex": 1,
+    "explanation": "Kapıkule (Edirne) Türkiye-Bulgaristan sınırında yer alır ve Avrupa'ya açılan en büyük karayolu kapısıdır. Habur (Irak), Sarp (Gürcistan), Gürbulak (İran) sınır kapılarıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_021",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "İpsala Sınır Kapısı Türkiye'yi hangi komşu ülkeye bağlar?",
+    "options": ["Bulgaristan", "Yunanistan", "Gürcistan", "İran"],
+    "correctIndex": 1,
+    "explanation": "İpsala ve Pazarkule sınır kapıları Yunanistan'a; Kapıkule, Hamzabeyli ve Dereköy ise Bulgaristan'a açılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_022",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Sarp Sınır Kapısı (Artvin) Türkiye'yi hangi ülkeye bağlar?",
+    "options": ["İran", "Irak", "Gürcistan", "Yunanistan"],
+    "correctIndex": 2,
+    "explanation": "Sarp, Türkgözü ve Aktaş sınır kapıları Gürcistan'a açılır (Kafkasya ve Orta Asya koridoru).",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_023",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Habur Sınır Kapısı (Şırnak) Türkiye'yi hangi ülkeye bağlar?",
+    "options": ["Suriye", "Irak", "İran", "Azerbaycan"],
+    "correctIndex": 1,
+    "explanation": "Habur Sınır Kapısı Türkiye'nin Irak'a açılan ana ticaret kapısıdır. Gürbulak, Kapıköy ve Esendere İran'a; Dilucu ise Nahçıvan (Azerbaycan)'a açılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_024",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "CMR Konvansiyonu'na göre taşımacı, yükü teslim alırken ambalajın hasarlı olduğunu veya koli sayısını sayamadığını görürse ne yapmalıdır?",
+    "options": [
+      "Sözlü olarak söylemesi yeterlidir",
+      "CMR Taşıma Senedinin ilgili (18. çekince) hanesine gerekçeli yazılı şerh (rezerv / ihtirazi kayıt) düşmelidir",
+      "CMR'yi boş bırakmalıdır",
+      "Hiçbir şey yazmadan imzalamalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sürücü CMR senedine yazılı çekince (rezerv) koymadan imzalarsa yükü eksiksiz ve sağlam teslim almış sayılır ve varışta çıkacak hasardan sorumlu tutulur.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ulr_025",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Uluslararası taşımada Ro-Ro gemisi ile yapılan seyahatlerde, sürücünün feribotta yataklı/kuşetli kabinde geçirdiği günlük 11 saatlik dinlenme süresi en fazla kaç kez ve toplam kaç saat kesintiye uğratılabilir?",
+    "options": [
+      "Hiç kesintiye uğratılamaz",
+      "Gemiye biniş ve iniş işlemleri için en fazla 2 kez, toplamda 1 saati aşmamak üzere kesintiye uğratılabilir",
+      "5 kez, toplam 4 saat",
+      "Sadece 1 kez, 3 saat"
+    ],
+    "correctIndex": 1,
+    "explanation": "AETR kuralına göre feribot veya tren taşımacılığında sürücünün yatak/kuşet erişimi varsa normal günlük dinlenmesi biniş-iniş için en fazla 2 kez ve toplamda 1 saati geçmemek şartıyla bölünebilir.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ulr_026",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Gümrük kapısında yasa dışı göçmen (kaçak yolcu) sızmasını önlemek için uluslararası şoförlerin araçlarında mutlaka kontrol etmesi gereken unsur nedir?",
+    "options": [
+      "Sadece radyo anteni",
+      "Dorse brandası/teli, gümrük mührü, dingil/yedek lastik boşlukları ve araç altı (özellikle sınır öncesi park alanlarından kalkarken)",
+      "Sadece ön cam silecekleri",
+      "Sadece kabin içi paspaslar"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sınır kapısına yakın dinlenme alanlarında brandanın kesilip kaçak göçmen binmesi sık rastlanan bir risktir; sürücü kalkış öncesi branda, halat, mühür ve alt bölmeleri fiziken kontrol etmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_027",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Yurt dışına çıkacak ticari şoförlerin yanında bulunması zorunlu kişisel ve araç belgeleri arasında hangisi YER ALMAZ?",
+    "options": [
+      "Geçerli pasaport ve gidilecek/transit ülkelerin vizesi",
+      "Uygun sürücü belgesi, SRC 1 veya SRC 3 ve sayısal takograf sürücü kartı",
+      "Yeşil Kart sigortası ve araç ruhsatı",
+      "Tapu fotokopisi"
+    ],
+    "correctIndex": 3,
+    "explanation": "Uluslararası seferde pasaport, vize, ehliyet, SRC 1/3, sürücü takograf kartı, ruhsat, Yeşil Kart, yetki/taşıt belgesi ve yük/yolcu belgeleri eksiksiz olmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_028",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "TIR taşımacılığı yapacak bir aracın (dorse/kasa) gümrük mührüne uygun teknik yapıda olduğunu belgeleyen ve 2 yıl geçerli belge hangisidir?",
+    "options": [
+      "Taşıt Onay Belgesi (TIR Onay Belgesi)",
+      "Psikoteknik Belgesi",
+      "K2 Yetki Belgesi",
+      "Sürücü Sağlık Raporu"
+    ],
+    "correctIndex": 0,
+    "explanation": "TIR Taşıt Onay Belgesi, gümrük idaresince aracın mühürlendikten sonra dışarıdan iz bırakmadan eşya çıkarılamayacak teknik standartta olduğunu onaylar ve 2 yıl geçerlidir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_029",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Uluslararası taşımada kullanılan 'Çeki Listesi (Packing List)' hangi bilgileri içerir?",
+    "options": [
+      "Sadece şoförün dinlenme saatlerini",
+      "Taşınan eşyanın kap/koli sayısı, brüt ve net ağırlığı, hacmi ve paketleme detaylarını",
+      "Gümrük memurlarının isimlerini",
+      "Otoyol gişe ücretlerini"
+    ],
+    "correctIndex": 1,
+    "explanation": "Çeki Listesi (Packing List), ticari faturayı tamamlayan ve yükün koli adedi, ölçüleri, net/brüt ağırlığını detaylı gösteren dış ticaret belgesidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_030",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "CMR Konvansiyonu'na göre taşımacının sorumluluğuna ilişkin davalarda standart zamanaşımı süresi kaç yıldır?",
+    "options": ["6 ay", "1 yıl (kasıt/ağır kusur halinde 3 yıl)", "5 yıl", "10 yıl"],
+    "correctIndex": 1,
+    "explanation": "CMR Md. 32'ye göre taşıma sözleşmesinden doğan haklar 1 yıl içinde zamanaşımına uğrar; ancak kasıt veya kasta eşdeğer ağır kusur varsa süre 3 yıldır.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ulr_031",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Gümrük Kanunu'na göre Türkiye Gümrük Bölgesine giren veya çıkan eşyanın/taşıtın gümrük kontrolüne tabi tutulmadan serbest dolaşıma sokulması neyi oluşturur?",
+    "options": [
+      "Normal transit işlemi",
+      "Gümrük mevzuatı ihlali ve kaçakçılık suçu",
+      "Kabotaj izni",
+      "Geçici ihracat"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gümrük bölgesine giren tüm eşya gümrük gözetimine tabidir; beyansız ve kontrolsüz giriş kaçakçılık suçudur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_032",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Uluslararası harita okuma ve rota planlamasında, harita üzerindeki 1/1.000.000 ölçek neyi ifade eder?",
+    "options": [
+      "Haritadaki 1 cm gerçekte 1 km'dir",
+      "Haritadaki 1 cm gerçekte 10 km'dir (1.000.000 cm = 10.000 m = 10 km)",
+      "Haritadaki 1 cm gerçekte 100 km'dir",
+      "Haritadaki 1 mm gerçekte 100 km'dir"
+    ],
+    "correctIndex": 1,
+    "explanation": "1 km = 100.000 cm'dir. Dolayısıyla 1.000.000 cm / 100.000 = 10 km eder. 1/1.000.000 ölçekli haritada 1 cm, gerçekte 10 km'ye karşılık gelir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ulr_033",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Yurt dışı sefere giden bir sürücü yabancı bir ülkede trafik kazasına karışırsa aşağıdakilerden hangisini yapmalıdır?",
+    "options": [
+      "Aracı bırakıp ülkeye dönmelidir",
+      "Olay yeri güvenliğini sağlamalı, yerel polisi/ambulansı aramalı, Avrupa Kaza Tutanağı/polis raporu tutturmalı, fotoğraflamalı ve Yeşil Kart sigortasına/firmasına derhal bilgi vermelidir",
+      "Sadece karşı sürücüye nakit para verip ayrılmalıdır",
+      "Tutanak tutmadan devam etmelidir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yurt dışı kazalarda polis raporu / uluslararası kaza tutanağı, görsel kayıt ve Yeşil Kart sigorta bürosuna anında bildirim hukuki ve maddi koruma için şarttır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ulr_034",
+    "srcTypes": ["SRC1"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Uluslararası tarifesiz yolcu taşımacılığı yapan (B2 belgeli) otobüslerde Avrupa ülkelerine girişte yolcu listesini ve sefer bilgilerini gösteren yeşil renkli uluslararası belge hangisidir?",
+    "options": ["INTERBUS (veya ASOR) Seyahat Belgesi", "TIR Karnesi", "CMR Senedi", "ATP Sertifikası"],
+    "correctIndex": 0,
+    "explanation": "INTERBUS Anlaşması, Türkiye ile Avrupa ülkeleri arasında otobüsle yapılan uluslararası arızi (tarifesiz) yolcu taşımalarını düzenler ve bu seferlerde INTERBUS Seyahat Belgesi bulundurulur.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ulr_035",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Uluslararası eşya taşımacılığında 'Menşe Şahadetnamesi' (Certificate of Origin) neyi belgeler?",
+    "options": [
+      "Şoförün doğum yerini",
+      "Taşınan eşyanın hangi ülkede üretildiğini (menşeini)",
+      "Aracın üretim yılını",
+      "Nakliye firmasının kuruluş tarihini"
+    ],
+    "correctIndex": 1,
+    "explanation": "Menşe Şahadetnamesi, ihraç edilen malın hangi ülke menşeli olduğunu ticaret odası onayıyla belgeleyen ve gümrük vergi oranlarını belirleyen resmi dış ticaret evrakıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  }
+]

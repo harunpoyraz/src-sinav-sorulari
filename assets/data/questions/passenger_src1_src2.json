@@ -1,0 +1,542 @@
+[
+  {
+    "id": "ylc_001",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Karayolu Taşıma Yönetmeliği'ne göre tarifeli yolcu taşımalarında her bir yolcunun ücretsiz bagaj hakkı kaç kilogramdır?",
+    "options": ["15 kg", "20 kg", "30 kg", "50 kg"],
+    "correctIndex": 2,
+    "explanation": "Karayolu Taşıma Yönetmeliği'ne göre yolcunun 30 kilograma kadar olan bagajı ücretsiz taşınır; bagajlar yolcu taşınan bölümün içine değil, bagaj bölümüne yerleştirilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_002",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yurt içi ve uluslararası yolcu taşımalarında, otobüslerde bulunması zorunlu olan ve yolcuların kaza sonucu ölüm/yaralanma riskini güvence altına alan sigorta hangisidir?",
+    "options": [
+      "Kasko Sigortası",
+      "Zorunlu Karayolu Taşımacılık Mali Sorumluluk Sigortası ve Zorunlu Koltuk Ferdi Kaza Sigortası",
+      "Nakliyat Emtia Sigortası",
+      "Konut Sigortası"
+    ],
+    "correctIndex": 1,
+    "explanation": "4925 sayılı Kanun uyarınca şehirlerarası ve uluslararası yolcu taşımacılığı yapan otobüslerde Zorunlu Karayolu Taşımacılık Mali Sorumluluk Sigortası (ve Koltuk Ferdi Kaza teminatı) bulunmadan sefere çıkılamaz.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_003",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Tarifeli yolcu taşımalarında, yolcunun bileti üzerinde yer alması zorunlu bilgiler arasında hangisi BULUNMAZ?",
+    "options": [
+      "Yolcunun adı ve soyadı",
+      "Kalkış ve varış yerleri ile sefer tarihi/saati",
+      "Koltuk numarası ve taşıma ücreti",
+      "Yolcunun yıllık gelir beyanı"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yolcu biletinde yetki belgesi sahibinin unvanı, yolcunun adı-soyadı, kalkış-varış yeri, hareket tarihi-saati, koltuk numarası ve ücreti bulunmak zorundadır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_004",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Karayolu Taşıma Yönetmeliği'ne göre 6 yaşın altındaki çocuklar için ayrı koltuk talep edilmemesi halinde bilet uygulaması nasıldır?",
+    "options": [
+      "Tam bilet ücreti alınır",
+      "Yüzde 50 indirimli bilet kesilir",
+      "Bilet düzenlenmeksizin kucakta ücretsiz seyahat edebilirler",
+      "Otobüsle seyahat edemezler"
+    ],
+    "correctIndex": 2,
+    "explanation": "6 yaşın altındaki çocuklar ayrı koltuk istenmedikçe kucakta ücretsiz yolculuk edebilir; 6-12 yaş arası çocuklar (ve ayrı koltuk istenen 6 yaş altı) için geçerli ücret tarifesi üzerinden %30 indirim uygulanır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ylc_005",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Karayolu Taşıma Yönetmeliği'ne göre 6-12 yaş arası çocuklar için tarifeli yolcu biletlerinde uygulanan yasal indirim oranı en az yüzde kaçtır?",
+    "options": ["%10", "%20", "%30", "%50"],
+    "correctIndex": 2,
+    "explanation": "6 yaş ve üzeri tüm yolcuların ayrı koltukta seyahat etmesi zorunludur; 6-12 yaş arası çocuklara geçerli ücret tarifesi üzerinden %30 indirim uygulanır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_006",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Engelli yolcuların tarifeli şehirlerarası otobüs biletlerinde engelli kimlik kartı ibrazı ile yararlandığı yasal indirim oranı en az yüzde kaçtır?",
+    "options": ["%15", "%20", "%30", "%40"],
+    "correctIndex": 2,
+    "explanation": "Karayolu Taşıma Yönetmeliği'ne göre en az %40 engelli olduğunu belgeleyen yolculara, bilet ücretinde geçerli tarife üzerinden en az %30 indirim (20 koltuklu araçta 1, fazlasında 2 kişiye kadar %40'a varan kotalar kapsamında) uygulanır; temel yasal asgari oran %30'dur.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ylc_007",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Tarifeli yolcu taşımalarında, otobüsün yolcu indirme ve bindirme yapabileceği yerler nerelerdir?",
+    "options": [
+      "Otoyol kenarındaki her boş alan",
+      "Yalnızca kalkış ve varış terminalleri ile izin verilen ara durak/cep noktaları",
+      "Şehir içi trafik ışıklarının önü",
+      "Köprü üstleri ve kavşaklar"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tarifeli yolcu taşımacılığında yolcu alma ve bırakma işlemleri mutlaka terminallerde ve yönetmelikçe izin verilmiş ara duraklarda yapılmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_008",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Şehirlerarası otobüs yolculuğunda yolcuların emniyet kemeri takma zorunluluğu hakkında hangisi doğrudur?",
+    "options": [
+      "Sadece şoför takmalıdır",
+      "Sadece ön sıradaki yolcular takmalıdır",
+      "Otobüs içindeki tüm yolcular seyahat süresince emniyet kemerlerini takmak zorundadır",
+      "Gece yolculuklarında zorunlu değildir"
+    ],
+    "correctIndex": 2,
+    "explanation": "2918 sayılı Kanun ve Yönetmelik gereği şehirlerarası otobüslerde sürücü ve tüm yolcuların emniyet kemeri takması zorunludur; şoför/muavin hareket öncesi anonsla uyarmakla yükümlüdür.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_009",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yolcunun bagajında tehlikeli madde (patlayıcı, parlayıcı, akıcı kimyasal vb.) taşımasına izin verilir mi?",
+    "options": [
+      "Ek ücret öderse izin verilir",
+      "Sadece gece seferlerinde izin verilir",
+      "Kesinlikle yasaktır; yolcu otobüslerinin bagajında tehlikeli madde taşınamaz",
+      "5 kilograma kadar izin verilir"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yolcu güvenliğini tehdit eden patlayıcı, yanıcı, zehirli ve kötü kokulu maddeler kesinlikle yolcu otobüslerine ve bagajlarına kabul edilemez.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_010",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Tarifesiz (turizm/grup) yolcu taşımacılığı yapan D2 veya B2 yetki belgeli bir araçta sefere çıkarken aşağıdakilerden hangisinin araçta bulundurulması zorunludur?",
+    "options": [
+      "Yalnızca bireysel yolcu biletleri",
+      "Taşıma sözleşmesi, fatura ve yolcu listesi (U-ETDS kaydı)",
+      "Kargo irsaliyesi",
+      "Gümrük TIR karnesi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tarifesiz taşımalarda tek tek bilet kesilmez; grup için yapılan taşıma sözleşmesi, fatura ve taşınan yolcuların kimlik bilgilerini içeren yolcu listesi (ve U-ETDS bildirimi) zorunludur.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_011",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Otobüsle yolcu taşırken öfkeli veya şikayetçi bir yolcuyla karşılaşan profesyonel bir sürücü nasıl davranmalıdır?",
+    "options": [
+      "Sesini yükselterek yolcuyu susturmalıdır",
+      "Yolcuyu dinlemeli, empati kurarak sakin ve saygılı bir dille çözüm odaklı bilgi vermelidir",
+      "Aracı yolun ortasında durdurup yolcuyu indirmelidir",
+      "Tartışmaya girerek haklı olduğunu kanıtlamalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Etkili iletişimde aktif dinleme, sakin ses tonu ve empati gerilimi düşürür; sürüş güvenliğini riske atacak tartışmalardan kesinlikle kaçınılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_012",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Aşağıdakilerden hangisi iletişimde 'empati' kavramının doğru tanımıdır?",
+    "options": [
+      "Karşıdaki kişiye acımak",
+      "Kendini karşısındaki kişinin yerine koyarak olaylara onun bakış açısıyla bakmak ve duygularını anlamak",
+      "Karşıdaki kişinin her isteğine körü körüne evet demek",
+      "Sadece kendi düşüncelerini anlatmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Empati, karşımızdaki kişinin duygu ve düşüncelerini doğru anlayıp bunu ona hissettirebilmektir; sempati (aynı duyguya kapılmak) ile karıştırılmamalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_013",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yolcu taşımacılığında 'beden dili' iletişimin hangi yönünü oluşturur?",
+    "options": [
+      "Yazılı iletişim",
+      "Sözsüz iletişim (jest, mimik, duruş, göz teması)",
+      "Sadece kurumsal yazışmalar",
+      "Trafik levhaları"
+    ],
+    "correctIndex": 1,
+    "explanation": "Beden dili (göz teması, gülümseme, duruş, el-kol hareketleri) sözsüz iletişimin temelidir ve yüz yüze iletişimde mesajın büyük kısmını karşı tarafa aktarır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_014",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yolcu bagajlarının karışmaması ve kaybolmaması için taşımacının yükümlülüğü nedir?",
+    "options": [
+      "Bagajların sorumluluğu tamamen yolcuya aittir",
+      "Her bagaja numaralı bagaj etiketi takmak ve karşılığında yolcuya bagaj fişi (kuponu) vermek",
+      "Bagajları koltuk aralarına koymak",
+      "Sadece büyük valizleri kaydetmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Taşımacı bagaj teslim alırken etiketlemek ve yolcuya karşılık fişi vermekle yükümlüdür; bagajın zayi veya hasarından sorumludur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_015",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Otobüsün acil çıkış kapıları ve acil çıkış cam kırma çekiçleri hakkında aşağıdakilerden hangisi doğrudur?",
+    "options": [
+      "Hırsızlığı önlemek için kilitli tutulmalıdır",
+      "Önleri bagaj veya eşya ile kesinlikle kapatılmamalı, her an kolayca ulaşılabilir ve çalışır durumda olmalıdır",
+      "Sadece şoförün bilmesi yeterlidir",
+      "Çekiçler bagajda saklanmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Acil çıkış kapıları, tavan kapakları ve cam kırma çekiçleri yangın veya devrilme anında hayat kurtarır; önleri daima açık olmalı ve işaretleri görünür olmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_016",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Tarifeli yolcu taşımacılığında biletli bir yolcu, sefer saatinden en az kaç saat önce başvurursa bilet ücretinin tamamını iade alabilir veya biletini açığa aldırabilir?",
+    "options": ["2 saat önce", "6 saat önce", "12 saat önce (veya 24 saat kuralı: 24 saat önce iade, 12 saat önce açık bilet)", "48 saat önce"],
+    "correctIndex": 2,
+    "explanation": "Karayolu Taşıma Yönetmeliği'ne göre seferden en az 24 saat önce başvurulursa ücret iadesi, en az 12 saat önce başvurulursa 6 ay geçerli açık bilet hakkı tanınır.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ylc_017",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Otobüs içinde yolcuların görebileceği bir yerde aşağıdakilerden hangisinin bulunması gerekir?",
+    "options": [
+      "Şoförün ikametgah adresi",
+      "Emniyet kemeri uyarı levhası, sigara içilmez işareti ve acil çıkış yönlendirmeleri",
+      "Aracın satış faturası",
+      "Motor şase planı"
+    ],
+    "correctIndex": 1,
+    "explanation": "4207 sayılı Kanun gereği toplu taşıma araçlarında tütün mamulü tüketimi yasaktır; emniyet kemeri, acil çıkış ve sigara yasağı uyarıları yolcuların görebileceği yerlerde bulunmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_018",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Sürüş sırasında sürücünün aşırı stres ve öfke (yol öfkesi / road rage) yaşaması aşağıdakilerden hangisine yol açar?",
+    "options": [
+      "Daha dikkatli ve sakin sürüşe",
+      "Riskli manevralara, takip mesafesinin daralmasına ve kaza ihtimalinin ciddi biçimde artmasına",
+      "Yakıt tüketiminin azalmasına",
+      "Yolcuların kendini daha güvende hissetmesine"
+    ],
+    "correctIndex": 1,
+    "explanation": "Öfke ve stres muhakeme yeteneğini bozar, agresif sürüşe (ani fren, yakın takip, hatalı sollama) yol açarak kaza riskini katlar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_019",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yolcu otobüslerinde ayakta yolcu taşınması hakkında aşağıdakilerden hangisi doğrudur?",
+    "options": [
+      "Şehirlerarası otobüslerde koridorda ayakta yolcu taşınabilir",
+      "Şehirlerarası yolcu taşımacılığında koltuk sayısı dışında ayakta yolcu taşınması kesinlikle yasaktır",
+      "Kısa mesafelerde 10 kişiye kadar serbesttir",
+      "Yolcu razı olursa taşınabilir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Şehirlerarası otobüslerde ruhsatta yazılı oturma yeri (koltuk) sayısından fazla ve ayakta yolcu taşınması kesinlikle yasaktır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_020",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Hareket saatinden önce terminalde yolculara verilen bilette yazılı seferin taşımacı tarafından geçerli mücbir sebep olmaksızın iptal edilmesi durumunda taşımacı ne yapmakla yükümlüdür?",
+    "options": [
+      "Hiçbir sorumluluğu yoktur",
+      "Yolcunun ücretini iade etmek veya onayını alarak en yakın başka bir seferle ulaşımını sağlamak",
+      "Sadece özür dilemek",
+      "Ücretin yarısını kesmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Taşımacı taahhüt ettiği seferi zamanında ve güvenli şekilde yapmakla sorumludur; kendi kusuruyla iptal veya gecikmede yolcunun mağduriyetini gidermek zorundadır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_021",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Aşağıdakilerden hangisi profesyonel bir yolcu şoföründe bulunması gereken 'hizmet kalitesi' unsurlarından biridir?",
+    "options": [
+      "Sefer sırasında yolcularla yüksek sesle kişisel telefon görüşmesi yapmak",
+      "Temiz ve düzenli kıyafet, zamanında kalkış/varış, yumuşak sürüş ve kibar hitap",
+      "Mola sürelerini haber vermeden kısaltmak",
+      "Yolcu sorularını yanıtsız bırakmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yolcu memnuniyeti ve kurumsal itibar; güvenli ve sarsıntısız sürüş, dakiklik, temiz görünüm ve saygılı iletişimle sağlanır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_022",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "A1 ve A2 yetki belgeleri hangi tür yolcu taşımacılığı için düzenlenir?",
+    "options": [
+      "Büyük otobüslerle şehirlerarası taşımacılık",
+      "Otomobille (ticari, önceden rezervasyonlu/kamu/turizm) yurt içi (A1) veya uluslararası (A2) yolcu taşımacılığı",
+      "Kamyonla eşya taşımacılığı",
+      "Motosikletle kurye dağıtımı"
+    ],
+    "correctIndex": 1,
+    "explanation": "A1 yurt içi, A2 ise uluslararası otomobille ticari yolcu taşımacılığı yetki belgeleridir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_023",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yolcu otobüslerinde evcil hayvan taşınmasına ilişkin Karayolu Taşıma Yönetmeliği kuralı nedir?",
+    "options": [
+      "Hiçbir koşulda evcil hayvan taşınamaz",
+      "Aşı karneli kedi, köpek (tehlike arz edenler hariç) ve kuşlar özel kafeslerinde kilitli olmak şartıyla bagajda veya belirli koşullarda (kucakta/koltukta) taşınabilir",
+      "Kafessiz olarak koridorda serbest bırakılabilir",
+      "Sadece şoförün kucağında taşınabilir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Güncel yönetmelik düzenlemeleriyle aşı karneli evcil hayvanlar özel kilitli kafeslerinde, diğer yolcuları rahatsız etmeyecek ve hijyen/güvenliği bozmayacak şekilde (belirli ağırlık ve kafes şartlarıyla) taşınabilir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_024",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Şehirlerarası otobüslerde sürücünün arkasındaki koltuklarda veya araç içinde yüksek sesle müzik/video açılması neden sakıncalıdır?",
+    "options": [
+      "Aküyü anında bitirdiği için",
+      "Sürücünün dışarıdan gelen siren, korna veya mekanik arıza seslerini duymasını engelleyip dikkatini dağıttığı için",
+      "Yakıt tüketimini iki katına çıkardığı için",
+      "Takografı durdurduğu için"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yüksek ses sürücünün işitsel algısını (ambulans sireni, lastik sesi, motor arıza sesi) maskeler ve konsantrasyonu düşürür.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_025",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "İletişimde 'sen dili' yerine 'ben dili' kullanmanın temel faydası nedir?",
+    "options": [
+      "Karşı tarafı suçlayarak tartışmayı büyütmek",
+      "Karşı tarafı savunmaya itmeden durumu ve duyguyu yapıcı biçimde ifade etmek",
+      "Yolcuyu susturmak",
+      "Resmi tutanak yerine geçmesi"
+    ],
+    "correctIndex": 1,
+    "explanation": "'Sen hep geç kalıyorsun' (sen dili) suçlayıcıdır; 'Sefer saatinde kalkabilmemiz için desteğinize ihtiyacım var' (ben/biz dili) iş birliği yaratır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_026",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yolcu otobüslerinde acil bir tahliye gerektiğinde sürücü ve personelin ilk önceliği ne olmalıdır?",
+    "options": [
+      "Bagajları kurtarmak",
+      "Öncelikle tüm yolcuları (çocuk, yaşlı ve engellilere yardım ederek) paniğe kapılmadan en güvenli alana tahliye etmek",
+      "Sigorta şirketini aramak",
+      "Sadece kendi çantasını almak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Acil durumlarda insan hayatı mutlak önceliktir; araç emniyete alınır (kontak/şalter kapatılır) ve tüm yolcular güvenli bölgeye çıkarıldıktan sonra 112 aranır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_027",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Trafik psikolojisinde 'risk telafisi' kavramı neyi ifade eder?",
+    "options": [
+      "Sigorta şirketinin hasarı ödemesini",
+      "ABS, ESP veya emniyet kemeri gibi güvenlik sistemlerine aşırı güvenen sürücünün daha hızlı ve riskli araç kullanması eğilimini",
+      "Trafik cezasını erken ödeyerek indirim almayı",
+      "Yedek şoför bulundurmayı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Risk telafisi, teknolojik güvenlik donanımlarının sürücüde sahte bir dokunulmazlık hissi yaratıp daha yüksek risk almasına neden olmasıdır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ylc_028",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Gece seferine çıkacak bir yolcu otobüsü sürücüsünün biyolojik saat (sirkadiyen ritim) açısından en çok uyku bastıran ve dikkatin düştüğü saat aralığı hangisidir?",
+    "options": [
+      "09:00 - 11:00",
+      "02:00 - 06:00 (özellikle sabaha karşı)",
+      "18:00 - 20:00",
+      "10:00 - 12:00"
+    ],
+    "correctIndex": 1,
+    "explanation": "İnsan biyolojisi gereği sabaha karşı 02:00-06:00 (ve öğleden sonra 14:00-16:00) aralığında vücut ısısı ve uyanıklık seviyesi en düşük noktaya iner; uyku kaynaklı kazaların büyük kısmı bu saatlerde olur.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_029",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yolcu indirme-bindirme sırasında araç durmadan kapıların açılması veya yolcu tamamen inmeden hareket edilmesi hangi açıdan yasaktır?",
+    "options": [
+      "Sadece yakıt tüketimini artırdığı için",
+      "Yolcuların düşme ve araç altında kalma tehlikesi doğurduğu için trafik güvenliğine aykırıdır",
+      "Sadece yağmurlu havalarda yasaktır",
+      "Yalnızca şehir dışında yasaktır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kapılar ancak araç tam olarak durduktan sonra açılmalı ve tüm yolcular güvenli şekilde inip bindikten ve kapılar tamamen kapandıktan sonra hareket edilmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_030",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yolcu taşımacılığında 'aktif dinleme' aşağıdakilerden hangisini içerir?",
+    "options": [
+      "Yolcu konuşurken sözünü sık sık kesmek",
+      "Göz teması kurmak, sözünü kesmeden dinlemek ve anladığını kısa geri bildirimlerle göstermek",
+      "Başka bir işle ilgilenirken 'hı hı' demek",
+      "Sadece son cümleyi duymak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Aktif dinleme, karşıdakine değer verildiğini hissettirir ve yanlış anlaşılmaları önler.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_031",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Şehirlerarası yolcu otobüslerinde yolcu kabininde hangi belgeli/kapsamlı ilk yardım çantası ve yangın söndürücü bulundurulmalıdır?",
+    "options": [
+      "Sadece 1 adet 1 kg yangın tüpü yeterlidir",
+      "Yönetmelikte belirtilen standartlarda en az 1 adet 6 kg'lık yangın söndürme cihazı (veya iki adet toplam 6 kg) ve standart ilk yardım çantası",
+      "Yangın tüpü bagajın en dibinde kilitli olmalıdır",
+      "İlk yardım çantası isteğe bağlıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Otobüslerde sürücünün hemen ulaşabileceği yerde yönetmeliğe uygun kapasitede (en az 6 kg) bakımlı yangın söndürücü ve standart ilk yardım çantası bulundurulması zorunludur.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_032",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Görme veya işitme engelli bir yolcuya yardım ederken en doğru davranış hangisidir?",
+    "options": [
+      "Haber vermeden kolundan tutup çekmek",
+      "Kendini tanıtmak, nasıl yardımcı olabileceğini sormak, işitme engelliyle yüz yüze ve anlaşılır konuşmak",
+      "Yüksek sesle bağırmak",
+      "Arka koltuklara oturtup ilgilenmemek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Engelli yolculara saygılı, izin alarak ve ihtiyaçlarını sorarak destek olmak hem yasal erişilebilirlik hem mesleki etik gereğidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_033",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Turizm veya okul/personel servis taşımacılığı yapan araçlarda hız ve güzergah kurallarına uymamanın yanında en kritik güvenlik sorumluluğu nedir?",
+    "options": [
+      "Yolcuları hızlıca indirmek için kapıyı erken açmak",
+      "Yolcuların/öğrencilerin güvenli biniş-inişini sağlamak ve sefer sonunda araçta unutulan yolcu/çocuk kalmadığını fiziksel olarak kontrol etmek",
+      "Mola vermeden kesintisiz sürmek",
+      "Sadece şoför aynasından arkaya bakmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Özellikle servis ve grup taşımalarında iniş-biniş güvenliği ve araç içi son kontrol (unutulan çocuk/yolcu kontrolü) hayati önem taşır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_034",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yolcu taşımacılığında ücret tarifeleri ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": [
+      "Firmalar her yolcuya keyfi farklı fiyat uygulayabilir",
+      "Tarifeli yolcu taşımalarında ücret tarifeleri Bakanlığa bildirilmek ve yolcuların görebileceği yerlerde ilan edilmek zorundadır",
+      "Ücret tarifesi gizli tutulur",
+      "Sadece yaz aylarında tarife bildirilir"
+    ],
+    "correctIndex": 1,
+    "explanation": "4925 sayılı Kanun'a göre tarifeli taşımalarda ücret ve zaman tarifeleri düzenlenip Bakanlığa bildirilir ve görülebilir şekilde ilan edilir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ylc_035",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Otobüs mola tesisinde mola süresi dolduğunda hareket etmeden önce şoför/yardımcı personel mutlaka ne yapmalıdır?",
+    "options": [
+      "Korna çalıp hemen hareket etmelidir",
+      "Yolcu sayımı yaparak tüm yolcuların araçta olduğundan emin olmalıdır",
+      "Sadece ön sıralara bakmalıdır",
+      "Bagaj kapaklarını açık bırakıp kontrol etmelidir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Moladan sonra yolcu sayımı yapmak ve bagaj kapaklarının kilitli olduğunu kontrol etmek yolcu unutulmasını ve bagaj düşmesini önler.",
+    "difficulty": "easy",
+    "isTrap": false
+  }
+]

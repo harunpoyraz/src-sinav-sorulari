@@ -1,0 +1,862 @@
+[
+  {
+    "id": "ilr_001",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Zorunlu Trafik Sigortası şirketi zarar gören üçüncü kişiye tazminat ödedikten sonra, aşağıdaki hangi durumda ödediği parayı kusurlu kendi sigortalısından geri isteyebilir (rücu hakkı)?",
+    "options": [
+      "Hava yağmurlu olduğu için",
+      "Sürücünün ehliyetsiz olması, alkol/uyuşturucu etkisinde kaza yapması veya istiap haddini aşırı aşması halinde",
+      "Kaza gece meydana geldiğinde",
+      "Araç 5 yaşından büyük olduğunda"
+    ],
+    "correctIndex": 1,
+    "explanation": "Zorunlu Trafik Sigortası mağdur karşı tarafı koruyup ödemeyi yapar; ancak kaza kasten, ehliyetsiz, alkollü/uyuşturuculu veya aşırı yükle yapılmışsa sigorta şirketi bu tutarı araç sahibine/sürücüye rücu eder.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ilr_002",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Zorunlu Trafik Sigortası limitlerinin yetmediği büyük maddi/bedeni hasarlı kazalarda üst limiti tamamlayan isteğe bağlı sigorta teminatı hangisidir?",
+    "options": [
+      "İMM (İhtiyari Mali Mesuliyet) Sigortası",
+      "DASK",
+      "Hayat Sigortası",
+      "Seyahat Sağlık Sigortası"
+    ],
+    "correctIndex": 0,
+    "explanation": "İMM (İhtiyari Mali Mesuliyet), lüks araç veya zincirleme kaza gibi durumlarda Zorunlu Trafik Sigortası limitini aşan üçüncü şahıs zararlarını karşılayan çok kritik bir ek teminattır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_003",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Uluslararası veya yurt içi eşya taşımacılığında nakliyecinin taşıdığı yüke (emtiaya) karşı hukuki sorumluluğunu teminat altına alan sigorta türü hangisidir?",
+    "options": [
+      "Koltuk Ferdi Kaza Sigortası",
+      "CMR Sigortası (Uluslararası) / Taşıyıcı Mali Sorumluluk (FFL) Sigortası",
+      "Zorunlu Trafik Sigortası",
+      "Deprem Sigortası"
+    ],
+    "correctIndex": 1,
+    "explanation": "Zorunlu Trafik Sigortası aracın kendi taşıdığı yükü kapsamaz! Taşınan yükteki hasar/kayıp sorumluluğu için CMR veya Yurt İçi Taşıyıcı Sorumluluk Sigortası yaptırılır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ilr_004",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Karayolu Taşıma Yönetmeliği'ne göre yetki belgesi sahipleri, unvan, adres, taşıt veya yönetici değişikliklerini Ulaştırma ve Altyapı Bakanlığına en geç kaç gün içinde bildirmek zorundadır?",
+    "options": ["7 gün", "30 gün", "60 gün (değişikliklerin niteliğine göre genel bildirim süresi 60 / 90 gün — standart bildirim 60 gün)", "1 yıl"],
+    "correctIndex": 2,
+    "explanation": "Karayolu Taşıma Yönetmeliği uyarınca yetki belgesi sahipleri adres, unvan, ortaklık ve benzeri değişiklikleri meydana geldiği tarihten itibaren en geç 60 gün içinde Bakanlığa bildirmelidir.",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_005",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "4857 sayılı İş Kanunu'na göre normal haftalık çalışma süresi en fazla kaç saattir?",
+    "options": ["35 saat", "40 saat", "45 saat", "56 saat"],
+    "correctIndex": 2,
+    "explanation": "4857 sayılı İş Kanunu'nda genel haftalık çalışma süresi en çok 45 saattir; bunu aşan çalışmalar fazla çalışma (mesai) olarak %50 zamlı ücretlendirilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_006",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu'na göre aşağıdakilerden hangisi çalışanın (şoför/kurye) temel yükümlülüklerinden biridir?",
+    "options": [
+      "Kişisel koruyucu donanımları (yelek, eldiven, emniyet kemeri vb.) doğru kullanmak ve ciddi tehlike gördüğünde işverene derhal bildirmek",
+      "Araç arızalarını gizleyip sefere çıkmak",
+      "Güvenlik ekipmanlarını araçtan çıkarmak",
+      "İş güvenliği eğitimlerine katılmamak"
+    ],
+    "correctIndex": 0,
+    "explanation": "6331 sayılı Kanun'a göre çalışanlar kendilerinin ve başkalarının güvenliğini korumak, verilen koruyucu ekipmanları doğru kullanmak ve araç/ekipman eksiklerini derhal bildirmekle yükümlüdür.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_007",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Modern Euro 6 dizel motorlarda egzoz gazındaki kurum (partikül) maddelerini tutarak çevre kirliliğini önleyen parça hangisidir?",
+    "options": [
+      "DPF (Dizel Partikül Filtresi)",
+      "Alternatör",
+      "Marş motoru",
+      "Termostat"
+    ],
+    "correctIndex": 0,
+    "explanation": "DPF (Dizel Partikül Filtresi) egzozdaki zararlı is ve kurum parçacıklarını hapseder ve yüksek sıcaklıkta yakarak (rejenerasyon) temizler; iptal edilmesi çevre suçu ve muayeneden ağır kusurdur.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_008",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Dizel araçlarda 'EGR (Egzoz Gazı Devridaim) Valfi'nin temel görevi nedir?",
+    "options": [
+      "Yakıt deposunu soğutmak",
+      "Egzoz gazının bir kısmını yanma odasına geri göndererek yanma sıcaklığını düşürmek ve zararlı azot oksit (NOx) emisyonunu azaltmak",
+      "Lastik basıncını dengelemek",
+      "Fren hidroliğini pompalamak"
+    ],
+    "correctIndex": 1,
+    "explanation": "EGR sistemi yanma sıcaklığını kontrol altında tutarak atmosfere salınan zararlı NOx gazlarını azaltır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_009",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Çevre dostu (eko) sürüşte aracın gereksiz yere uzun süre rölantide çalıştırılması neden önerilmez?",
+    "options": [
+      "Hem gereksiz yakıt tüketimine hem de karbonmonoksit/karbondioksit emisyonunun ve motor kurumlanmasının artmasına neden olur",
+      "Aküyü patlatır",
+      "Lastikleri aşındırır",
+      "Frenleri kilitler"
+    ],
+    "correctIndex": 0,
+    "explanation": "1 dakikadan uzun beklemelerde (yükleme, hemzemin geçit vb.) motorun kapatılması yakıt tasarrufu sağlar ve hava kirliliğini azaltır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_010",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Araçta hava filtresinin aşırı kirli ve tıkalı olması motorda neye yol açar?",
+    "options": [
+      "Motor daha az yakıt yakar",
+      "Silindirlere yeterli temiz hava giremediği için yakıt tüketimi artar, çekiş düşer ve egzozdan siyah duman çıkar",
+      "Yağ basıncı iki katına çıkar",
+      "Frenler tutmaz"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tıkalı hava filtresi zengin (hava eksik) karışıma sebep olur; performans düşer, yakıt sarfiyatı ve kara duman artar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_011",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Egzozdan yoğun MAVİ duman çıkması motorda genellikle hangi arızanın habercisidir?",
+    "options": [
+      "Sadece soğuk havanın su buharı",
+      "Motorun yağ yaktığının (segman, piston veya supap lastiklerinin aşındığının)",
+      "Akünün bittiğinin",
+      "Lastik basıncının düştüğünün"
+    ],
+    "correctIndex": 1,
+    "explanation": "Egzoz duman renkleri: Siyah duman = fazla yakıt/tıkalı hava filtresi-enjektör; Mavi duman = motor yağ yakıyor; Kalıcı yoğun Beyaz duman = soğutma suyu yanma odasına karışıyor (silindir kapak contası).",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ilr_012",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Diferansiyel mekanizmasının araçtaki temel görevi nedir?",
+    "options": [
+      "Motoru soğutmak",
+      "Virajlarda içte kalan tekerleğin daha yavaş, dıştaki tekerleğin daha hızlı dönmesini sağlayarak aracın savrulmadan ve lastikleri sürüklemeden dönmesini sağlamak",
+      "Aküyü şarj etmek",
+      "Fren havasını üretmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Virajda dış tekerlek daha uzun yol alır; diferansiyel güç aktarımını korurken iki tekerleğin farklı devirlerde dönmesine olanak tanır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_013",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Araçta şarj sisteminin (alternatör / dinamo) temel görevi nedir?",
+    "options": [
+      "Motor çalışırken aracın elektrik ihtiyacını karşılamak ve aküyü şarj etmek",
+      "Sadece motoru ilk çalıştırmak",
+      "Yakıtı basınçlandırmak",
+      "Fren balatasını soğutmak"
+    ],
+    "correctIndex": 0,
+    "explanation": "Marş motoru ilk hareketi aküden alarak verir; motor çalıştıktan sonra elektrik üretimini ve akü şarjını alternatör (şarj dinamosu) üstlenir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_014",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Araç süspansiyon sisteminde bulunan amortisörlerin temel görevi nedir?",
+    "options": [
+      "Yoldan gelen darbelerde yayların yaptığı salınımı (zıplamayı) sönümleyerek tekerleklerin yerle sürekli temasını sağlamak",
+      "Motor devrini yükseltmek",
+      "Vites değiştirmek",
+      "Egzoz sesini artırmak"
+    ],
+    "correctIndex": 0,
+    "explanation": "Patlak veya zayıf amortisörler aracın yol tutuşunu bozar, fren mesafesini uzatır ve lastiklerde düzensiz aşınmaya yol açar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_015",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Trafik psikolojisinde 'seçici dikkat' ve 'bölünmüş dikkat' açısından sürüşte en büyük tehlike nedir?",
+    "options": [
+      "Sadece yola ve aynalara odaklanmak",
+      "Sürüş sırasında cep telefonu, yemek yeme veya yolcuyla tartışma gibi ikincil görevlere dikkat bölünmesi sonucu tehlikelerin geç fark edilmesi",
+      "Yol levhalarını okumak",
+      "Takip mesafesini korumak"
+    ],
+    "correctIndex": 1,
+    "explanation": "İnsan beyni aynı anda iki karmaşık göreve tam odaklanamaz; ikincil bir işle uğraşmak 'gözü açık ama görmeme' (inattentional blindness) etkisine neden olur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_016",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Uzun ve düz otoyollarda saatlerce sabit hızla araç kullanan sürücülerde ortaya çıkan 'otoyol hipnozu' (yol körlüğü) nasıl önlenir?",
+    "options": [
+      "Gözleri tek bir noktaya sabitleyip hiç mola vermemek",
+      "Her 2 saatte bir kısa mola vermek, gözleri aktif olarak aynalar-yol-ufuk arasında gezdirmek, kabini serin ve havadar tutmak",
+      "Hızı 150 km/s'e çıkarmak",
+      "Kabin ısıtıcısını sonuna kadar açmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Otoyol hipnozunda sürücü uyanık görünse de bilinç otomatik pilota geçip tehlikeyi algılayamaz; düzenli mola, temiz hava ve aktif göz taraması bu etkiyi kırar.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_017",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Ağır vasıtalarda (kamyon, TIR, otobüs) kullanılan 'AEBS (Gelişmiş Acil Frenleme Sistemi)' ne işe yarar?",
+    "options": [
+      "Yokuşta el freni çeker",
+      "Radar/kamera ile öndeki araç veya engelle çarpışma riskini algılar, sürücüyü uyarır ve sürücü tepki vermezse otomatik acil fren uygular",
+      "Klima derecesini ayarlar",
+      "Takografı otomatik kapatır"
+    ],
+    "correctIndex": 1,
+    "explanation": "AEBS (Acil Frenleme) ve LDWS (Şerit Takip Uyarı Sistemi) yeni nesil ağır ticari araçlarda arkadan çarpma ve yoldan çıkma kazalarını büyük oranda azaltır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_018",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "LDWS (Şerit Takip / Şeritten Ayrılma Uyarı Sistemi) ne zaman sürücüyü uyarır?",
+    "options": [
+      "Sinyal verilerek şerit değiştirildiğinde",
+      "Sinyal verilmeden istemsiz olarak (uyuklama/dalma sonucu) şerit çizgisinin dışına çıkılmaya başlandığında",
+      "Sadece park ederken",
+      "Sadece kırmızı ışıkta"
+    ],
+    "correctIndex": 1,
+    "explanation": "LDWS, kameralarla yol şerit çizgilerini izler ve sürücü sinyal vermeden şeritten kayarsa sesli/titreşimli uyarı verir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_019",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Trafik kazalarının sebepleri istatistiksel olarak incelendiğinde kazaların yaklaşık %90'ına yakın en büyük kısmı hangi faktörden kaynaklanır?",
+    "options": [
+      "Hava durumu",
+      "İnsan (sürücü ve yaya kusurları)",
+      "Araç üretim hatası",
+      "Yol tabelası rengi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Trafik kazalarının ezici çoğunluğu (yaklaşık %88-90'ı) hız, dikkatsizlik, uykusuzluk, alkol ve kural ihlali gibi insan faktöründen kaynaklanır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_020",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "E-80 (Avrupa E-Yolu / TEM) uluslararası karayolu koridoru Türkiye'yi hangi iki uç arasında doğu-batı ekseninde boydan boya geçer?",
+    "options": [
+      "İzmir - Antalya",
+      "Kapıkule (Edirne) sınırından başlayıp İstanbul - Ankara/Bolu - Erzurum üzerinden Gürbulak (Ağrı/İran) sınırına kadar",
+      "Samsun - Mersin",
+      "Çanakkale - Muğla"
+    ],
+    "correctIndex": 1,
+    "explanation": "E-80 (TEM koridoru) Avrupa'yı Türkiye üzerinden İran ve Asya'ya bağlayan en önemli uluslararası doğu-batı transit güzergahıdır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_021",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Harita üzerinde eş yükselti eğrilerinin (izohips) birbirine ÇOK YAKIN çizilmesi o bölgede arazi/yol eğiminin nasıl olduğunu gösterir?",
+    "options": [
+      "Yolun tamamen dümdüz olduğunu",
+      "Arazinin çok dik ve yolun yüksek eğimli (rampa/uçurum) olduğunu",
+      "Bölgede deniz bulunduğunu",
+      "Otoyol olduğunu"
+    ],
+    "correctIndex": 1,
+    "explanation": "İzohipsler sıklaştıkça eğim artar (dik rampa), seyrekleştikçe arazi düzleşir. Ağır vasıta rota planlamasında yakıt ve fren güvenliği için önemlidir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_022",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Haritalarda yön oku özel olarak gösterilmemişse haritanın ÜST kenarı daima hangi ana yönü gösterir?",
+    "options": ["Güney", "Doğu", "Kuzey", "Batı"],
+    "correctIndex": 2,
+    "explanation": "Standart haritalarda üst kenar Kuzey, alt kenar Güney, sağ kenar Doğu, sol kenar Batı yönünü gösterir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_023",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Aşağıdaki plaka kodu - il eşleştirmelerinden hangisi DOĞRUDUR?",
+    "options": [
+      "35: Ankara · 06: İzmir",
+      "34: İstanbul · 06: Ankara · 35: İzmir · 16: Bursa",
+      "01: Antalya · 07: Adana",
+      "41: Konya · 42: Kocaeli"
+    ],
+    "correctIndex": 1,
+    "explanation": "Doğru kodlar: 01 Adana, 06 Ankara, 07 Antalya, 16 Bursa, 34 İstanbul, 35 İzmir, 41 Kocaeli, 42 Konya.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_024",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Uluslararası taşıt tanıma kodlarından 'D', 'F', 'NL', 'A', 'BG' sırasıyla hangi ülkeleri temsil eder?",
+    "options": [
+      "Danimarka - Finlandiya - Norveç - Arnavutluk - Belçika",
+      "Almanya (D) - Fransa (F) - Hollanda (NL) - Avusturya (A) - Bulgaristan (BG)",
+      "Almanya - Fransa - Norveç - Azerbaycan - Belçika",
+      "Danimarka - Fransa - Hollanda - Avusturya - Bosna"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sık çıkan uluslararası plaka kodları: D = Almanya, F = Fransa, NL = Hollanda, A = Avusturya, BG = Bulgaristan, GR = Yunanistan, I = İtalya, H = Macaristan, RO = Romanya, GE = Gürcistan, IR = İran.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ilr_025",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Uluslararası karayolu taşımacılığında 'E-Yolları' (örneğin E-80, E-90) numara sisteminde ÇİFT rakamlı yollar hangi eksende uzanır?",
+    "options": [
+      "Kuzey - Güney ekseninde",
+      "Doğu - Batı ekseninde",
+      "Sadece ada yollarıdır",
+      "Sadece köy yollarıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Avrupa E-Yol sisteminde sonu çift rakamlı ana yollar (E-80, E-90 gibi) Doğu-Batı yönünde, sonu tek rakamlı yollar (E-87, E-95 gibi) ise Kuzey-Güney yönünde uzanır.",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_026",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Sayısal (dijital) takograf sisteminde kaç farklı takograf kartı çeşidi bulunur?",
+    "options": [
+      "2 çeşit (Sürücü ve Polis)",
+      "4 çeşit: Sürücü Kartı (Beyaz), Şirket Kartı (Sarı), Servis/Atölye Kartı (Kırmızı), Kontrol/Denetim Kartı (Mavi)",
+      "3 çeşit",
+      "5 çeşit"
+    ],
+    "correctIndex": 1,
+    "explanation": "4 tip dijital takograf kartı vardır: Sürücü (Beyaz - 5 yıl), Şirket (Sarı - 5 yıl), Denetim/Polis (Mavi - 5 yıl), Servis/Kalibrasyon (Kırmızı - 1 yıl).",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ilr_027",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Sayısal takograf cihazında 'Şirket Kartı (Sarı Kart)' ne işe yarar?",
+    "options": [
+      "Şoför yerine araç kullanmak için takılır",
+      "İşletmenin kendi araçlarına ait takograf verilerini kilitlemek, indirmek ve arşivlemek için kullanılır",
+      "Aracın hız limitini kaldırmak için kullanılır",
+      "Polis cezalarını siler"
+    ],
+    "correctIndex": 1,
+    "explanation": "Şirket kartı araç verilerini firmanın sistemine güvenli indirmeyi ve başka firmaların veriyi görmemesini sağlar; sürüş kartı yerine kesinlikle kullanılamaz.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_028",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Sürücü, kendi sayısal takograf kartını (Sürücü Kartı) başka bir arkadaşına verip kullanmasına izin verirse veya takografa mıknatıs/hile cihazı takarsa ne olur?",
+    "options": [
+      "Sadece 50 TL uyarı cezası verilir",
+      "Ağır idari para cezası, takograf kartının iptali/el koyma ve adli (resmi belgede/veride sahtecilik) sorumluluk doğar",
+      "Hiçbir yaptırımı yoktur",
+      "Sadece ilk seferde serbesttir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Takograf manipülasyonu ve başkasının kartını kullanmak hem Türkiye'de hem Avrupa'da çok ağır para cezası, trafikten men ve adli suç kapsamındadır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_029",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Sürücü kartındaki veriler işletme tarafından en geç kaç günde bir, araç ünitesindeki (VU) veriler ise en geç kaç günde bir indirilip yedeklenmelidir?",
+    "options": [
+      "Sürücü kartı en geç 28 günde bir, araç ünitesi en geç 90 günde bir",
+      "Her ikisi de yılda bir",
+      "Her gün",
+      "5 yılda bir"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sayısal takograf yönetmeliğine göre sürücü kartı verileri en geç 28 günde bir, araç ünitesi verileri ise en geç 90 günde bir indirilerek 5 yıl saklanır.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ilr_030",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Sürücü, acil bir trafik sıkışıklığı nedeniyle tam 4,5 saat dolduğunda uygun park yeri bulamazsa AETR Md. 12 (istisna) kuralına göre ne yapmalıdır?",
+    "options": [
+      "Süreyi 3 saat daha aşabilir",
+      "Yol güvenliğini tehlikeye atmadan en yakın uygun durma yerine ulaştığında derhal durmalı, takograf çıktısı alıp arkasına sapma gerekçesini elle yazıp imzalamalıdır",
+      "Takograf kartını çıkarmalıdır",
+      "Otobanın orta şeridinde durmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "AETR Md. 12 yalnızca öngörülemeyen güvenlik/park zorunluluğunda en yakın güvenli alana ulaşmaya izin verir; ancak varır varmaz çıktıya gerekçe yazıp imzalamak zorunludur.",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_031",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Kazazedede soğuk terleme, halsizlik, titreme ve bilinç bulanıklığı ile seyreden ani kan şekeri düşmesi (hipoglisemi) durumunda bilinci AÇIKSA ilk yardım olarak ne verilir?",
+    "options": [
+      "Ağızdan tuzlu su",
+      "Ağızdan kesme şeker, meyve suyu veya şekerli su",
+      "Hiçbir şey verilmez",
+      "Sıcak kahve"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bilinci açık kan şekeri düşüklüğünde ağızdan şeker/şekerli içecek hızla hayat kurtarır. Bilinci kapalıysa ağızdan kesinlikle hiçbir şey verilmez, 112 aranır ve yan yatırılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_032",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Kalp krizi şüphesi (göğüs ortasında baskı/sıkışma, sol kola-çeneye yayılan ağrı, soğuk terleme) gösteren bilinci açık bir kişiye ilk yardım nasıl yapılır?",
+    "options": [
+      "Koşturularak hastaneye götürülür",
+      "Derhal dinlenmeye alınır (yarı oturur pozisyon), yakası gevşetilir, sakinleştirilir, 112 aranır ve varsa doktorun verdiği kendi dilaltı ilacı almasına yardım edilir",
+      "Sırtüstü yatırılıp bacakları 30 cm kaldırılır",
+      "Bol yemek yedirilir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kalp krizinde hareket ettirmek kalbin oksijen ihtiyacını artırır; hasta derhal dinlendirilir, yarı oturur pozisyon verilir ve 112 çağrılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_033",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Kapalı bir garajda çalışan araç egzozundan kaynaklanan karbonmonoksit (CO) zehirlenmesinde ilk yardımcı ne yapmalıdır?",
+    "options": [
+      "Garajın içinde uzun süre kalıp masaj yapmalıdır",
+      "Kendi güvenliğini koruyarak ortamı derhal havalandırmalı, kişiyi temiz havaya çıkarmalı, ABC değerlendirip 112'yi aramalıdır",
+      "Kişiye süt içirmelidir",
+      "Kişiyi soğuk suya sokmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Karbonmonoksit renksiz ve kokusuzdur; ilk yardımcı önce kendi zehirlenmesini önleyerek hastayı hızla temiz havaya almalı ve 112'yi çağırmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_034",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Güneş/sıcak çarpması geçiren (cildi sıcak-kuru, baş ağrısı/bulantısı olan) bir sürücü veya yolcuya nasıl ilk yardım uygulanır?",
+    "options": [
+      "Sıcak battaniyeyle örtülür",
+      "Serin ve gölge bir yere alınır, giysileri gevşetilir, baş ve koltuk altlarına ılık/serin ıslak bez konur, bilinci açıksa yudum yudum su/tuzlu ayran verilir",
+      "Güneşte yatırılır",
+      "Sıcak çay içirilir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sıcak çarpmasında vücut ısısını kontrollü düşürmek gerekir; serin ortam, giysi gevşetme ve bilinç açıksa sıvı desteği uygulanır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_035",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Kaza sonucu kol veya bacakta uzuv (parmak/el/ayak) kopması meydana gelmişse kopan parça hastaneye nasıl taşınmalıdır?",
+    "options": [
+      "Doğrudan buzun içine gömülerek",
+      "Su dolu kavanozun içine konarak",
+      "Temiz nemli gazlı beze sarılıp su geçirmez poşete konur, o poşet de içinde buzlu su bulunan ikinci bir poşete yerleştirilerek yaralı ile birlikte sevk edilir",
+      "Alkollü pamuğa sarılarak"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kopan uzuv doğrudan buzla temas ederse donup dokusu ölür! Çift poşet yöntemiyle soğuk ama kuru/nemli korunarak en geç 6 saat içinde hastaneye ulaştırılmalıdır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ilr_036",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Olay yerinde birden fazla yaralı varsa (triyaj) ilk yardımcının İLK ÖNCE müdahale etmesi gereken grup hangisidir?",
+    "options": [
+      "En çok bağıran ve kolu kırık olan yaralı",
+      "Solunumu durmuş, hava yolu tıkalı veya şiddetli fışkıran atardamar kanaması olan (sessiz/bilinci kapalı) yaralılar",
+      "Hafif sıyrığı olanlar",
+      "Ayakta durabilenler"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yüksek sesle bağırabilen yaralının hava yolu ve solunumu açıktır! Öncelik daima solunumu durmuş veya şiddetli kanaması olan sessiz/kritik yaralılardır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ilr_037",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Göze kimyasal (asit/baz/akü suyu) veya yabancı sıvı kaçtığında yapılacak acil ilk yardım nedir?",
+    "options": [
+      "Gözü sıkıca ovuşturmak",
+      "Gözü bol temiz akan su (veya göz yıkama solüsyonu) ile en az 15-20 dakika boyunca sağlam gözü kirletmeyecek yönde yıkamak ve acile başvurmak",
+      "Göze krem sürmek",
+      "Sadece kapatıp beklemek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kimyasal göz yanıklarında saniyeler önemlidir; etkilenen göz aşağıda kalacak şekilde en az 15-20 dakika bol suyla yıkanmalı ve asla ovuşturulmamalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_038",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Lastik yanağında yazan '295/80 R 22.5' ifadesindeki 'R' ve '22.5' sırasıyla neyi gösterir?",
+    "options": [
+      "R: Radyal lastik yapısı · 22.5: İnç cinsinden jant çapı",
+      "R: Römork lastiği · 22.5: Azami hız",
+      "R: Kış lastiği · 22.5: Diş derinliği",
+      "R: Rezerv lastik · 22.5: Ağırlık"
+    ],
+    "correctIndex": 0,
+    "explanation": "295 = taban genişliği (mm), 80 = yanak yükseklik oranı (%), R = Radyal gövde, 22.5 = jant çapı (inç).",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_039",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Kış lastiklerinin yanaklarında yasal olarak bulunması aranan sembol/işaret hangisidir?",
+    "options": [
+      "Sadece 'S' harfi",
+      "'M+S' (Çamur + Kar) ibaresi ve/veya 3 zirveli dağ içinde kar tanesi (3PMSF) sembolü",
+      "Sadece sarı çizgi",
+      "Sadece DOT kodu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yasal kış lastiği standartları M+S ve özellikle karlı performans testi onaylı 3PMSF (üç tepeli dağ içinde kar tanesi) sembolü ile tanımlanır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_040",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Ağır vasıtalarda 'makaslama' (jackknifing — çekici ile dorsenin çakı gibi katlanması) en çok hangi durumda meydana gelir?",
+    "options": [
+      "Düz kuru yolda sabit giderken",
+      "Kaygan zeminde (yağmur/buz) ani frenleme, aşırı retarder kullanımı veya virajda ani direksiyon hareketi sonucu çekici arka dingilinin kilitlenip dorsenin çekiciyi itmesiyle",
+      "Park halinde beklerken",
+      "Yokuş çıkarken 1. viteste"
+    ],
+    "correctIndex": 1,
+    "explanation": "Buzlu veya ıslak yolda boş veya hafif yüklü çekicide sert retarder/fren arka aksı kilitler ve arkadaki ağır dorse çekiciyi yana savurarak makaslamaya yol açar.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ilr_041",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Kaygan (buzlu/karlı) zeminlerde kamyon veya otobüste retarder (yavaşlatıcı) kullanımı konusunda doğru bilgi nedir?",
+    "options": [
+      "Buzlu yolda retarder en yüksek kademeye aniden çekilmelidir",
+      "Buzlu/çok kaygan yolda retarder yalnızca çekiş tekerleklerini frenlediği için arka tekerlekleri kilitleyip savrulmaya/makaslamaya yol açabilir; çok dikkatli veya kapalı tutulmalıdır",
+      "Retarder dört tekerleğe eşit basar",
+      "Retarder sadece park halinde çalışır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Retarder sadece tahrik (arka) dingiline etki eder; buzlu zeminde yüksek kademe retarder anında arka tekerlekleri kaydırır.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ilr_042",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Direksiyon tutuş pozisyonu (saat kadranı prensibi) modern hava yastıklı (airbag) araçlarda en güvenli nasıl olmalıdır?",
+    "options": [
+      "Tek elle 12 yönünden",
+      "İki elle '9:15' (veya '10:10') pozisyonunda, başparmaklar simidin dış/üst kısmında",
+      "Avuç içi ile tek elle çevirerek",
+      "Sadece alt kısımdan 6 yönünde"
+    ],
+    "correctIndex": 1,
+    "explanation": "9:15 tutuşu hem ani manevrada en yüksek hakimiyeti sağlar hem de hava yastığı açıldığında kolların yüze çarpmasını önler.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_043",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Koltuk başlığının (kafalık) doğru yükseklik ayarı nasıl olmalıdır?",
+    "options": [
+      "En aşağı seviyede boyun hizasında",
+      "Başlığın üst kenarı sürücünün başının üst hizasına yakın ve göz/kulak hizasını ortalayacak şekilde (arkadan çarpmada boyun kırbaç travmasını önlemek için)",
+      "Tamamen sökülerek",
+      "En geriye yatırılmış halde"
+    ],
+    "correctIndex": 1,
+    "explanation": "Alçak ayarlanmış kafalık arkadan çarpma kazalarında başın geriye bükülmesine ve ağır boyun kırığına (whiplash) yol açar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_044",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Karayolu Taşıma Kanunu'na göre yetki belgesi olmadan ticari taşımacılık (korsan taşımacılık) yapanlara ne uygulanır?",
+    "options": [
+      "Sadece sözlü uyarı",
+      "Ağır idari para cezası uygulanır ve ihlal tekrarında araç belirli süreyle trafikten men edilebilir",
+      "Sadece 5 ceza puanı",
+      "Hiçbir ceza yoktur"
+    ],
+    "correctIndex": 1,
+    "explanation": "4925 sayılı Kanun Md. 26 gereği yetki belgesiz ticari taşıma yapmak ve taşıt kartı olmadan çalışmak yüksek idari para cezasına ve trafikten men yaptırımına tabidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_045",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Trafik idari para cezasının tebliğ tarihinden itibaren 1 ay (güncel kanun: 15 gün/1 ay erken ödeme süresi — 1 ay içinde ödeme) içinde ödenmesi halinde ne kadar indirim uygulanır?",
+    "options": ["%10 indirim", "%25 indirim", "%50 indirim", "İndirim yapılmaz"],
+    "correctIndex": 1,
+    "explanation": "Trafik idari para cezalarının yasal erken ödeme süresi (tebliğden itibaren 1 ay) içinde peşin ödenmesi halinde %25 oranında indirim uygulanır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_046",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Mesleki Yeterlilik (SRC) belgesi olmadan ticari araç kullanan bir sürücü denetimde yakalanırsa idari para cezası kime kesilir?",
+    "options": [
+      "Sadece sürücüye",
+      "Sadece araç sahibine",
+      "Hem SRC belgesi olmayan sürücüye hem de onu çalıştıran işletmeye (ruhsat/yetki belgesi sahibine) ayrı ayrı ceza kesilir",
+      "Sadece yük göndericisine"
+    ],
+    "correctIndex": 2,
+    "explanation": "4925 sayılı Kanun uyarınca SRC belgesiz şoför çalıştırılması halinde hem şoföre hem de taşımacı işletmeye ayrı ayrı idari para cezası uygulanır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ilr_047",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Turboşarjlı dizel motorlu bir kamyon veya otobüsü uzun ve yüklü bir rampadan sonra stop etmeden önce neden 1-2 dakika rölantide çalıştırmak gerekir?",
+    "options": [
+      "Yakıt yakmak için",
+      "Çok yüksek devir ve sıcaklıkta dönen turbo milinin yağlanmaya devam ederek soğumasını sağlamak ve turbo arızasını önlemek için",
+      "Aküyü boşaltmak için",
+      "Fren havasını boşaltmak için"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sıcak motoru aniden stop etmek yağ basıncını keser ve aşırı sıcak turbo yatağındaki yağın yanıp kurumlaşarak turboyu bozmasına yol açar.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_048",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Fren hidroliği (sıvısı) zamanla neden periyodik olarak değiştirilmelidir?",
+    "options": [
+      "Rengi solduğu için",
+      "Higroskopik yapısı nedeniyle havadaki nemi (suyu) emip kaynama noktasının düşmesine ve yoğun frenlemede buhar kilidi (fren tutmaması) oluşmasına yol açtığı için",
+      "Sadece koku yaptığı için",
+      "Hiç değiştirilmez"
+    ],
+    "correctIndex": 1,
+    "explanation": "Su çeken fren hidroliği ısındığında kaynayıp sistemde hava/buhar kabarcığı oluşturur; fren pedalı dibe iner ve fren tutmaz (genelde 2 yılda bir yenilenir).",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_049",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "İleri sürüş tekniklerinde 'takip mesafesi için 2 saniye kuralı' nasıl uygulanır?",
+    "options": [
+      "Öndeki araç bir sabit noktayı (direk/levha) geçtiğinde içinden '88-89' diye sayılır; sayım bitmeden kendi aracın o noktaya ulaşıyorsa çok yakınsın demektir",
+      "Sadece 2 metre bırakılır",
+      "Frene 2 saniye basılır",
+      "Sadece şehir içinde uygulanır"
+    ],
+    "correctIndex": 0,
+    "explanation": "2 saniye kuralı her hızda otomatik olarak güvenli takip mesafesini (hızın yarısı metre) ölçmenin en pratik yöntemidir; yağışta 3-4 saniyeye çıkarılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_050",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Aracın gösterge panelinde 'SARI / TURUNCU' renkli bir uyarı lambası (örneğin motor arıza veya ABS uyarısı) yandığında genel anlamı nedir?",
+    "options": [
+      "Acil durup aracı itmek gerekir",
+      "Dikkat/uyarı bildirir; güvenlik sistemlerinden biri devre dışı kalmış veya bakım/servis gerekiyordur, dikkatli sürülerek en kısa sürede servise gidilmelidir",
+      "Sadece bilgi ışığıdır, önemsizdir",
+      "Araç hızını artırmak gerekir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gösterge renk kodları: Kırmızı = Acil tehlike (derhal dur!), Sarı/Turuncu = Uyarı/servis gerekli (dikkatli ol), Yeşil/Mavi = Sistem aktif bilgi ışığı.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_051",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Yetişkin bir kazazedeye suni solunum yapılırken hava yolu açıklığını sağlamak için (boyun travması yoksa) hangi pozisyon verilir?",
+    "options": [
+      "Çene göğse bastırılır",
+      "Baş geri - çene yukarı pozisyonu",
+      "Baş yana eğilir",
+      "Yüzükoyun yatırılır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Boyun travması şüphesi yoksa bir el alına, diğer elin iki parmağı çene kemiğine konarak 'Baş geri - çene yukarı' pozisyonu ile dilin nefes borusunu tıkaması önlenir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_052",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Suda boğulma veya elektrik çarpması geçirmiş bir kişiye müdahale ederken ilk öncelik nedir?",
+    "options": [
+      "Elektrik kesilmeden yaralıya çıplak elle sarılmak",
+      "Elektrik kaynağını (sigorta/şalter) kesmek veya iletken olmayan kuru tahta/plastikle teması ayırarak önce kendi güvenliğini sağlamak",
+      "Yaralıya su dökmek",
+      "Yaralıyı sarsmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Elektrik çarpmasında akım kesilmeden kazazedeye dokunmak ilk yardımcının da çarpılmasına neden olur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_053",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Karayolları Trafik Kanunu'na göre 'Yük Taşıma' veya 'Yolcu Taşıma' araçlarında seyir esnasında takograf verisi olmayan veya süresi geçmiş psikoteknik raporu ile çalışmanın sonucu nedir?",
+    "options": [
+      "Sadece uyarı verilir",
+      "İdari para cezası uygulanır ve eksiklik giderilinceye kadar ilgili ticari faaliyet engellenebilir",
+      "Sadece 1 gün bekleme cezası",
+      "Hiçbir yaptırımı yoktur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Psikoteknik değerlendirme belgesi, SRC ve çalışır takograf ticari taşımacılıkta zorunlu yasal belgelerdir; eksikliklerinde yüksek idari para cezası kesilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_054",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Aşağıdakilerden hangisi 'durma mesafesi'nin doğru formülüdür?",
+    "options": [
+      "Sadece fren mesafesi",
+      "İntikal (reaksiyon) mesafesi + Fren mesafesi",
+      "Sadece takip mesafesi",
+      "Hız x 2"
+    ],
+    "correctIndex": 1,
+    "explanation": "Durma mesafesi = Sürücünün tehlikeyi görüp frene basana kadar aracın gittiği İntikal Mesafesi + Frene basıldıktan sonra aracın tamamen durana kadar gittiği Fren Mesafesi toplamıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilr_055",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Aracın rot ayarının bozuk olması sürüşte hangi belirtiyi verir?",
+    "options": [
+      "Direksiyonun bir tarafa çekmesine, direksiyon hakimiyetinin zayıflamasına ve ön lastiklerin içten/dıştan dengesiz aşınmasına",
+      "Motor hararetinin yükselmesine",
+      "Farların sönmesine",
+      "Kornanın çalmamasına"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rot ayarı bozuksa araç düz yolda sağa/sola çeker ve lastikler hızla tek taraflı aşınır; balans ayarı bozuksa ise belirli hızlarda direksiyonda titreme hissedilir.",
+    "difficulty": "easy",
+    "isTrap": true
+  }
+]

@@ -1,0 +1,353 @@
+[
+  {
+    "id": "sum_esnav",
+    "title": "Güncel MEB SRC e-Sınav Kuralları",
+    "subtitle": "40 Soru · 45 Dakika · 60 Puan Barajı",
+    "icon": "school",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "sections": [
+      {
+        "heading": "Temel Sınav Formatı",
+        "items": [
+          "Tüm SRC türlerinde (SRC 1, 2, 3, 4, 5 ve SRC Kurye) 40 çoktan seçmeli soru sorulur.",
+          "Sınav süresi 45 dakikadır ve MEB e-Sınav merkezlerinde bilgisayar başında yapılır.",
+          "Geçme puanı 60'tır (her soru 2,5 puan — en az 24 doğru gerekir).",
+          "Yanlış cevaplar doğruyu götürmez; hiçbir soruyu boş bırakma!",
+          "ÖNEMLİ: Eski görsel / uygulama sınavı KALDIRILMIŞTIR. Tek aşamalı e-Sınavı geçen belge almaya hak kazanır.",
+          "Toplam sınav hakkı 8'e çıkarılmıştır (her tekrar girişte sınav harcı ödenir)."
+        ]
+      },
+      {
+        "heading": "Hangi SRC Neyi Kapsar?",
+        "items": [
+          "SRC 1: Uluslararası yolcu taşımacılığı (SRC 2'yi otomatik kapsar).",
+          "SRC 2: Yurt içi yolcu taşımacılığı.",
+          "SRC 3: Uluslararası eşya ve kargo taşımacılığı (SRC 4'ü otomatik kapsar).",
+          "SRC 4: Yurt içi eşya ve kargo taşımacılığı.",
+          "SRC 5 (ADR): Tehlikeli madde taşımacılığı (ön şart: SRC 3 veya SRC 4 sahibi olmak).",
+          "SRC Kurye: Motosiklet ve moped ile şehir içi kurye/gönderi taşımacılığı."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sum_takograf",
+    "title": "Takograf, Sürüş & Dinlenme Süreleri",
+    "subtitle": "Sınavda en çok çıkan altın rakamlar (AETR & KTY)",
+    "icon": "timer",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "sections": [
+      {
+        "heading": "Sürüş Limitleri",
+        "items": [
+          "Kesintisiz (devamlı) sürüş: En fazla 4,5 saat.",
+          "4,5 saat sonrası zorunlu mola: En az 45 dakika. İkiye bölünecekse SADECE önce 15 dk + sonra 30 dk!",
+          "Günlük toplam sürüş: En fazla 9 saat (haftada en fazla 2 kez 10 saate çıkabilir).",
+          "Haftalık toplam sürüş: En fazla 56 saat.",
+          "Ardışık 2 haftalık toplam sürüş: En fazla 90 saat (1. hafta 56 saat ise 2. hafta maks. 34 saat!)."
+        ]
+      },
+      {
+        "heading": "Dinlenme & Dijital Kart Kuralları",
+        "items": [
+          "Günlük normal dinlenme: En az 11 saat (haftada en fazla 3 kez 9 saate indirilebilir; bölünürse 3 + 9 = 12 saat).",
+          "Çift şoför (ekip) çalışması: 30 saatlik dilimde her şoför en az 9 saat kesintisiz dinlenir.",
+          "Haftalık normal dinlenme: En az 45 saat (azaltılmış 24 saat, 3 hafta içinde telafi edilir).",
+          "4 Kart: Sürücü (Beyaz, 5 yıl) · Şirket (Sarı, 5 yıl) · Denetim (Mavi, 5 yıl) · Servis (Kırmızı, 1 yıl).",
+          "Veri indirme: Sürücü kartı en geç 28 günde bir, araç ünitesi 90 günde bir · İşletmede saklama: 5 yıl · Kalibrasyon: 2 yılda bir."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sum_hiz",
+    "title": "Hız Limitleri & Takip Mesafesi Tablosu",
+    "subtitle": "Araç tipine göre 2918 sayılı Kanun sınırları",
+    "icon": "speed",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "sections": [
+      {
+        "heading": "Azami Hızlar (Yerleşim İçi / Çift Yönlü / Bölünmüş / Otoyol)",
+        "items": [
+          "Otobüs (M2, M3): 50 / 80 / 90 / 100 km/s",
+          "Kamyon & Çekici (N2, N3): 50 / 80 / 85 / 90 km/s",
+          "Tehlikeli Madde Taşıyan Araçlar: 30 / 50 / 60 / 70 km/s (Takip mesafesi en az 50 m!)",
+          "Motosiklet (L3): 50 / 80 / 90 / 100 km/s",
+          "Motorlu Bisiklet / Moped (L1): 30 / 45 / 45 / Otoyola GİREMEZ!",
+          "Otoyol Asgari Hız: 40 km/s · Şehirlerarası Asgari Hız: 15 km/s"
+        ]
+      },
+      {
+        "heading": "Kritik Trafik Sayıları",
+        "items": [
+          "Ticari sürücü alkol sınırı: 0,20 promil (Hususi otomobil: 0,50 promil) · Ölçüm reddi: 2 yıl el koyma.",
+          "Takip mesafesi: Hız / 2 metre (2 saniye kuralı). Kuru havada 90 km/s → 45 m.",
+          "Asgari lastik diş derinliği: 1,6 mm · Kış lastiği dönemi: 1 Aralık - 1 Nisan.",
+          "1 yılda 100 ceza puanı: İlk seferde 2 ay, 2. seferde 4 ay (+psikoteknik) geri alma.",
+          "Kavşak şerit değiştirme yasağı: Şehir içi 30 m, şehir dışı 150 m.",
+          "Park yasağı: Yangın musluğu 5 m, otobüs durağı 15 m, duraklama üst sınırı 5 dk."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sum_levhalar",
+    "title": "Trafik İşaret Levhaları & Polis İşaretleri",
+    "subtitle": "Şekil, renk ve öncelik sıralaması sözlüğü",
+    "icon": "traffic",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "sections": [
+      {
+        "heading": "Şekil ve Renk Kodları",
+        "items": [
+          "Kırmızı Çerçeveli Üçgen = Tehlike Uyarı (İstisna: Ters üçgen 'Yol Ver' Tanzim işaretidir!).",
+          "Kırmızı Çerçeveli Yuvarlak = Yasaklama / Kısıtlama (Sekizgen kırmızı 'DUR' Tanzim işaretidir).",
+          "Mavi Yuvarlak = Mecburiyet (Ok yönü zorunlu).",
+          "Sarı Baklava = Ana Yol · Siyah çaprazlı sarı baklava = Ana Yol Sonu.",
+          "Zemin Renkleri: Yeşil = Otoyol · Mavi = Devlet Yolu · Kahverengi = Turistik · Sarı = Geçici Yol Çalışması.",
+          "Mavi/Kırmızı tek çizgi = Park Yasak · Kırmızı Çarpı (X) = Duraklamak ve Park Etmek Yasak!"
+        ]
+      },
+      {
+        "heading": "Öncelik Sırası & Geçiş Hakkı",
+        "items": [
+          "Uyma Önceliği: 1) Trafik Polisi → 2) Trafik Işıkları → 3) Levhalar → 4) Yol Çizgileri.",
+          "Geçiş Üstünlüğü: 1) Ambulans/Organ Nakli → 2) İtfaiye → 3) Polis/Jandarma → 4) Sivil Savunma.",
+          "Kontrolsüz Kavşak: Motorsuz < Traktör/İş Makinesi < Diğer Motorlular · Dönen < Düz Giden · Soldaki < Sağdaki.",
+          "Trafik Polisi: Kollar yana açık (T) = Kollar doğrultusu GEÇ, ön/arka DUR · Tek kol havada = Tüm yönler DUR."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sum_yetki",
+    "title": "Yetki Belgeleri Hızlı Rehberi (A–T)",
+    "subtitle": "4925 sayılı Karayolu Taşıma Yönetmeliği (Geçerlilik: 5 Yıl)",
+    "icon": "badge",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "sections": [
+      {
+        "heading": "Yolcu & Terminal Belgeleri",
+        "items": [
+          "A1 / A2: Otomobille ticari yolcu (A1 yurt içi, A2 uluslararası).",
+          "B1 / B2: Uluslararası + yurt içi otobüs yolcu (B1 tarifeli, B2 tarifesiz/turizm).",
+          "D1 / D2 / D4: Yurt içi otobüs yolcu (D1 tarifeli, D2 tarifesiz, D4 il içi / 100 km'ye kadar).",
+          "F1 / F2: Yolcu acenteliği · T1 / T2 / T3: Terminal (otogar) işletmeciliği.",
+          "Yolcu bagaj hakkı: 30 kg ücretsiz · 6-12 yaş çocuk ve %40+ engelli asgari indirim: %30."
+        ]
+      },
+      {
+        "heading": "Eşya, Kargo, Lojistik & Kurye Belgeleri",
+        "items": [
+          "K1: Yurt içi ticari eşya · K2: Yurt içi kendi eşyası (hususi) · K3: Yurt içi ev/büro.",
+          "C1: Uluslararası kendi eşyası · C2: Uluslararası ticari eşya · C3: Uluslararası ev/büro.",
+          "L1 / L2: Lojistik işletmeciliği · M1 / M2: Kargo (100 kg) · N1 / N2: Nakliyat ambarı.",
+          "P1 / P2: Dağıtım / Kurye işletmeciliği (5 kg gönderi) · H1 / H2: Eşya komisyonculuğu · R1 / R2 (TİO)."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sum_adr",
+    "title": "ADR 9 Tehlike Sınıfı & Kemler Kodları",
+    "subtitle": "SRC 5 sınavının bel kemiği — Turuncu Levha & Tüneller",
+    "icon": "warning",
+    "srcTypes": ["SRC5"],
+    "sections": [
+      {
+        "heading": "ADR 9 Tehlike Sınıfı",
+        "items": [
+          "Sınıf 1: Patlayıcı maddeler (1.1 kütle patlama en riskli → 1.4 en düşük).",
+          "Sınıf 2: Gazlar (2.1 Alevlenir Kırmızı, 2.2 Zehirsiz Yeşil, 2.3 Zehirli Beyaz Kuru Kafa).",
+          "Sınıf 3: Alevlenir sıvılar · Sınıf 4.1: Alevlenir katı · 4.2: Kendiliğinden yanar · 4.3: Suyla alevlenir gaz (Mavi).",
+          "Sınıf 5.1: Yükseltgen (oksitleyici) · 5.2: Organik peroksitler.",
+          "Sınıf 6.1: Zehirli (toksik) · 6.2: Bulaşıcı maddeler (UN 3291 tıbbi atık).",
+          "Sınıf 7: Radyoaktif (I-Beyaz → II-Sarı → III-Sarı) · Sınıf 8: Aşındırıcı · Sınıf 9: Muhtelif (UN 3480 Lityum Pil)."
+        ]
+      },
+      {
+        "heading": "Turuncu Levha, Tanker & Yangın Tüpü",
+        "items": [
+          "Turuncu Levha: 40 x 30 cm. ÜSTTE = Kemler (Tehlike No), ALTTA = 4 haneli UN No.",
+          "Başında 'X' varsa = SU İLE TEHLİKELİ TEPKİME (Su kullanma!). Rakam tekrarı (33, 88) = Şiddetli tehlike.",
+          "Paketleme Grupları: PG I = Yüksek tehlike (X) · PG II = Orta (Y) · PG III = Düşük (Z).",
+          "Tünel Kodları: A = Serbest → E = En katı yasak · Çift harfte (D/E) ilki tanker/dökme, ikincisi ambalaj!",
+          "Yangın Söndürücü: ≤3,5t → 4 kg · 3,5-7,5t → 8 kg · >7,5t → 12 kg.",
+          "Tanker Muayene: 3 yıl ara / 6 yıl periyodik · T9 Belgesi: 1 yıl · SRC 5: 5 yıl · 1.1.3.6 Muafiyet: 1.000 puan."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sum_adr_un",
+    "title": "En Çok Çıkan ADR UN & Kemler Tablosu",
+    "subtitle": "Sınavda en sık sorulan 12 UN numarası ve anlamları",
+    "icon": "science",
+    "srcTypes": ["SRC5"],
+    "sections": [
+      {
+        "heading": "Banko UN Numaraları",
+        "items": [
+          "33 / 1203 → Benzin (Sınıf 3, Çok kolay alevlenir sıvı, PG II)",
+          "30 / 1202 → Motorin / Dizel (Sınıf 3, Alevlenir sıvı, PG III)",
+          "30 / 1223 → Gazyağı / Kerosen (Sınıf 3)",
+          "23 / 1965 → LPG / Hidrokarbon Gaz Karışımı (Sınıf 2.1, Havadan ağır!)",
+          "268 / 1017 → Klor Gazı (Sınıf 2.3, Zehirli + Aşındırıcı — Kaçış maskesi şart!)",
+          "268 / 1005 → Susuz Amonyak (Sınıf 2.3, Zehirli + Aşındırıcı)"
+        ]
+      },
+      {
+        "heading": "Diğer Kritik UN Kodları",
+        "items": [
+          "25 / 1072 → Sıkıştırılmış Oksijen (Yükseltgen — Yağ/gresle patlar!)",
+          "22 / 1977 → Sıvılaştırılmış Soğutulmuş Azot (Kriyojenik soğuk yanık/boğulma)",
+          "80 / 1830 → Sülfürik Asit (Sınıf 8, Aşındırıcı)",
+          "336 / 1230 → Metanol (Çok kolay alevlenir + Zehirli)",
+          "X423 / 1428 → Sodyum Metali (SU KULLANMA! Suyla alevlenir gaz çıkarır)",
+          "UN 3480/3481 → Lityum İyon Piller (Sınıf 9) · UN 3291 → Tıbbi Atık (Sınıf 6.2)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sum_ilkyardim",
+    "title": "İlk Yardım Altın Kuralları",
+    "subtitle": "Tüm SRC sınavlarında banko 4-6 soru gelir",
+    "icon": "medical_services",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "sections": [
+      {
+        "heading": "Hayat Kurtaran Müdahaleler",
+        "items": [
+          "Temel Sıra: Koruma (olay yeri güvenliği) → Bildirme (112) → Kurtarma.",
+          "ABC: Airway (Hava yolu) → Breathing (Solunum, Bak-Dinle-Hisset 10 sn) → Circulation (Dolaşım).",
+          "Yetişkin Kalp Masajı: 30 bası / 2 suni solunum · Dakikada 100-120 bası · 5 cm derinlik.",
+          "Tam tıkanma (konuşamaz/öksüremez): Heimlich manevrası (karna bası).",
+          "Araçtan omurga bozmadan çıkarma (sadece yangın/patlama/solunum durması varsa): Rentek manevrası."
+        ]
+      },
+      {
+        "heading": "Pozisyonlar & Kanama / Yanık / Uzuv",
+        "items": [
+          "Bilinci kapalı + solunumu var: Koma (yan yatış) pozisyonu.",
+          "Şok pozisyonu: Sırtüstü yatış, bacaklar 30 cm yukarı, üstü örtülür.",
+          "Göğüs yaralanması / kalp krizi / nefes darlığı: Yarı oturur pozisyon.",
+          "Burun kanaması: Otur, başı hafif ÖNE eğ, burun kanatlarını 5 dk sık.",
+          "Turnike: Sadece kopma/durmayan kanamada, 15-20 dakikada bir 5-10 sn gevşetilir.",
+          "Kopan uzuv: Doğrudan buza konmaz! Nemli bez + çift poşet içinde buzlu su ile sevk edilir."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sum_gabari_ulr",
+    "title": "Gabari, Dingil Ağırlığı & Lojistik",
+    "subtitle": "SRC 3 ve SRC 4 için kesin teknik limitler",
+    "icon": "local_shipping",
+    "srcTypes": ["SRC3", "SRC4"],
+    "sections": [
+      {
+        "heading": "Gabari, Uzunluk & Dingil Limitleri",
+        "items": [
+          "Azami yükseklik: 4,00 m · Azami genişlik: 2,55 m (Frigorifik: 2,60 m).",
+          "Azami uzunluk: Tek kamyon 12,00 m · TIR (Çekici+Yarı Römork) 16,50 m · Katar 18,75 m.",
+          "Yük taşması: Önden en fazla 1 m, arkadan en fazla 2 m (kırmızı bez/lamba ile işaretli).",
+          "Dingil limitleri: Tahriksiz tek dingil 10 ton · Tahrikli (çekiş) tek dingil 11,5 ton.",
+          "Azami yüklü ağırlık: 2 dingilli kamyon 18 ton · 5+ dingilli TIR 40 ton."
+        ]
+      },
+      {
+        "heading": "Lojistik & Yük Güvenliği Terimleri",
+        "items": [
+          "Euro Palet: 80 x 120 cm (13,60 m dorseye 33 adet) · 20 ft ≈ 6 m (1 TEU) · 40 ft ≈ 12 m (2 TEU).",
+          "Ani fren yük kuvveti: Öne doğru yükün %80'i, yana ve arkaya %50'si.",
+          "Net Ağırlık = Brüt Ağırlık - Dara · FIFO = İlk Giren İlk Çıkar.",
+          "Ro-Ro = TIR'ın gemiyle taşınması · Ro-La = TIR'ın trenle taşınması · Twist-lock = Konteyner kilidi."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sum_sinir_ulke",
+    "title": "Uluslararası Belgeler, Sınırlar & Ülke Kodları",
+    "subtitle": "SRC 1 ve SRC 3 için harita, gümrük ve sözleşmeler",
+    "icon": "public",
+    "srcTypes": ["SRC1", "SRC3"],
+    "sections": [
+      {
+        "heading": "Uluslararası Sözleşmeler & Belgeler",
+        "items": [
+          "AETR: Sürüş/dinlenme · CMR: Eşya taşıma senedi (3 asıl nüsha: Kırmızı-Gönderici, Mavi-Alıcı, Yeşil-Taşımacı; tazminat sınırı 8,33 SDR/kg; zamanaşımı 1 yıl).",
+          "TIR: Mühürlü transit (Mavi zemin beyaz TIR, en fazla 4 gümrük idaresi, Türkiye kefili TOBB, Taşıt Onay Belgesi 2 yıl).",
+          "ATA Karnesi: Fuar/numune geçici gümrük · Yeşil Kart: Uluslararası trafik sigortası · INTERBUS: Avrupa grup otobüs belgesi.",
+          "Kabotaj Yasağı: Yabancı plakalı araç ülke içinde iki nokta arasında taşıma yapamaz."
+        ]
+      },
+      {
+        "heading": "Ana Sınır Kapıları & Ülke Plaka Kodları",
+        "items": [
+          "Bulgaristan (BG): Kapıkule, Hamzabeyli, Dereköy · Yunanistan (GR): İpsala, Pazarkule.",
+          "Gürcistan (GE): Sarp, Türkgözü, Aktaş · İran (IR): Gürbulak, Kapıköy, Esendere.",
+          "Irak (IRQ): Habur · Nahçıvan/Azerbaycan (AZ): Dilucu.",
+          "Avrupa Kodları: D (Almanya), F (Fransa), NL (Hollanda), A (Avusturya), I (İtalya), H (Macaristan), RO (Romanya), CH (İsviçre)."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sum_kurye",
+    "title": "SRC Kurye & Motosiklet Güvenlik Özeti",
+    "subtitle": "Kurye sınavı ve günlük güvenli sürüş rehberi",
+    "icon": "two_wheeler",
+    "srcTypes": ["SRC_KURYE"],
+    "sections": [
+      {
+        "heading": "Sürüş Tekniği & Fizik",
+        "items": [
+          "İdeal fren dağılımı (kuru asfalt): %70 Ön Fren + %30 Arka Fren (kademeli). Scooter'da Sağ=Ön, Sol=Arka.",
+          "Kontra tekniği: Sağa dönmek için sağ elciği hafifçe ileri it, sola dönmek için sol elciği it.",
+          "Viraj çizgisi: Dış - İç - Dış (geç apeks). Bakış daima viraj çıkışında / kaçış yolunda!",
+          "Tehlikeli ıslak zeminler: Beyaz yol çizgileri, rögar kapakları, raylar ve ilk 15 dk yağmur yağı.",
+          "Kaza anında yaralı nefes alıyorsa KASKI ASLA ÇIKARMA, sadece vizörü aç ve 112'yi bekle!"
+        ]
+      },
+      {
+        "heading": "Mevzuat, Ekipman & Teslimat",
+        "items": [
+          "Ehliyetler: M (≤50 cc), A1 (≤125 cc / 11 kW), A2 (≤35 kW), A (35 kW üstü).",
+          "Kask: ECE 22.05 / 22.06 onaylı tam kapalı (Full-Face) kask + gece reflektif yelek zorunlu.",
+          "Yetki Belgesi: P1 (il içi dağıtım), P2 (yurt içi dağıtım) · Kaldırım ve ters yön kesinlikle yasak.",
+          "Topcase yükleme: Ağır paket alta ve sürücüye yakın; gidona asla poşet asma!",
+          "KVKK: Müşteri adresi/telefonu yalnızca teslimat içindir, üçüncü kişilerle paylaşılamaz."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sum_taktik",
+    "title": "Sınav Günü Altın Taktikler & Çeldiriciler",
+    "subtitle": "60 puanı garantileyen 8 pratik e-Sınav kuralı",
+    "icon": "tips_and_updates",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "sections": [
+      {
+        "heading": "En Sık Düşülen Tuzak Rakamlar",
+        "items": [
+          "Alkol sınırı: Hususi 0,50 ama TİCARİ SÜRÜCÜ 0,20 promil!",
+          "45 dk bölünmüş mola: 30+15 DEĞİL, mutlaka önce 15 dk + sonra 30 dk!",
+          "Kamyon otoyol hızı 90 km/s, Otobüs ve Motosiklet otoyol hızı 100 km/s, Tehlikeli Madde 70 km/s!",
+          "Büyük otobüs ticari şoför alt yaşı KTY'ye göre 26'dır (C kamyon ehliyet yaşı 21).",
+          "Hız 2 katına çıkınca fren mesafesi 2 değil 4 katına çıkar!"
+        ]
+      },
+      {
+        "heading": "e-Sınav Stratejisi",
+        "items": [
+          "Yanlış doğruyu götürmez: 40 sorunun tamamını mutlaka işaretle, boş soru bırakma.",
+          "Soru kökündeki 'DEĞİLDİR', 'YANLIŞTIR', 'YAPILMAMALIDIR' ifadelerine iki kez dikkat et.",
+          "Sınavdan önce uygulamada 'Yanlışlarım' ve 'Tuzak Sorular' modunu sıfırlayana kadar çöz."
+        ]
+      }
+    ]
+  }
+]

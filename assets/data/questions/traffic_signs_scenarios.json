@@ -1,0 +1,862 @@
+[
+  {
+    "id": "lev_001",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Ters üçgen şeklindeki kırmızı çerçeveli 'Yol Ver' trafik işaret levhası hangi işaret grubuna girer ve neyi bildirir?",
+    "options": [
+      "Tehlike uyarı işaretidir; sadece yavaşlanmasını ister",
+      "Trafik tanzim işaretidir; tali yoldan ana yola çıkıldığını ve ana yoldaki araçlara ilk geçiş hakkı verilmesi gerektiğini bildirir",
+      "Bilgi işaretidir; park alanını gösterir",
+      "Otoyol başlangıcını gösterir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Normal üçgen levhalar tehlike uyarı işaretidir ancak ters üçgen 'Yol Ver' ve sekizgen 'DUR' levhaları istisnai şekilli Trafik Tanzim işaretleridir ve tali yolda bulunurlar.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "lev_002",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Sarı zeminli baklava (eşkenar dörtgen) şeklindeki trafik levhası sürücüye neyi bildirir?",
+    "options": [
+      "Tali yolda olduğunu",
+      "Ana yolda bulunduğunu (kavşaklarda ilk geçiş hakkına sahip olduğunu)",
+      "Yolun kaygan olduğunu",
+      "Okul bölgesine girildiğini"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ortası sarı, kenarı beyaz eşkenar dörtgen levha 'Ana Yol' işaretidir. Üzerinde siyah çapraz çizgiler varsa 'Ana Yol Sonu' anlamına gelir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_003",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Kırmızı daire içinde beyaz yatay kalın çizgi bulunan trafik işaret levhası ne anlama gelir?",
+    "options": [
+      "Duraklamak yasaktır",
+      "Girişi olmayan yol (tek yönlü yolun ters girişi)",
+      "Hız sınırı sonu",
+      "Bütün yasaklamaların sonu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kırmızı zemin üzerinde beyaz yatay şerit 'Girişi Olmayan Yol' levhasıdır; tek yönlü sokak ve yollara ters yönden girişi kesin olarak yasaklar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_004",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Beyaz zeminli yuvarlak levha üzerinde siyah renkte çapraz 5 ince çizgi bulunması (bütün kısıtlamaların üzeri çizili) neyi ifade eder?",
+    "options": [
+      "Yol trafiğe kapalıdır",
+      "Daha önce konulan bütün hız ve geçme yasaklamalarının sona erdiğini",
+      "Park etmenin yasaklandığını",
+      "Gümrük kontrolüne yaklaşıldığını"
+    ],
+    "correctIndex": 1,
+    "explanation": "Beyaz yuvarlak zemin üzerine çapraz siyah çizgiler, daha önce konulmuş hız sınırı ve sollama yasağı gibi kısıtlamaların bittiğini ve genel yasal kurallara dönüldüğünü bildirir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_005",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Mavi zeminli kırmızı çerçeveli yuvarlak levha üzerinde TEK kırmızı çapraz çizgi ile ÇİFT kırmızı çarpı (X) işareti arasındaki fark nedir?",
+    "options": [
+      "Tek çizgi 'Park Etmek Yasaktır', çarpı (X) ise 'Duraklamak ve Park Etmek Yasaktır' anlamına gelir",
+      "İkisi de aynı anlamdadır",
+      "Tek çizgi sadece kamyonlar içindir",
+      "Çarpı işareti yolun kapalı olduğunu gösterir"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tek kırmızı çapraz çizgi sadece park etmeyi yasaklar (5 dakikadan kısa duraklama yapılabilir); kırmızı çarpı (X) ise hem duraklamayı hem park etmeyi tamamen yasaklar.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "lev_006",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Kırmızı daire içinde sol tarafta kırmızı kamyon, sağ tarafta siyah otomobil figürü bulunan levha ne anlama gelir?",
+    "options": [
+      "Kamyonların girmesi yasaktır",
+      "Kamyonlar için öndeki taşıtı geçmek (sollama yapmak) yasaktır",
+      "Otomobiller kamyonu geçemez",
+      "Kamyonlara özel şerit başlangıcı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Soldaki kırmızı araç yasağa tabi olan aracı gösterir: kırmızı kamyon solda ise kamyonlar için sollama yasağıdır. Her iki araç otomobil (soldaki kırmızı) ise tüm araçlar için sollama yasağıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_007",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Kırmızı çerçeveli yuvarlak levhanın üst ve alt kenarlarında karşılıklı siyah üçgenler ve ortada '3.80 m' yazısı bulunması neyi bildirir?",
+    "options": [
+      "Genişliği 3,80 metreden fazla olan taşıt giremez",
+      "Yüksekliği (gabari) 3,80 metreden fazla olan taşıt giremez",
+      "Uzunluğu 3,80 metreden fazla olan taşıt giremez",
+      "Takip mesafesi 3,80 metredir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Oklar üstte ve altta ise yükseklik (gabari) sınırlamasıdır; oklar solda ve sağda ise genişlik sınırlamasıdır. Köprü, tünel ve alt geçit öncelerinde hayati önem taşır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_008",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Kırmızı çerçeveli yuvarlak levha içinde tek dingil resmi ve üzerinde '7t' yazısı bulunması ne anlama gelir?",
+    "options": [
+      "Toplam yüklü ağırlığı 7 tonu geçen araç giremez",
+      "Dingil başına ağırlığı 7 tondan fazla olan taşıt giremez",
+      "Aracın hızı en fazla 70 km/s olabilir",
+      "En az 7 ton yük taşınmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dingil sembolü ile verilen tonaj 'dingil başına azami ağırlık' kısıtlamasıdır; dingil resmi olmadan doğrudan '7t' yazıyorsa aracın toplam yüklü ağırlığı 7 tonu geçemez.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "lev_009",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Kırmızı çerçeveli üçgen içinde '%10' rakamı ile aşağı doğru eğimli araç figürü bulunan tehlike uyarı levhası sürücüye neyi bildirir?",
+    "options": [
+      "Tehlikeli eğim (çıkış)",
+      "Tehlikeli eğim (iniş) — hızı düşürüp düşük viteste/motor freniyle inilmesi gerektiğini",
+      "Viraj eğimini",
+      "Yolun 10 km daralacağını"
+    ],
+    "correctIndex": 1,
+    "explanation": "Soldan sağa aşağı eğim 'Tehlikeli Eğim (İniş)', soldan sağa yukarı eğim ise 'Tehlikeli Eğim (Çıkış)' levhasıdır. İnişte mutlaka çıkılacak uygun küçük vites ve retarder kullanılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_010",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Trafik ışıklarında KIRMIZI ile birlikte SARI ışığın yanması sürücüye neyi bildirir?",
+    "options": [
+      "Yolun trafiğe kapanmak üzere olduğunu",
+      "Yolun trafiğe açılmak (yeşile dönmek) üzere olduğunu, harekete hazırlanılması gerektiğini",
+      "Kontrolsüz geçilebileceğini",
+      "Işıkların arızalı olduğunu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kırmızı + Sarı birlikte yanıyorsa yeşil yanmak üzeredir (hazırlan). Yeşilden sonra tek başına Sarı yanıyorsa kırmızı yanmak üzeredir (durmaya hazırlan).",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_011",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Yeşil zeminli yön ve bilgi levhaları Türkiye karayollarında hangi yol türünü gösterir?",
+    "options": ["Devlet karayolları", "Otoyollar (erişme kontrollü karayolları)", "Köy yolları", "Turistik yerler"],
+    "correctIndex": 1,
+    "explanation": "Levha zemin renkleri: Yeşil = Otoyol, Mavi = Devlet/il yolu, Kahverengi = Turistik ve tarihi yerler, Beyaz = Şehir içi adres/mahalle, Sarı = Geçici yapım/onarım.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_012",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Sarı zeminli trafik levhaları ve sarı renkli geçici yol çizgileri hangi durumlarda kullanılır?",
+    "options": [
+      "Kalıcı otoyol yönlendirmelerinde",
+      "Yol yapım, bakım ve onarım çalışmalarının yapıldığı geçici trafik düzenlemelerinde",
+      "Sadece bisiklet yollarında",
+      "Yalnızca kış aylarında"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yol yapım/onarım bölgelerinde sarı zeminli geçici levhalar ve sarı yol çizgileri kullanılır; bu bölgede geçici çizgiler eski beyaz çizgilerin önüne geçer.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_013",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Kontrolsüz bir kavşakta bir otomobil sola dönüş yaparken karşı yönden düz gelen bir motosiklet ile karşılaşırsa ilk geçiş hakkı hangisinindir?",
+    "options": [
+      "Sola dönen otomobilin",
+      "Karşı yönden düz gitmekte olan motosikletin",
+      "Daha büyük olduğu için otomobilin",
+      "Kavşağa ilk korna çalanın"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dönüş yapan bütün sürücüler, doğru geçmekte olan araçlara ilk geçiş hakkını vermek zorundadır; aracın otomobil veya motosiklet olması geçiş hakkını değiştirmez.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "lev_014",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Kontrolsüz bir kavşakta lastik tekerlekli traktör (veya iş makinesi) sağdan gelse bile düz giden diğer motorlu araçlarla karşılaştığında geçiş hakkı kimindir?",
+    "options": [
+      "Sağdan geldiği için traktörün",
+      "Diğer motorlu araçların (traktör ve iş makineleri diğer motorlu araçlara her zaman yol verir)",
+      "Ağır olduğu için iş makinesinin",
+      "Önce korna çalanın"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kontrolsüz kavşaklarda motorsuz araçlar motorlulara; lastik tekerlekli traktör ve iş makineleri ise diğer tüm motorlu araçlara (sağdan gelseler bile!) ilk geçiş hakkını vermek zorundadır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "lev_015",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Bir iz veya mülkten (örneğin akaryakıt istasyonu, otopark veya site çıkışından) karayoluna çıkan sürücü kime ilk geçiş hakkı vermek zorundadır?",
+    "options": [
+      "Sadece sağdan gelenlere",
+      "Karayolunda seyretmekte olan bütün araçlara ve yayalara",
+      "Sadece kamyonlara",
+      "Hiç kimseye"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mülk, otopark, garaj veya akaryakıt istasyonundan karayoluna çıkan sürücüler, yoldaki tüm araçlara ve kaldırımdaki yayalara mutlaka ilk geçiş hakkını vermelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_016",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "İki yönlü bir yolda sol şeride geçip öndeki aracı sollarken, solladığınız aracın hızını artırıp geçmenizi zorlaştırdığını görürseniz ne yapmalısınız?",
+    "options": [
+      "Onu sıkıştırarak sağa itmelisiniz",
+      "Korna ve selektörle yarışa girmelisiniz",
+      "Sollamadan vazgeçip güvenli şekilde yavaşlayarak tekrar kendi şeridinize (sağa) dönmelisiniz",
+      "Karşı şeritte beklemelisiniz"
+    ],
+    "correctIndex": 2,
+    "explanation": "Defansif sürüş kuralı gereği sollama tehlikeye girdiğinde inatlaşmak yerine gaz kesilip güvenli şekilde tekrar sağ şeride dönülmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_017",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Geceleyin bir aracı sollarken öndeki sürücüyü uyarmak için hangi işaretin kullanılması doğrudur?",
+    "options": [
+      "Sürekli korna çalmak",
+      "Kısa ve uzun farları art arda yakıp söndürmek (selektör) ve sola sinyal vermek",
+      "Dörtlü flaşör yakmak",
+      "Farları tamamen kapatmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gece yerleşim yeri içinde korna çalmak yerine kısa-uzun farlarla kısa selektör yaparak ve sinyal vererek geçiş niyeti bildirilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_018",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Şehirlerarası bir yolda gece seyrederken aracın farları arızalanıp aniden sönerse sürücü ne yapmalıdır?",
+    "options": [
+      "El feneriyle yola devam etmelidir",
+      "Hızla bir sonraki şehre kadar gitmelidir",
+      "Dörtlü ikaz lambalarını yakıp güvenli şekilde sağa (bankete) çekerek durmalı, reflektörleri yerleştirip arıza giderilmeden yola devam etmemelidir",
+      "Öndeki aracın tamponuna yapışarak gitmelidir"
+    ],
+    "correctIndex": 2,
+    "explanation": "Gece aydınlatmasız ve farsız seyretmek hem yasaktır hem ölümcüldür; araç güvenli şekilde yol dışına alınmalı ve reflektörlerle işaretlenmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_019",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Trafik polisinin gece elindeki ışıklı çubuğu (feneri) göğüs hizasında 45 derecelik yay çizerek sağa-sola sallaması ne anlama gelir?",
+    "options": ["Dur", "Geç", "Yavaşla", "Sağa yanaş ve dur"],
+    "correctIndex": 1,
+    "explanation": "Trafik görevlisinin gece ışıklı işaretiyle 45° yay çizmesi 'GEÇ', ışıklı çubuğu baş üzerinde 90° dik tutması 'DUR', aşağı-yukarı sallaması ise 'YAVAŞLA' anlamına gelir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "lev_020",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Yol kaplaması üzerinde paralel ve kesik olmayan ÇİFT devamlı çizgi bulunması neyi bildirir?",
+    "options": [
+      "Sadece soldan sağa geçilebileceğini",
+      "Her iki yöndeki araçların da bu çizgiyi hiçbir şekilde geçemeyeceğini (bölünmüş yol refüjü gibi)",
+      "Park etmenin serbest olduğunu",
+      "Sadece otobüslerin geçebileceğini"
+    ],
+    "correctIndex": 1,
+    "explanation": "Çift devamlı yol çizgisi, taşıt yolunu iki yönlü trafiğe ayıran sanal refüj görevi görür; hiçbir yöndeki sürücü bu çizgiyi aşamaz.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_021",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Yol üzerinde bir tarafı kesik, diğer tarafı devamlı (düz) yan yana çizgiler varsa sürücü nasıl hareket eder?",
+    "options": [
+      "Her zaman sollama yapabilir",
+      "Hiçbir zaman sollama yapamaz",
+      "Kendi bulunduğu şerit tarafındaki çizgi kesik ise geçebilir, devamlı ise geçemez",
+      "Sadece gece geçebilir"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kesik ve devamlı çizgi yan yana ise her sürücü yalnızca kendi tarafına yakın olan çizginin anlamına göre hareket eder.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_022",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Tramvay hattı bulunan bir kavşakta geçiş önceliği hangi araca aittir?",
+    "options": [
+      "Sağdan gelen otomobile",
+      "Raylı sistemde (tramvay) hareket eden araca",
+      "Ağır kamyonlara",
+      "İlk korna çalana"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tramvayların manevra kabiliyeti olmadığı ve fren mesafesi çok uzun olduğu için bütün motorlu/motorsuz araçlar tramvaya ilk geçiş hakkı vermek zorundadır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_023",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Trafikte ambulans, itfaiye veya polis gibi geçiş üstünlüğüne sahip bir araç siren ve tepe lambasını yakarak arkadan geliyorsa diğer sürücüler ne yapmalıdır?",
+    "options": [
+      "Hızlanıp önünden kaçmalıdır",
+      "Derhal sağa (veya bölünmüş yolda fermuar sistemiyle kenarlara) yanaşarak acil geçiş koridoru açmalı, gerekirse durmalıdır",
+      "Ambulansın hemen arkasına takılıp trafiği geçmelidir",
+      "Kendi şeridinde hiç kıpırdamadan durmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Geçiş üstünlüklü araca yol vermek yasal zorunluluktur; ayrıca ambulansın peşine takılıp emniyet şeridi/koridoru kullanmak ağır cezalı ihlaldir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_024",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Geçiş üstünlüğüne sahip araçların (ambulans, itfaiye, polis) bu hakkı kullanabilmesinin temel şartı nedir?",
+    "options": [
+      "Her zaman keyfi olarak kullanabilirler",
+      "Yalnızca görev halinde olmaları, ışıklı/sesli uyarıyı açmaları ve halkın can-mal güvenliğini tehlikeye sokmamaları şartıyla",
+      "Sadece gece saatlerinde kullanabilirler",
+      "Sadece otoyollarda kullanabilirler"
+    ],
+    "correctIndex": 1,
+    "explanation": "Geçiş üstünlüğü yalnızca acil görev sırasında ve başkasının can-mal güvenliğini tehlikeye atmamak kaydıyla geçerlidir; görev dışı normal trafik kurallarına tabidirler.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "lev_025",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Sağa dönüş yapmak isteyen bir sürücü sırasıyla hangi işlemleri uygulamalıdır?",
+    "options": [
+      "Sol şeride geçer, hızlanır ve geniş kavisle döner",
+      "Sağa sinyal verir, sağ şeride yaklaşır, hızını azaltır, DAR kavisle döner ve yayalara yol verir",
+      "Sinyal vermeden orta şeritten aniden sağa kırar",
+      "Geniş kavisle karşı şeride taşarak döner"
+    ],
+    "correctIndex": 1,
+    "explanation": "Temel kural: Sağa dönüşler DAR kavisle (ağır uzun araçlarda şerit kontrolüyle), sola dönüşler ise GENİŞ kavisle yapılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_026",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Sola dönüş yapan bir sürücü nasıl bir kavisle dönmeli ve kimlere yol vermelidir?",
+    "options": [
+      "Dar kavisle dönüp karşıdakini bekletmelidir",
+      "Sola sinyal verip uygun sol şeride yaklaşmalı, hızını düşürmeli, GENİŞ kavisle dönmeli, karşıdan düz gelen araçlara ve yayalara yol vermelidir",
+      "Sağ şeritten sola dönmelidir",
+      "Hızını artırarak dönmelidir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sola dönüşlerde geniş kavis izlenerek girilen yolun sağ şeridine oturulur; karşı yönden düz gelen araçlara ve geçitteki yayalara mutlaka yol verilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_027",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Okul servis aracının arkasındaki kırmızı renkli ışıklı 'DUR' lambası yandığında arkadan gelen sürücüler ne yapmalıdır?",
+    "options": [
+      "Korna çalıp solundan hızla geçmelidir",
+      "Öğrencilerin güvenli inip binmesi için mutlaka DURMALI ve ışık sönmeden hareket etmemelidir",
+      "Sadece yavaşlayıp sağdan geçmelidir",
+      "Dörtlü yakıp sollamalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Okul taşıtının arkasındaki 'DUR' ışığı yandığında diğer bütün araçlar durmak zorundadır; öğrenciler taşıtın önünden veya arkasından aniden yola çıkabilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_028",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Alkol metre ile yapılan ölçümü (üflemeyi) reddeden sürücüye Karayolları Trafik Kanunu'na göre nasıl bir yaptırım uygulanır?",
+    "options": [
+      "Sadece küçük bir uyarı verilir",
+      "Yüksek idari para cezası kesilir ve sürücü belgesi 2 yıl süre ile geri alınır",
+      "3 ay geri alınır",
+      "Hiçbir işlem yapılamaz"
+    ],
+    "correctIndex": 1,
+    "explanation": "2918 sayılı Kanun Md. 48'e göre teknik cihazla alkol/uyuşturucu ölçümünü kabul etmeyen sürücünün belgesi 2 yıl süreyle geri alınır ve ağır idari para cezası uygulanır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "lev_029",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Yasal sınırın üzerinde alkollü araç kullandığı 5 yıl içinde 1. kez, 2. kez ve 3. kez tespit edilen sürücünün ehliyeti sırasıyla ne kadar süreyle geri alınır?",
+    "options": [
+      "3 ay - 6 ay - 1 yıl",
+      "6 ay - 2 yıl - 5 yıl",
+      "1 ay - 3 ay - 6 ay",
+      "1 yıl - 2 yıl - 3 yıl"
+    ],
+    "correctIndex": 1,
+    "explanation": "Geriye doğru 5 yıl içinde alkollü yakalanmada ehliyete el koyma süreleri: 1. defa = 6 ay, 2. defa = 2 yıl (+SÜDGE eğitimi), 3. ve fazlası = 5 yıl (+psikoteknik ve psikiyatri muayenesi) şeklindedir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "lev_030",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Aday sürücülük (stajyer ehliyet) süresi kaç yıldır ve bu süre içinde kaç ceza puanı doldurulursa sürücü belgesi iptal edilir?",
+    "options": [
+      "1 yıl - 100 puan",
+      "2 yıl - 75 ceza puanı (veya 3 kez kırmızı ışık / 3 kez hız / 1 kez alkol ihlali)",
+      "3 yıl - 50 puan",
+      "5 yıl - 100 puan"
+    ],
+    "correctIndex": 1,
+    "explanation": "İlk kez ehliyet alanlar 2 yıl boyunca aday sürücüdür; bu sürede 75 ceza puanı doldurmak, 0,20 promil üstü alkollü yakalanmak veya 3 kez kırmızı ışık/hız/emniyet kemeri ihlali yapmak ehliyet iptaline yol açar.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "lev_031",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Kırmızı çerçeveli üçgen içinde iki şeridin üstte tek şeride düştüğünü gösteren (soldan veya sağdan daralan kaplama) levha ile karşılaşıldığında ne yapılmalıdır?",
+    "options": [
+      "Hızlanıp daralan yerden ilk geçilmelidir",
+      "Hız azaltılmalı, öndeki araç geçilmemeli ve daralan yöndeki şeritten uygun sırayla geçiş yapılmalıdır",
+      "Sol şeritte durulmalıdır",
+      "Dörtlü yakıp geri gidilmelidir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Daralan yol kaplamasında sollama yapılmaz, hız düşürülür ve fermuar kuralına uygun şekilde sırayla geçiş sağlanır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_032",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Kırmızı çerçeveli üçgen içinde zikzak çizmiş otomobil figürü bulunan 'Kaygan Yol' levhası görüldüğünde sürücü hangisini YAPMAMALIDIR?",
+    "options": [
+      "Hızını azaltmak",
+      "Takip mesafesini artırmak",
+      "Ani fren yapmak ve direksiyonu sert çevirmek",
+      "Motor freniyle yumuşak yavaşlamak"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kaygan zeminde ani fren ve sert direksiyon hareketi tekerleklerin tutunmasını anında koparır; yumuşak gaz, düşük hız ve uzun takip mesafesi şarttır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_033",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Kırmızı çerçeveli üçgen içinde 'X' şeklinde iki çapraz yol veya yan yol bağlantı işareti neyi uyarır?",
+    "options": [
+      "Yolun bittiğini",
+      "Kontrolsüz kavşağa veya ana yol-tali yol birleşimine yaklaşıldığını; hızın azaltılıp dikkatli olunması gerektiğini",
+      "Demiryolu kapalı bariyerini",
+      "Park alanı olduğunu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Üçgen içinde çarpı işareti kontrolsüz kavşağı (sağdan gelene yol ver), kalın dik çizgiye yan çizgi birleşmesi ise ana yol-tali yol kavşağını bildirir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_034",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Kırmızı çerçeveli üçgen içinde iki okun zıt yönlerde (biri yukarı, biri aşağı) gösterildiği levha ne anlama gelir?",
+    "options": [
+      "Tek yönlü yol",
+      "İki yönlü trafik (bölünmüş yoldan çıkılıp karşıdan araç gelen iki yönlü yola girildiğini bildirir)",
+      "Dönel kavşak",
+      "Sollama serbest"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bu levha, bölünmüş/tek yönlü bir yolun bitip karşı yönden gelen trafiğin de bulunduğu iki yönlü yolun başladığını uyarır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_035",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Hız sınırı levhasının (örneğin kırmızı daire içinde '70') geçerliliği ne zamana kadar devam eder?",
+    "options": [
+      "100 metre sonra kendiliğinden biter",
+      "Yeni bir hız sınırı levhası, hız sınırı sonu levhası veya bir kavşağa/yerleşim yeri değişimine kadar",
+      "Sadece gündüz geçerlidir",
+      "Sadece yağmurlu havalarda geçerlidir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hız kısıtlaması aksi bir levha (yeni limit veya kısıtlama sonu) gelene veya yol sınıfı değişene kadar geçerliliğini korur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_036",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Köprü ve viyadüklerin özellikle soğuk kış sabahlarında yolun diğer kısımlarına göre ÇOK DAHA ERKEN buzlanmasının (gizli buzlanma) sebebi nedir?",
+    "options": [
+      "Asfaltın rengi",
+      "Köprü ve viyadüklerin altından da soğuk hava geçtiği için toprağın ısı korumasından yoksun olmaları",
+      "Üzerinden daha çok araç geçmesi",
+      "Aydınlatma direkleri"
+    ],
+    "correctIndex": 1,
+    "explanation": "Köprü, viyadük ve tünel giriş-çıkışları alt ve üstten rüzgara açık olduğundan hava 0°C'nin biraz üstündeyken bile yüzeyi donabilir (kara buz / gizli buzlanma).",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_037",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Tünelden güneşli bir günde dışarı çıkarken veya aydınlık yoldan karanlık tünele girerken sürücü ne yapmalıdır?",
+    "options": [
+      "Hızını artırmalıdır",
+      "Gözün ışık değişimine uyum sağlaması zaman aldığı için hızını azaltmalı, girişten önce kısa farları açmalı ve güneş gözlüğünü çıkarmalıdır",
+      "Farları tamamen kapatmalıdır",
+      "Öndeki araca çok yaklaşmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Göz bebeğinin aydınlıktan karanlığa uyumu birkaç saniye sürer; tünel girişinde kısa süreli 'kara delik etkisi' oluştuğundan hız düşürülmeli ve farlar erken yakılmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_038",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Bölünmüş çok şeritli bir otoyolda tırmanma şeridi (en sağdaki ağır vasıta şeridi) hangi araçlar tarafından kullanılmalıdır?",
+    "options": [
+      "Sadece hızlı otomobiller",
+      "Yokuş çıkarken hızı düşen kamyon, TIR, otobüs ve yavaş seyreden tüm araçlar",
+      "Sadece ambulanslar",
+      "Park etmek isteyen araçlar"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yavaş seyreden ağır vasıtalar sağdaki tırmanma şeridini kullanarak hızlı şeritlerin akışını ve trafik güvenliğini korur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_039",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Bir aracın otoyola katılma (hızlanma) şeridinden ana yola girerken yapması gereken doğru davranış nedir?",
+    "options": [
+      "Katılma şeridinin başında tamamen durup beklemek",
+      "Hızlanma şeridinde ana yoldaki akış hızına uygun hıza çıkıp, sol aynadan boşluğu kontrol ederek sinyal verip ana yola katılmak",
+      "Hiç aynaya bakmadan direkt en sol şeride geçmek",
+      "Dörtlü flaşör yakarak yavaşça girmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hızlanma şeridi, ana yoldaki araçların hızına uyum sağlayıp güvenli boşluktan şeride katılmak için tasarlanmıştır; ana yoldaki araçların geçiş önceliği vardır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_040",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Otoyoldan ayrılmak isteyen bir sürücü ne zaman yavaşlamaya başlamalıdır?",
+    "options": [
+      "Henüz ana yoldaki orta şeritteyken ani fren yaparak",
+      "Sağa sinyal verip yavaşlama (ayrılma) şeridine girdikten sonra hızını düşürerek",
+      "Çıkış gişesinin önünde aniden fren yaparak",
+      "Hızını hiç düşürmeden çıkış rampasına girerek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ana yolda ani yavaşlamak arkadan çarpma riskini doğurur; sürücü önce sağ sinyalle ayrılma şeridine geçmeli, ardından bu şeritte hızını düşürmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_041",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Karşı yönden gelen bir aracın uzun farları gözünüzü aldığında (kamaşma) en güvenli hareket hangisidir?",
+    "options": [
+      "Gözlerinizi tamamen kapatmak",
+      "Doğrudan karşı aracın farlarına bakmak yerine bakışınızı yolun sağ şerit çizgisine çevirmek ve hızı azaltmak",
+      "Karşılık vermek için uzun farları sürekli yakıp üstüne sürmek",
+      "El frenini çekmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kamaşmada sağ yol kenar çizgisine odaklanmak göz retinasının karanlık adaptasyonunu korur ve şeritten çıkmayı önler.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_042",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Kaza yerinde aracın devrilme riski veya yakıt sızıntısı varsa olay yeri güvenliği için ilk olarak ne yapılmalıdır?",
+    "options": [
+      "Sigara yakılıp beklenir",
+      "Kontak kapatılır, el freni çekilir, reflektörler yerleştirilir, kıvılcım/ateş kaynakları uzaklaştırılır ve 112 aranır",
+      "Araç itilerek düzeltilir",
+      "Aküye su dökülür"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yangın ve ikinci çarpışma riskini önlemek için kontak/elektrik kesilir, uyarı reflektörleri en az 30 m (görüş 150 m) mesafeye konur ve 112 bilgilendirilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_043",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Aracın arka camında veya yanlarında sürücünün görüşünü kısıtlayan, standart dışı aşırı koyu film veya izinsiz reklam kaplaması kullanılması neden yasaktır?",
+    "options": [
+      "Sadece aracın rengini değiştirdiği için",
+      "Sürücünün özellikle gece ve yağışlı havalarda çevre/ayna görüşünü daralttığı ve güvenlik denetimlerini engellediği için",
+      "Klimayı bozduğu için",
+      "Lastikleri aşındırdığı için"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ön camda film kesinlikle yasaktır; diğer camlarda da görüşü engelleyen yönetmelik dışı koyu filmler güvenlik riski ve muayene/ceza sebebidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_044",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Sürücünün uyuşturucu veya uyarıcı madde aldığı tespit edilirse Karayolları Trafik Kanunu'na göre sürücü belgesi ne kadar süreyle geri alınır?",
+    "options": ["6 ay", "1 yıl", "2 yıl", "5 yıl"],
+    "correctIndex": 3,
+    "explanation": "Uyuşturucu veya uyarıcı madde etkisinde araç kullananların sürücü belgeleri ilk tespitte doğrudan 5 yıl süreyle geri alınır ve adli işlem başlatılır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "lev_045",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Bir kavşakta trafik ışığı YEŞİL yanıyor olsa bile, karşı yol tamamen tıkalıysa ve kavşak içinde kalacağınız belliyse sürücü ne yapmalıdır?",
+    "options": [
+      "Yeşil yandığı için kavşağın ortasına girip diğer yönü kilitlemelidir",
+      "Kavşak trafiğini kilitlememek için yeşil yansa dahi kavşağa girmeyip çıkışın açılmasını beklemelidir",
+      "Kaldırımdan geçmelidir",
+      "Sürekli korna çalmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kavşak içini tıkamak ('gridlock') tüm yönlerin kilitlenmesine ve ambulans geçişinin engellenmesine yol açar; geçiş alanı boşalmadan kavşağa girilmemelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_046",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Yaya geçidine yaklaşan bir sürücü, geçitte bekleyen veya geçmekte olan bir yaya gördüğünde ne yapmak zorundadır?",
+    "options": [
+      "Korna çalıp yayanın beklemesini sağlamalıdır",
+      "Hızını azaltmalı, yaya geçidi önünde durarak yayaya ilk geçiş hakkını vermelidir",
+      "Yayanın arkasından hızla geçmelidir",
+      "Sadece trafik polisi varsa durmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "2918 sayılı Kanun Md. 74 gereği ışıklı işaret veya görevli bulunmayan yaya ve okul geçitlerinde yayalara ilk geçiş hakkını vermek zorunludur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_047",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Bir başka araç yaya geçidinde durmuşsa, yan şeritten gelen sürücünün bu aracı geçerek yaya geçidine devam etmesi neden son derece tehlikelidir?",
+    "options": [
+      "Duran aracın kapattığı kör açıdan yaya geçidindeki bir çocuk veya yaya aniden önünüze çıkabilir; yaya geçidinde öndeki araç kesinlikle geçilmez",
+      "Sadece yakıt harcar",
+      "Sadece otobüslerde tehlikelidir",
+      "Hiçbir tehlikesi yoktur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Çok şeritli yollarda yaya geçidinde duran bir aracı yanından hızla geçmek en ağır yaya kazalarına yol açar; yaya geçidinde geçiş/sollama yasaktır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_048",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Frenleme sırasında aracın ön lastiklerinden biri aniden patlarsa sürücü ne yapmalıdır?",
+    "options": [
+      "Frene bütün gücüyle sonuna kadar basıp direksiyonu ters yöne sertçe kırmalıdır",
+      "Direksiyonu iki elle sıkıca düz tutmalı, ayağını gazdan yavaşça çekmeli, sert fren yapmadan vites küçültüp kontrollü şekilde sağa yanaşmalıdır",
+      "El frenini aniden çekmelidir",
+      "Kontağı hemen kapatıp direksiyonu kilitlemelidir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lastik patladığında araç patlayan lastik yönüne çeker; panik fren veya kontağı kapatma (direksiyon kilidi!) aracı takla attırır. Direksiyon sıkı tutulup gaz kesilerek yumuşak yavaşlanır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "lev_049",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Şiddetli yağmurda su birikintisinden (göllenmiş yoldan) geçtikten hemen sonra fren balataları ıslandığı için fren tutuşu zayıflayabilir. Sürücü ne yapmalıdır?",
+    "options": [
+      "Yüksek hızla devam etmelidir",
+      "Yol güvenliyken düşük hızda fren pedalına kısa ve hafif aralıklarla basarak balataların ısınıp kurumasını sağlamalıdır",
+      "El freni çekili sürmelidir",
+      "Fren hidroliğini boşaltmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Su birikintisi sonrası ıslanan fren disk/kampanaları kısa süreli tutuş kaybı yaşar; düşük hızda hafif fren dokunuşlarıyla sürtünme ısısı oluşturularak frenler kurutulur.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "lev_050",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Araç çekerken (arızalı bir aracı başka bir araçla çekerken) iki araç arasındaki bağlantı mesafesi en fazla kaç metre olabilir?",
+    "options": ["2 metre", "5 metre (2,5 metreyi geçerse ortaya kırmızı bez/reflektör bağlanır)", "10 metre", "15 metre"],
+    "correctIndex": 1,
+    "explanation": "Çeken ve çekilen araç arası mesafe en fazla 5 metre olabilir; 2,5 metreyi aşıyorsa halat/çubuk ortasına 20x20 cm kırmızı bez veya gece kırmızı ışık/yansıtıcı takılır. Freni bozuk araç ise en fazla 1 metrelik çeki demiriyle çekilir.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "lev_051",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Arızalı bir aracın freni bozuksa başka bir araçla çekilirken hangi bağlantı aracı kullanılmalı ve hızı en fazla kaç km/saat olmalıdır?",
+    "options": [
+      "5 metrelik ip - 40 km/s",
+      "En fazla 1 metre uzunluğunda sağlam çeki demiri - en fazla 15 km/s",
+      "Zincir - 50 km/s",
+      "Halat - 30 km/s"
+    ],
+    "correctIndex": 1,
+    "explanation": "Freni bozuk araç halatla çekilirse durduğunda öndeki araca çarpar; bu yüzden en fazla 1 metrelik çeki demiriyle ve en fazla 15 km/s hızla (freni sağlamsa en fazla 20 km/s) çekilir.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "lev_052",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Aşağıdakilerden hangisi 'durma' kavramının doğru tanımıdır?",
+    "options": [
+      "Yolcu indirmek için 2 dakika beklemek",
+      "Kırmızı ışık, trafik polisi işareti, yol kapanması gibi her türlü trafik zorunluluğu nedeniyle aracın durdurulması",
+      "Aracı 10 dakika park etmek",
+      "Yük boşaltmak için kenara çekmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Durma: trafik zorunluluğudur (kırmızı ışık, kaza, polis). Duraklama: yolcu/yük indirme-bindirme için en fazla 5 dakikalık isteğe bağlı beklemedir. Park etme: 5 dakikadan fazla bırakmadır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_053",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Yerleşim yerleri dışındaki karayollarında zorunlu haller dışında taşıt yolu üzerinde duraklamak ve park etmek hakkında hangisi doğrudur?",
+    "options": [
+      "Sağ şeritte serbesttir",
+      "Kesinlikle yasaktır; araç mutlaka taşıt yolu dışındaki banket veya dinlenme cebine alınmalıdır",
+      "Dörtlüler yanarsa serbesttir",
+      "Sadece gündüz serbesttir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Şehirlerarası yollarda hızlar yüksek olduğu için taşıt yolu üzerinde duraklamak/park etmek yasaktır ve ağır arkadan çarpma kazalarına yol açar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "lev_054",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Eğimli bir yolda (yokuş aşağı veya yokuş yukarı) park edilen araçta tekerlekler ve vites nasıl bırakılmalıdır?",
+    "options": [
+      "Vites boşta ve el freni inik",
+      "El freni tam çekili; yokuş yukarıda 1. vitese (tekerlekler kaldırımdan dışa/yola doğru), yokuş aşağıda geri vitese (tekerlekler kaldırıma doğru) çevrilmelidir",
+      "Sadece 4. vitese takılır",
+      "Tekerlekler daima düz bırakılır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Eğimli yolda el freni boşalırsa aracın trafiğe fırlamaması için tekerlekler kaldırıma dayanak yapacak yöne çevrilir, ağır vasıtalarda mutlaka tekerlek takozu konur.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "lev_055",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Sürücüler hangi durumda dörtlü ikaz lambalarını (flaşörleri) YAKMAMALIDIR?",
+    "options": [
+      "Araç yolda arızalanıp durmak zorunda kaldığında",
+      "Önde ani trafik sıkışıklığı/kaza nedeniyle hızla yavaşlarken arkadakini uyarmak için",
+      "Tünel içinde normal seyrederken veya sisli havada sürekli seyir halinde",
+      "Kaza anında olay yerini belirtirken"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sisli havada veya tünelde normal seyrederken dörtlüleri yakmak aracın duruyor gibi algılanmasına ve dönüş sinyallerinin görünmemesine yol açar; seyirde sis lambası/kısa far kullanılır.",
+    "difficulty": "medium",
+    "isTrap": true
+  }
+]

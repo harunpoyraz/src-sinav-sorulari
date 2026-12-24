@@ -1,0 +1,907 @@
+[
+  {
+    "id": "meb_001",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Karayolları Trafik Yönetmeliği araç sınıflandırmasına göre sürücü hariç 8'den fazla oturma yeri olan ve azami kütlesi 5 tonu AŞAN yolcu taşıma aracı (büyük otobüs) hangi sınıfa girer?",
+    "options": ["M1 sınıfı", "M2 sınıfı", "M3 sınıfı", "N2 sınıfı"],
+    "correctIndex": 2,
+    "explanation": "Yolcu araçları (M): M1 = sürücü hariç en fazla 8 koltuk (otomobil), M2 = 8'den fazla koltuk ve ≤5 ton (minibüs/küçük otobüs), M3 = 8'den fazla koltuk ve >5 ton (büyük otobüs).",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "meb_002",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Yük taşıma araçları (N sınıfı) sınıflandırmasına göre azami yüklü kütlesi 3,5 tonu aşan ancak 12 tonu aşmayan motorlu yük aracı hangi sınıftadır?",
+    "options": ["N1 sınıfı", "N2 sınıfı", "N3 sınıfı", "M2 sınıfı"],
+    "correctIndex": 1,
+    "explanation": "Yük araçları (N): N1 = ≤3,5 ton (kamyonet/panelvan), N2 = >3,5 ton ve ≤12 ton (orta kamyon), N3 = >12 ton (ağır kamyon ve çekici).",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "meb_003",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Karayolu Taşıma Yönetmeliği'ne göre önceden oluşturulmuş bir yolcu grubunun aynı kalkış noktasından aynı varış noktasına götürülüp, aynı taşıtla ve aynı grupla geri getirilmesine ne ad verilir?",
+    "options": [
+      "Tarifeli taşıma",
+      "Kapalı kapı (arızi / tur) seferi",
+      "Mekik sefer",
+      "Kabotaj taşıması"
+    ],
+    "correctIndex": 1,
+    "explanation": "Aynı grubun tek taşıtla götürülüp aynı grupla geri getirilmesi 'kapalı kapı' (arızi) seferidir. Bir grubu bırakıp boş dönme ve sonradan alma ise 'mekik sefer' kapsamındadır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "meb_004",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yolcu taşımacılığında 'Mekik Sefer' (Shuttle) aşağıdakilerden hangisini tanımlar?",
+    "options": [
+      "Birden fazla gidiş-dönüş seferiyle aynı kalkış yerinden önceden gruplandırılmış yolcuları aynı varış yerine taşımak ve her grubu daha sonraki bir seferle başlangıç noktasına geri getirmek",
+      "Bilet keserek her duraktan rastgele yolcu almak",
+      "Sadece yük taşımak",
+      "Sadece şehir içi dolmuş hattı"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mekik seferde önceden planlı gruplar aynı hat üzerinde götürülür, ilk dönüş ve son gidiş seferi boş yapılabilir (örneğin turizm otel/tatil transferleri).",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "meb_005",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "1618 sayılı Seyahat Acenteleri ve Seyahat Acenteleri Birliği Kanunu kapsamında turizm transferi veya paket tur yapan bir araçta aşağıdakilerden hangisinin bulundurulması zorunludur?",
+    "options": [
+      "Yalnızca şoförün kimliği yeterlidir",
+      "TÜRSAB araç plakası/belgesi, seyahat acentesi işletme belgesi sureti, tur/transfer programı, yolcu listesi ve taşıma sözleşmesi",
+      "TIR Karnesi",
+      "K1 yetki belgesi"
+    ],
+    "correctIndex": 1,
+    "explanation": "1618 sayılı Kanun gereği turizm taşıması yapan araçlarda seyahat acentesi belgesi, TÜRSAB taşıt bandrolü/plakası, yolcu listesi, tur programı ve sözleşme eksiksiz bulunmalıdır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "meb_006",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Gerçek kişi (şahıs) yetki belgesi sahibinin ölümü halinde, kanuni mirasçıları yetki belgesinin kendi adlarına düzenlenmesi veya devri için ölümden itibaren ne kadar süre içinde Bakanlığa başvurabilir?",
+    "options": [
+      "15 gün",
+      "1 yıl içinde (yönetmelikteki devir/yenileme başvurusu hakkı kapsamında)",
+      "5 yıl",
+      "Mirasçılara hiçbir hak tanınmaz"
+    ],
+    "correctIndex": 1,
+    "explanation": "Karayolu Taşıma Yönetmeliği'ne göre gerçek kişi yetki belgesi sahibinin ölümü halinde, kanuni mirasçıları veya onlar adına yetkilendirilen kişi ölüm tarihinden itibaren 1 yıl içinde Bakanlığa başvurarak belgeyi devralabilir.",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "meb_007",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Yetki belgesi eki Taşıt Belgesinde kayıtlı bir araçta (örneğin kasa/koltuk sayısı/renk/yakıt gibi) teknik tadilat yapıldığında işletme ne yapmak zorundadır?",
+    "options": [
+      "Bildirmesine gerek yoktur",
+      "Tadilatı yasal süresi içinde ruhsata işletip Ulaştırma ve Altyapı Bakanlığına bildirmek zorundadır; aksi halde araç taşıt belgesinden re'sen düşülebilir",
+      "Sadece muayene zamanını bekler",
+      "Plakayı söker"
+    ],
+    "correctIndex": 1,
+    "explanation": "Taşıtın teknik niteliğini veya kapasitesini değiştiren tadilatlar tescil kayıtlarına işlenip Bakanlığa bildirilmelidir; yetki belgesi şartlarını kaybeden araç taşıt belgesinden düşülür.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "meb_008",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Karayolu Taşıma Yönetmeliği'ne göre bir yetki belgesine kayıtlı 'Taşıt Kartı'nın geçerlilik süresi ne kadardır?",
+    "options": [
+      "1 yıl",
+      "Bağlı bulunduğu yetki belgesinin geçerlilik süresi kadardır (yetki belgesi iptal olur veya süresi dolarsa taşıt kartı da geçersiz olur)",
+      "Ömür boyudur",
+      "6 aydır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Taşıt kartları ayrı bir süreye değil, ilişkili oldukları yetki belgesinin geçerlilik süresine tabidir ve kural olarak aslı (veya dijital U-ETDS kaydı) araçta bulunur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_009",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Karayolu Taşıma Yönetmeliği'ne göre 'Özmal Taşıt' ve 'Sözleşmeli Taşıt' arasındaki temel fark nedir?",
+    "options": [
+      "Özmal taşıt yetki belgesi sahibinin doğrudan kendi adına kayıtlı (mülkiyetindeki veya finansal kiralamalı) aracıdır; sözleşmeli taşıt ise başka bir malikten kira sözleşmesiyle yetki belgesine kaydedilen araçtır",
+      "İkisi aynıdır",
+      "Sözleşmeli taşıt sadece yabancı plakalı olabilir",
+      "Özmal taşıt ticari çalışamaz"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yönetmelikte her yetki belgesi (B1, B2, C2, L2, K1 vb.) için özmal taşıt sayısına oranla en fazla ne kadar sözleşmeli taşıt çalıştırılabileceği (bazılarında sözleşmeli taşıt yasağı) belirlenmiştir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "meb_010",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Karayolu Taşıma Yönetmeliği'ne göre 'Taşıma Senedi'nde (yurt içi eşya taşımada) aşağıdaki bilgilerden hangisi yer alır?",
+    "options": [
+      "Gönderen ve alıcının unvan/adresi, eşyanın cinsi, miktarı, ağırlığı/hacmi, ambalaj şekli, teslim alma-etme yeri ve taşıma ücreti",
+      "Sadece şoförün kan grubu",
+      "Sadece aracın rengi",
+      "Yolcu koltuk numarası"
+    ],
+    "correctIndex": 0,
+    "explanation": "Taşıma senedi gönderici ile taşımacı arasındaki taşıma sözleşmesini ve teslim alınan yükün niteliklerini belgeleyen temel hukuki evraktır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_011",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Tarifeli yolcu taşımacılığında 'Kalkış Noktası' ve 'Varış Noktası' nasıl tanımlanır?",
+    "options": [
+      "Yolcunun otobüse bindiği terminal/durak kalkış noktası, ineceği terminal/durak ise varış noktasıdır",
+      "Sadece araç garajıdır",
+      "Sadece mola tesisidir",
+      "Sadece il sınır levhasıdır"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bilette ve zaman tarifesinde belirtilen ilk biniş yeri kalkış noktası, yolculuğun tamamlandığı yer varış noktası, güzergah üstündeki izinli duraklar ise ara duraktır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_012",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Yerli Türk taşıyıcılarına TOBB tarafından verilen güncel bir TIR Karnesinin hareket gümrüğüne sunulması için geçerlilik süresi kaç gündür?",
+    "options": ["10 gün", "30 gün", "60 gün", "120 gün"],
+    "correctIndex": 3,
+    "explanation": "T.C. Ticaret Bakanlığı güncel TIR mevzuatına göre Türkiye'de yerli taşıyıcılara dağıtılan TIR karnelerinin geçerlilik süresi 120 gündür (yabancı taşıyıcılara Türkiye'de verilenler 10 gün). Karne bu süre içinde hareket gümrüğüne sunulmalıdır.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "meb_013",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Türkiye Gümrük Bölgesinde karayolu ile transit (TIR / NCTS) taşınan eşya için gümrük idaresince tanınan azami transit süreleri YAZ (Nisan–Eylül) ve KIŞ (Ekim–Mart) dönemlerinde sırasıyla kaç saattir?",
+    "options": [
+      "72 saat (3 gün) - 96 saat (4 gün)",
+      "144 saat (6 gün) - 192 saat (8 gün)",
+      "100 saat - 150 saat",
+      "240 saat - 360 saat"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gümrük Yönetmeliği ve Ticaret Bakanlığı düzenlemesine göre karayolu transit süresi Nisan–Eylül aylarında en fazla 144 saat (6 gün), Ekim–Mart aylarında ise hava koşulları nedeniyle en fazla 192 saattir (8 gün).",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "meb_014",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Gümrük Kanunu'na göre 'Geçici Depolama Yeri' neyi ifade eder?",
+    "options": [
+      "Eşyanın gümrüğe sunulmasından sonra gümrükçe onaylanmış bir işlem veya kullanıma tabi tutuluncaya kadar (denizde 45 gün, karayolunda 20 gün) gümrük gözetimi altında bekletildiği yer",
+      "Şoförlerin konakladığı otel",
+      "Vergisi ödenmiş market deposu",
+      "Sadece tehlikeli madde sahası"
+    ],
+    "correctIndex": 0,
+    "explanation": "Geçici depolama yeri eşyanın gümrük beyanı öncesi kısa süreli (karayolu/diğer yollarda 20 gün, denizyolunda 45 gün) bekletildiği alandır; Antrepo ise süresiz/uzun vadeli gümrüklü depolamadır.",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "meb_015",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "5607 sayılı Kaçakçılıkla Mücadele Kanunu'na göre kaçakçılık suçuna iştirak etmiş bir kişi, resmi makamlar haber almadan ÖNCE durumu ve diğer failleri/eşyanın saklandığı yeri bildirirse (Etkin Pişmanlık) ne uygulanır?",
+    "options": [
+      "Cezası iki katına çıkarılır",
+      "Hakkında ceza verilmez (resmi makamlar haber aldıktan sonra yardımcı olursa ceza yarı/belirli oranda indirilir)",
+      "Sadece ehliyetine el konur",
+      "Hiçbir değişiklik olmaz"
+    ],
+    "correctIndex": 1,
+    "explanation": "5607 sayılı Kanun Md. 5 (Etkin Pişmanlık) gereği resmi makamlar haber almadan önce suçun ortaya çıkmasını sağlayan kişiye ceza verilmez; haber alındıktan sonra yardım ederse cezası indirilir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "meb_016",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "5607 sayılı Kaçakçılıkla Mücadele Kanunu'na göre kaçakçılık suçunun 'örgüt faaliyeti çerçevesinde' veya 'sahte belge düzenlenerek' işlenmesi cezayı nasıl etkiler?",
+    "options": [
+      "Cezayı yarıya indirir",
+      "Ağırlaştırıcı sebep sayılır ve verilecek hapis cezası katlanarak/artırılarak uygulanır",
+      "Sadece para cezasına çevrilir",
+      "Etkilemez"
+    ],
+    "correctIndex": 1,
+    "explanation": "5607 sayılı Kanun Md. 4'e göre örgütlü kaçakçılıkta ceza iki katına çıkarılır; belgede sahtecilik yapılmışsa ayrıca sahtecilik suçundan da ceza verilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_017",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "5607 sayılı Kaçakçılıkla Mücadele Kanunu'na göre kaçak eşya naklinde kullanılan bir taşıt hangi durumda 'müsadere edilir' (devlete geçer)?",
+    "options": [
+      "Taşıt kaçak eşyayı gizlemek için özel tertibatla (zula) donatılmışsa, kaçak eşya taşıtın yüküne göre ağırlıklı/hacimli miktarda ise veya araç sahibinin suça iştiraki varsa",
+      "Sadece aracın rengi siyahsa",
+      "Sadece araç 10 yaşından küçükse",
+      "Taşıt hiçbir zaman müsadere edilmez"
+    ],
+    "correctIndex": 0,
+    "explanation": "Zula (gizli bölme) yapılmış olması veya kaçak eşyanın araç yükünün önemli bölümünü oluşturması halinde taşıt el koyma ve müsadereye tabidir (iyiniyetli üçüncü kişi malik kasko değeri kadar teminat yatırarak aracı geri alabilir).",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "meb_018",
+    "srcTypes": ["SRC3", "SRC5"],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR mevzuatında 'Tam Yük' (Full Load) kavramı neyi ifade eder?",
+    "options": [
+      "Aracın tonaj sınırının %100 dolması",
+      "Tek bir gönderenden çıkan ve tüm yükleme/boşaltma işlemlerinin yalnızca gönderenin veya alıcının talimatıyla gerçekleştirildiği (başka gönderici yükü karışmayan) taşıma",
+      "Yolcu otobüsünün tüm koltuklarının dolması",
+      "Depodaki yakıtın tam dolu olması"
+    ],
+    "correctIndex": 1,
+    "explanation": "ADR'de 'Tam Yük' ağırlık doluluğu değil, aracın veya büyük konteynerin münhasıran tek bir göndericiye tahsis edilmesini ifade eder (ör. Sınıf 7 münhasır kullanımda önemlidir).",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "meb_019",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Trafik kazasında kusurlu araç sigortasızsa, plakası belirlenememişse (kaçmışsa) veya çalınmışsa, kazada zarar gören kişilerin BEDENİ (ölüm/yaralanma) zararlarını hangi kurum karşılar?",
+    "options": [
+      "Kasko Fonu",
+      "Güvence Hesabı",
+      "Karayolları Genel Müdürlüğü",
+      "Noterler Birliği"
+    ],
+    "correctIndex": 1,
+    "explanation": "Güvence Hesabı, sigortasız, faili meçhul (plakası tespit edilemeyen) veya sigorta şirketi iflas etmiş araçların neden olduğu bedeni (ölüm/sakatlık/tedavi) zararları karşılar (faili meçhulde maddi araç hasarını karşılamaz!).",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "meb_020",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Zorunlu Mali Sorumluluk (Trafik) Sigortası şirketleri, hak sahibinin gerekli kaza ve hasar belgelerini eksiksiz teslim etmesinden itibaren en geç kaç İŞ GÜNÜ içinde tazminatı ödemek zorundadır?",
+    "options": ["3 iş günü", "8 iş günü", "30 iş günü", "60 iş günü"],
+    "correctIndex": 1,
+    "explanation": "2918 sayılı Karayolları Trafik Kanunu Md. 99 uyarınca sigorta şirketi, gerekli belgelerin tamamlanıp iletilmesinden itibaren 8 iş günü içinde tazminatı ödemekle yükümlüdür.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "meb_021",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Karayolları Trafik Kanunu'na göre motorlu araç kazalarından doğan maddi zarar tazminat taleplerinde genel zamanaşımı süresi, zarar görenin zararı ve tazminat yükümlüsünü öğrendiği tarihten itibaren kaç yıldır?",
+    "options": ["6 ay", "1 yıl", "2 yıl (her halükarda kaza gününden itibaren 10 yıl)", "20 yıl"],
+    "correctIndex": 2,
+    "explanation": "2918 sayılı Kanun Md. 109'a göre tazminat talepleri zararın ve sorumlunun öğrenilmesinden itibaren 2 yıl ve her halde kaza tarihinden başlayarak 10 yıl içinde zamanaşımına uğrar (ceza kanunu daha uzun süre öngörüyorsa o süre geçerlidir).",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "meb_022",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Aşağıdaki zararlardan hangisi Zorunlu Trafik Sigortası kapsamı DIŞINDADIR?",
+    "options": [
+      "Kusurlu sürücünün karşı taraftaki araca verdiği hasar",
+      "Kusurlu sürücünün yayaya çarpması sonucu oluşan tedavi/sakatlık gideri",
+      "Kazada tam kusurlu olan sigortalı sürücünün KENDİ aracında oluşan hasar ve manevi tazminat talepleri",
+      "Karşı araçtaki yolcuların bedeni zararları"
+    ],
+    "correctIndex": 2,
+    "explanation": "Zorunlu Trafik Sigortası yalnızca üçüncü kişilere verilen maddi ve bedeni zararları karşılar; kusurlu sürücünün kendi araç hasarını (kasko kapsar) ve manevi tazminatı karşılamaz.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_023",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Aşağıdaki sigorta türlerinden hangisi Türkiye'de yasal olarak ZORUNLU DEĞİLDİR (isteğe bağlıdır)?",
+    "options": [
+      "Karayolları Motorlu Araçlar Mali Sorumluluk (Trafik) Sigortası",
+      "Zorunlu Karayolu Taşımacılık Mali Sorumluluk Sigortası (otobüsler için)",
+      "Kasko Sigortası",
+      "Tehlikeli Maddeler ve Tehlikeli Atık Zorunlu Mali Sorumluluk Sigortası (ADR için)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kasko sigortası tamamen isteğe bağlıdır; Trafik Sigortası, şehirlerarası yolcu taşımacılığı sigortası ve tehlikeli madde sorumluluk sigortası ise kanunen zorunludur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_024",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Araçlarda hız tespit cihazlarının (radarların) yerini belirleyen veya sürücüyü önceden uyaran 'radar tespit cihazı' (radar dedektörü) bulundurmak ve kullanmak hakkında hangisi doğrudur?",
+    "options": [
+      "Ticari araçlarda serbesttir",
+      "2918 sayılı Kanun Md. 51'e göre kesinlikle yasaktır; ağır idari para cezası uygulanır ve cihaza el konulur",
+      "Sadece otoyollarda serbesttir",
+      "Sadece yabancı plakalı araçlarda serbesttir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Radarların yerini tespit eden veya sürücüyü uyaran cihazların imalatı, ithalatı ve araçlarda bulundurulması yasaktır; tespitinde cihaza el konulur ve ağır ceza kesilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_025",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Hız sınırlarını %30'dan fazla aşmak suretiyle ihlal suçunu geriye doğru 1 yıl içinde toplam 5 KEZ işleyen sürücünün ehliyeti ne kadar süreyle geri alınır?",
+    "options": ["2 ay", "6 ay", "1 yıl", "5 yıl"],
+    "correctIndex": 2,
+    "explanation": "2918 sayılı Kanun Md. 51 gereği 1 yıl içinde 5 kez %30'un üzerinde hız ihlali yapan sürücünün belgesi 1 yıl süreyle geri alınır ve iade öncesi psikoteknik/psikiyatri muayenesi istenir.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "meb_026",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Öndeki aracı geçmenin (sollamanın) kural olarak SOLDAN yapılması gerekir. Aşağıdaki hangi istisnai durumda bir aracın SAĞINDAN geçilebilir?",
+    "options": [
+      "Emniyet şeridinden her zaman geçilebilir",
+      "Sola dönüş yapmak üzere yolun ortasına/sol şeride yaklaşmış ve durmakta/yavaşlamakta olan bir aracın sağından (şerit uygunsa)",
+      "Kamyonların sağından her zaman geçilebilir",
+      "Sadece gece saatlerinde sağdan geçilebilir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sola dönmek için ortada bekleyen araçların, yolun ortasından giden tramvayların ve geçiş üstünlüklü araçların sağından (güvenlik kontrolüyle) geçilebilir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "meb_027",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Geçiş üstünlüğüne sahip araçların (ambulans, itfaiye, polis vb.) giriş ve çıkış yaptıklarını gösteren işaret levhalarına her iki yönden kaç metre mesafe içinde park etmek yasaktır?",
+    "options": ["5 metre", "10 metre", "15 metre", "30 metre"],
+    "correctIndex": 2,
+    "explanation": "Hastane, itfaiye, polis merkezi giriş-çıkışları ve toplu taşıma duraklarına her iki yönden 15 metre mesafe içinde park etmek yasaktır (yangın musluğu 5 metre).",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "meb_028",
+    "srcTypes": ["SRC1"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "AETR '12 Gün Kuralı' hangi taşımacılık türünde ve hangi şartla haftalık dinlenmenin ertelenmesine izin verir?",
+    "options": [
+      "Tüm yük kamyonlarında her zaman",
+      "Yalnızca uluslararası ARIZİ (tarifesiz turizm/grup) yolcu taşımacılığında, tek bir arızi seferin en az 24 saat yabancı ülkede geçmesi ve dijital takograf/çift şoför şartlarının sağlanmasıyla haftalık dinlenme en fazla 12 güne kadar ertelenebilir",
+      "Şehir içi minibüslerde",
+      "Tehlikeli madde tankerlerinde"
+    ],
+    "correctIndex": 1,
+    "explanation": "AETR 12 gün istisnası yalnızca uluslararası arızi yolcu (turizm otobüsü) taşımacılığına tanınır; sonrasında birleştirilmiş en az 69 saat (iki normal veya bir normal + bir azaltılmış) haftalık dinlenme alınmalıdır.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "meb_029",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Güç aktarma organlarından 'Şaft'ın (kardan mili) araçtaki temel görevi nedir?",
+    "options": [
+      "Vites kutusundan aldığı dönme hareketini diferansiyele (arka aksa) iletmek",
+      "Fren balatalarını sıkmak",
+      "Aküyü şarj etmek",
+      "Motor yağını soğutmak"
+    ],
+    "correctIndex": 0,
+    "explanation": "Güç aktarma sırası: Motor → Debriyaj (Kavrama) → Vites Kutusu (Şanzıman) → Şaft → Diferansiyel → Akslar → Tekerlekler.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_030",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Kontak anahtarı çevrildiğinde motorda ilk dönme hareketini sağlayan 'Marş Motoru'nun dişlisi hangi parçanın dişlisine geçerek motoru döndürür?",
+    "options": ["Volan dişlisine", "Diferansiyel dişlisine", "Direksiyon kutusuna", "Vantilatör pervanesine"],
+    "correctIndex": 0,
+    "explanation": "Marş motoru aküden aldığı elektrik enerjisini mekanik enerjiye çevirir ve krank miline bağlı olan Volan dişlisini döndürerek motoru çalıştırır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "meb_031",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Araç elektrik tesisatında kullanılan 'Sigorta'nın (fuse) temel görevi nedir ve bir sigorta attığında (yandığında) nasıl değiştirilmelidir?",
+    "options": [
+      "Kısa devre ve aşırı akımda devreyi keserek elektrik tesisatını ve aracı yangından korur; mutlaka AYNI amper değerinde yeni bir sigorta ile değiştirilmelidir",
+      "Daha yüksek amperli tel sararak değiştirilir",
+      "Sadece farları parlatır",
+      "Motor yağını filtreler"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yanan sigortanın yerine daha yüksek amperli sigorta takmak veya bakır tel sarmak kablo tesisatının eriyip aracın yanmasına yol açar!",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "meb_032",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Vantilatör / alternatör (V) kayışının normalden ÇOK GERGİN veya ÇOK GEVŞEK olması hangi sorunlara yol açar?",
+    "options": [
+      "Çok gergin olursa alternatör ve devirdaim rulman/yataklarını bozar ve kayış kopar; çok gevşek olursa kayış kaydırır, akü şarj olmaz ve motor hararet yapar",
+      "Hiçbir etkisi yoktur",
+      "Sadece frenleri etkiler",
+      "Yakıtı azaltır"
+    ],
+    "correctIndex": 0,
+    "explanation": "V kayışı parmakla bastırıldığında yaklaşık 1-1,5 cm esnemelidir; kopması halinde hem şarj lambası yanar hem su pompası durduğu için motor hızla hararet yapar.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "meb_033",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Motor yağlama sisteminde yağ basıncını ölçüp gösterge panelindeki yağ ikaz lambasına sinyal gönderen parça hangisidir?",
+    "options": ["Yağ müşürü (yağ basınç sensörü)", "Termostat", "Buji", "Katalitik konvertör"],
+    "correctIndex": 0,
+    "explanation": "Yağ müşürü yağlama devresindeki basıncı izler; basınç kritik seviyenin altına inerse sürücüye kırmızı yağ lambasıyla acil durma uyarısı verir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_034",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Araç lastiklerinde belirli kilometre aralıklarıyla yapılan 'Lastik Rotasyonu (yer değiştirme)' işleminin temel amacı nedir?",
+    "options": [
+      "Lastiklerin tamamının eşit oranda aşınmasını sağlayarak lastik ömrünü uzatmak ve dengeli yol tutuşu korumak",
+      "Aracın hızını iki katına çıkarmak",
+      "Lastik ebadını büyütmek",
+      "Yakıt deposunu genişletmek"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ön ve arka (çekiş ve yönlendirme) lastikleri farklı hızda aşınır; düzenli rotasyon aşınmayı dengeler ve lastik ömrünü uzatır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_035",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Güvenli sürüş tekniklerinde 'Limit Noktası' (virajda yolun sol ve sağ kenar çizgilerinin birleşiyormuş gibi göründüğü en uzak nokta) sürücüye doğru YAKLAŞIYORSA bu ne anlama gelir?",
+    "options": [
+      "Viraj açılıyor ve yol düzleşiyor, hızlanabilirsin",
+      "Viraj daralıyor/keskinleşiyor; derhal gaz kesip hızı düşürmelisin",
+      "Önde akaryakıt istasyonu var",
+      "Hiçbir anlamı yoktur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Limit noktası yaklaşıyorsa viraj keskinleşiyor (yavaşla!), sabit mesafede kalıyorsa hızın viraja uygun, uzaklaşıyorsa viraj açılıyor demektir.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "meb_036",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Uzun süre otoyolda yüksek hızla (örneğin 110 km/s) gittikten sonra çıkış rampasında 60 km/s hıza inen bir sürücünün kendini 30 km/s ile gidiyormuş gibi aşırı yavaş hissetmesine ne ad verilir?",
+    "options": ["Gece körlüğü", "Hız körlüğü (hız adaptasyonu)", "Renk körlüğü", "Astigmat"],
+    "correctIndex": 1,
+    "explanation": "Hız körlüğünde beyin yüksek hıza alışır ve yavaşladığında hızı olduğundan düşük algılar; bu yüzden otoyol çıkışlarında mutlaka hız göstergesine bakılarak yavaşlanmalıdır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "meb_037",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Vites kutusu (şanzıman) çalışma prensibine göre DÜŞÜK vitesler (1. ve 2. vites) ile YÜKSEK vitesler (5. ve 6. vites) arasındaki fark nedir?",
+    "options": [
+      "Düşük viteste çekiş gücü (tork) YÜKSEK, hız düşüktür; yüksek viteste ise hız yüksek, çekiş gücü (tork) düşüktür",
+      "Yüksek viteste çekiş gücü en yüksektir",
+      "Tüm viteslerde tork aynıdır",
+      "Düşük viteste araç yokuş çıkamaz"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yüklü kalkışta ve dik rampa çıkarken yüksek çekiş (tork) gerektiği için düşük vites, düz yolda ekonomik seyir için yüksek vites kullanılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_038",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Sefere çıkmadan önce sürücünün araç DIŞINDA yapması gereken fiziki ön kontrol kalemlerinden biri aşağıdakilerden hangisi DEĞİLDİR?",
+    "options": [
+      "Lastiklerin hava, diş ve bijon kontrolü",
+      "Far, sinyal, stop lambaları ve plakaların temizlik/çalışma kontrolü",
+      "Araç altında yağ/su/hava sızıntısı ve yük bağlama/branda kontrolü",
+      "Direksiyon başında takograf kartını takıp ayna ve koltuk ayarı yapmak"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lastik, aydınlatma, sızıntı, branda, kapak ve bağlantı kontrolü araç DIŞI fiziki kontrolüdür; koltuk/ayna/takograf/gösterge kontrolü ise kabin İÇİ hazırlığıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_039",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Trafik psikolojisinde 'A Tipi Kişilik' özelliklerine sahip sürücüler için aşağıdakilerden hangisi doğrudur?",
+    "options": [
+      "Aşırı sakin, sabırlı ve zamana karşı rahattırlar",
+      "Aceleci, sabırsız, rekabetçi, zaman baskısı hisseden ve çabuk öfkelenen yapıdadırlar; bu nedenle kaza ve kural ihlali riskleri daha yüksektir",
+      "Hiçbir zaman hız yapmazlar",
+      "Sadece gece araç kullanırlar"
+    ],
+    "correctIndex": 1,
+    "explanation": "A tipi kişilikli sürücüler sarı ışıkta korna çalar, sık şerit değiştirir ve stres altındadır. B tipi kişilikli sürücüler ise daha sakin, sabırlı ve hoşgörülüdür.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_040",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Trafikte insan davranışlarında 'Hata (Error / Yanılgı)' ile 'İhlal (Violation)' arasındaki temel fark nedir?",
+    "options": [
+      "Hata istemeden (bilgi eksikliği, dalgınlık veya yanlış tahminle) yapılan yanlıştır; İhlal ise kuralı bilerek ve kasten çiğnemektir (ör. bilerek kırmızı ışıkta geçmek veya aşırı hız yapmak)",
+      "İkisi tamamen aynıdır",
+      "İhlal sadece yayalara aittir",
+      "Hata daima kasıtlıdır"
+    ],
+    "correctIndex": 0,
+    "explanation": "Trafik psikolojisinde hatalar eğitim ve deneyimle azaltılırken, kasıtlı ihlaller (alkollü sürüş, emniyet şeridi, makas) tutum değişikliği ve caydırıcı denetim gerektirir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "meb_041",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Sürüş psikolojisinde sürücünün algıladığı trafik durumunu değerlendirip en doğru tepkiye karar verme zihinsel sürecine ne ad verilir?",
+    "options": ["Refleks", "Muhakeme (karar verme / yargılama)", "Alışkanlık", "Otomatizm"],
+    "correctIndex": 1,
+    "explanation": "Güvenli sürüş süreci: Algılama → Tanıma/Yorumlama → Muhakeme (Karar verme) → Tepki (Uygulama) aşamalarından oluşur; alkol ve yorgunluk önce muhakemeyi bozar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_042",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Sürücülerin dikkat, algı, tepki hızı, el-göz-ayak koordinasyonu, muhakeme ve risk alma eğilimlerini standart testlerle ölçen değerlendirme hangisidir?",
+    "options": [
+      "Psikoteknik Değerlendirme",
+      "Araç Muayenesi",
+      "Kasko Ekspertizi",
+      "Egzoz Emisyon Ölçümü"
+    ],
+    "correctIndex": 0,
+    "explanation": "Psikoteknik testler, ticari sürücülerin zihinsel ve psikomotor yeteneklerinin güvenli sürüşe uygunluğunu bilimsel simülatör testleriyle ölçer (5 yıl geçerli).",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_043",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Sedye üzerinde taşınan bir kazazede merdiven veya dik yokuştan ÇIKARILIRKEN ve İNDİRİLİRKEN başının yönü nasıl olmalıdır?",
+    "options": [
+      "Her iki durumda da başı aşağıda olmalıdır",
+      "Çıkarken başı önde (yukarıda), inerken ayakları önde (başı yine yukarıda/arkada) olmalıdır",
+      "Yan yatırılmalıdır",
+      "Yönü önemli değildir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sedye taşımada (bacak kırığı/şok özel durumu hariç) genel kural başın daima ayaklardan yüksekte kalmasıdır: merdiven çıkarken baş önde, inerken ayaklar önde taşınır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "meb_044",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "İlk yardımda 'Kırık', 'Çıkık' ve 'Burkulma' kavramlarının doğru eşleştirmesi hangisidir?",
+    "options": [
+      "Kırık: Kemik bütünlüğünün bozulması · Çıkık: Eklem yüzeylerinin KALICI ayrılması · Burkulma: Eklem yüzeylerinin ANLIK ayrılması",
+      "Çıkık kemik kırılmasıdır, burkulma kalıcı ayrılmadır",
+      "Üçü de aynı yaralanmadır",
+      "Burkulmada kemik tamamen parçalanır"
+    ],
+    "correctIndex": 0,
+    "explanation": "Anlık ayrılma = Burkulma, kalıcı ayrılma = Çıkık, kemik dokusunun bozulması = Kırık. İlk yardımcı hiçbirinde yerine oturtma işlemi yapmaz!",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_045",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Göğüs kafesinde nefes alıp verdikçe hava emen açık (delici) bir göğüs yaralanması varsa yara nasıl kapatılmalıdır?",
+    "options": [
+      "Yara tamamen açık bırakılır",
+      "Üzerine temiz bez ve hava geçirmeyen naylon/plastik poşet konup ÜÇ KENARI bantlanır, bir kenarı (alt kenar) içerideki havanın çıkıp dışarıdan hava girmemesi için açık bırakılır",
+      "Dört kenarı sımsıkı bantlanır ve yaralı yüzükoyun yatırılır",
+      "Yaranın içine pamuk tıkılır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Üç tarafı kapalı (tek yönlü valf etkili) kapama, akciğerin sönmesini (pnömotoraks) önler; yaralı bilinci açıksa yarı oturur pozisyonda 112 beklenir.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "meb_046",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Bilinci kapalı bir kazazedeye yaklaşıldığında olay yeri güvenliği sağlandıktan sonra hastada ilk yapılan bilinç kontrolü nasıl olmalıdır?",
+    "options": [
+      "Yüzüne sertçe tokat atarak",
+      "Omuzlarından nazikçe dokunup yüksek sesle 'İyi misiniz?' diye sorarak",
+      "Su dökerek",
+      "Hemen kalp masajına başlayarak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bilinç kontrolü omuzlara hafifçe dokunup seslenerek yapılır; yanıt yoksa çevredekilere 112 aratılır ve ABC değerlendirmesine geçilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_047",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Ticari filolarda kullanılan GPS/GSM tabanlı 'Araç Takip Sistemleri' (Telematik) taşımacı işletmelere aşağıdakilerden hangisini SAĞLAMAZ?",
+    "options": [
+      "Aracın anlık konumunu, hızını, rota uyumunu ve rölanti sürelerini takip etme",
+      "Yakıt tüketimi ve sürüş güvenliğini analiz ederek maliyetleri düşürme",
+      "Çalınma veya acil durumlarda araca hızlı müdahale etme",
+      "Aracın yasal zorunlu TÜVTÜRK muayenesini ortadan kaldırma"
+    ],
+    "correctIndex": 3,
+    "explanation": "Araç takip/telematik sistemleri filo verimliliği, rota optimizasyonu, güvenlik ve soğuk zincir ısı takibi sağlar ancak yasal araç muayenesi veya şoför sorumluluğunu kaldırmaz.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_048",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Harita okuma bilgisinde aşağıdakilerden hangisi Türkiye'nin en BATI'sında ve en DOĞU'sunda bulunan iller sıralaması açısından DOĞRUDUR?",
+    "options": [
+      "İzmir, Ankara'nın doğusundadır",
+      "Edirne batıda, Ankara ortada, Erzurum ve Ağrı doğuda yer alır",
+      "Antalya, Samsun'un kuzeyindedir",
+      "Van, Konya'nın batısındadır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Türkiye coğrafyasında batıdan doğuya ana hat: Edirne/İzmir → İstanbul/Bursa → Ankara/Konya → Sivas/Malatya → Erzurum/Van/Ağrı şeklindedir. Kuzeyde Karadeniz (Samsun/Trabzon), güneyde Akdeniz (Antalya/Mersin) bulunur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_049",
+    "srcTypes": ["SRC1", "SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Harita ölçeklerinde '1/100.000' ölçekli bir harita ile '1/2.000.000' ölçekli bir harita karşılaştırıldığında hangisi daha BÜYÜK ölçekli ve daha AYRINTILIDIR?",
+    "options": [
+      "1/2.000.000 daha ayrıntılıdır",
+      "Paydası küçük olan 1/100.000 harita daha BÜYÜK ölçeklidir ve yolları/kavşakları çok daha ayrıntılı gösterir",
+      "İkisi aynı ayrıntıyı gösterir",
+      "Ölçek ayrıntıyı etkilemez"
+    ],
+    "correctIndex": 1,
+    "explanation": "Harita ölçeğinde küçültme oranı (payda) küçüldükçe ölçek BÜYÜR ve ayrıntı artar (1/100.000'de 1 cm = 1 km; 1/2.000.000'da 1 cm = 20 km).",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "meb_050",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Karayolu Taşıma Yönetmeliği'ne göre yetki belgesinde kayıtlı sürücü ve çalışanların özlük hakları ve çalışma şartları konusunda işletmenin yükümlülüğü nedir?",
+    "options": [
+      "Sigortasız ve sözleşmesiz şoför çalıştırabilir",
+      "Çalışanların ücret, sosyal güvenlik (SGK) ve iş sağlığı-güvenliği haklarını yasalara uygun sağlamak ve sürüş-dinlenme limitlerini ihlal etmeye zorlamamak",
+      "Şoföre 20 saat kesintisiz sürüş emri verebilir",
+      "Sadece kazada sorumludur"
+    ],
+    "correctIndex": 1,
+    "explanation": "İşletme, şoförlere sürüş-dinlenme kurallarını ihlal ettirecek (ör. kilometre/prim baskısı) iş programı dayatamaz ve tüm SGK/İSG haklarını sağlamakla yükümlüdür.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_051",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Trafik ışıklarında henüz SARI ışık yanar yanmaz öndeki araca sürekli korna çalan bir sürücünün bu davranışı hangi olumsuz özelliği yansıtır?",
+    "options": [
+      "Trafik nezaketi",
+      "Sabırsızlık, tahammülsüzlük ve trafik gürültü kirliliği yaratma (diğer sürücüleri paniğe sevk etme)",
+      "Defansif sürüş",
+      "Yasal bir zorunluluk"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gereksiz korna kullanımı hem yasaktır hem diğer sürücülerde stres/panik yaratarak kavşak kazalarına davetiye çıkarır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_052",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Karlı ve buzlu bir zeminde aracın çekiş ve yol tutuşu açısından kış lastiği seçimi ve hava basıncı hakkında hangisi DOĞRUDUR?",
+    "options": [
+      "Lastik havalarını iyice indirip tabanı yaymak gerekir",
+      "Üreticinin onayladığı ölçülerde (mümkünse standart/nispeten dar tabanlı) ve doğru fabrika hava basıncına sahip kış lastiği kullanılmalıdır",
+      "Yaz lastiği ile yüksek hızda gitmek daha iyidir",
+      "Sadece ön iki tekerleğe kış lastiği takmak her zaman yeterlidir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kış lastikleri 7°C altındaki soğukta sertleşmeyen kauçuk karışımı ve kılcal kanalları sayesinde karda/buzda tutunur; fabrika basıncı korunmalı ve mümkünse tüm dingillere takılmalıdır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "meb_053",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Eğimli ve karlı/buzlu bir yokuştan aşağı inerken aracın kaymasını önlemek için en doğru frenleme tekniği hangisidir?",
+    "options": [
+      "Vitesi boşa alıp sadece ayak frenine sertçe basmak",
+      "Düşük viteste motor freninden yararlanmak, tekerlekleri kilitlemeyecek şekilde çok yumuşak ve erken yavaşlamak",
+      "El frenini çekmek",
+      "Debriyaja basılı tutarak inmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Buzlu inişte debriyaja basmak veya boşa almak motorun dengeleyici fren etkisini yok eder; düşük vites + yumuşak frenleme esastır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_054",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Karayollarında araçların çevreye verdiği zararı en aza indirmek için sürücünün ve işletmenin 'sosyal sorumluluğu' aşağıdakilerden hangisini kapsar?",
+    "options": [
+      "Atık motor yağlarını ve eski aküleri yol kenarına veya toprağa dökmek",
+      "Periyodik egzoz emisyon ölçümlerini yaptırmak, ekonomik sürüşle yakıt/CO2 salımını azaltmak ve atık yağ/lastik/aküleri yetkili geri dönüşüm noktalarına teslim etmek",
+      "DPF ve katalitik konvertörü söktürmek",
+      "Gereksiz yere uzun süre korna çalmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "1 litre atık motor yağı yaklaşık 1 milyon litre içme suyunu kirletebilir; düzenli bakım, eko-sürüş ve atıkların yetkili servislere teslimi hem yasal hem toplumsal sorumluluktur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_055",
+    "srcTypes": ["SRC3"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Uluslararası karayolu eşya taşımacılığında geçiş belgesi (Dozen) tahsis edilirken taşıtların taşıma kapasitesi (istiap haddi) ve euro normu (Euro 5/Euro 6) neden önem taşır?",
+    "options": [
+      "Hiçbir önemi yoktur",
+      "Geçiş belgesi dağıtım yönergesinde taşıtın belirli asgari istiap haddini karşılaması ve özellikle Avrupa ülkelerinde çevre dostu Euro 5/Euro 6 motor standardı aranır",
+      "Sadece araç rengine bakılır",
+      "Sadece kamyonetlere verilir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Uluslararası geçiş belgeleri ve UBAK kotaları çevre dostu (Euro 5/Euro 6) ağır ticari araçlara öncelik ve belirli asgari kapasite şartıyla tahsis edilir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "meb_056",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Biri diğerinden daha dar olan düz (eğimsiz) iki yönlü bir yolda karşılaşan bir OTOBÜS ile bir OTOMOBİL'den hangisi diğerine geçiş kolaylığı (yol) vermek zorundadır?",
+    "options": [
+      "Otomobil otobüse yol verir",
+      "Otobüs otomobile yol verir",
+      "Daha hızlı olan önce geçer",
+      "Kornaya ilk basan önce geçer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dar yolda karşılaşma sırası (küçükten büyüğe öncelik): Otomobil → Minibüs → Kamyonet → Otobüs → Kamyon → Arazi Taşıtı → Traktör → İş Makinesi. Büyük araç küçük araca yol verir!",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "meb_057",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Eğimli olmayan dar bir yolda karşılaşan bir KAMYONET ile bir KAMYON'dan hangisi diğerine geçiş kolaylığı sağlamalıdır?",
+    "options": [
+      "Kamyon, kamyonete yol verir",
+      "Kamyonet, kamyona yol verir",
+      "İkisi de geri gider",
+      "Ağır olan önce geçer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kamyonet, kamyondan daha küçük/hızlı sınıf olduğu için kamyon sürücüsü kamyonete geçiş kolaylığı sağlar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_058",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Trafik işaretlerinin yer almadığı kontrolsüz bir kavşakta, bölünmüş bir yola (ana yola) tek yönlü veya iki yönlü tali bir yoldan çıkan sürücü nasıl davranmalıdır?",
+    "options": [
+      "Sağdan geliyorsa önce geçer",
+      "Bölünmüş yoldaki araçlara her zaman ilk geçiş hakkını vermek zorundadır",
+      "Hızlanıp araya girer",
+      "Korna çalıp devam eder"
+    ],
+    "correctIndex": 1,
+    "explanation": "Karayolları Trafik Kanunu Md. 57: Tali yoldan ana yola çıkanlar ve bölünmemiş yoldan bölünmüş yola çıkanlar, bölünmüş yoldaki araçlara ilk geçiş hakkını vermek zorundadır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "meb_059",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Etkili bir iletişimde mesajın karşı tarafa eksiksiz ve doğru ulaşması için aşağıdakilerden hangisi temel şarttır?",
+    "options": [
+      "Çok karmaşık teknik terimler kullanmak",
+      "Açık ve anlaşılır dil, söz ile beden dilinin uyumlu olması, önyargısız aktif dinleme ve geri bildirim almak",
+      "Sürekli emir kipiyle yüksek sesle konuşmak",
+      "Göz temasından kaçınmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "İletişimin 5 temel unsuru (Kaynak, Mesaj, Kanal, Alıcı, Geri Bildirim) uyumlu çalıştığında yanlış anlaşılmalar ve çatışmalar önlenir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "meb_060",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "İş Sağlığı ve Güvenliği (İSG) uygulamalarının temel ve birincil amacı nedir?",
+    "options": [
+      "Sadece kaza olduktan sonra tutanak tutmak",
+      "Çalışanları iş kazaları ve meslek hastalıklarından korumak, üretim ve trafik güvenliğini proaktif (önleyici) olarak sağlamak",
+      "Çalışma saatlerini uzatmak",
+      "Sadece tabela asmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Modern İSG yaklaşımı 'reaktif' (olay sonrası) değil 'proaktif'tir; riskleri önceden değerlendirip kazayı hiç meydana gelmeden önlemeyi amaçlar.",
+    "difficulty": "easy",
+    "isTrap": false
+  }
+]

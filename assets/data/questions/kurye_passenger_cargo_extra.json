@@ -1,0 +1,877 @@
+[
+  {
+    "id": "ext_001",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Elektrikli motosiklet veya e-bike kullanan kuryeler için lityum-iyon batarya güvenliğinde hangisi DOĞRUDUR?",
+    "options": [
+      "Hasarlı veya şişmiş bataryayı kapalı odada gece boyu şarja takmak",
+      "Sadece orijinal/uyumlu şarj cihazı kullanmak, şişme veya aşırı ısınma varsa bataryayı kesinlikle şarj etmeyip yetkili servise bildirmek",
+      "Bataryayı suya batırarak soğutmak",
+      "Bataryayı delerek havasını almak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hasarlı veya uyumsuz şarj aletiyle şarj edilen lityum bataryalar termal kaçağa girip aniden alev alabilir; şişen batarya asla şarj edilmemelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_002",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklette viraj çizgisi olarak bilinen 'Dış - İç - Dış' (geç apeks) prensibinin temel amacı nedir?",
+    "options": [
+      "Virajı olabildiğince keskin ve dar almak",
+      "Virajın içini daha erken görmek, motosikleti daha az yatırarak tutunmayı korumak ve karşı şeride taşmadan güvenli çıkış yapmak",
+      "Karşı şeride geçmek",
+      "Sadece yarış pistlerinde hızlanmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dıştan girip viraj çıkışını gördükten sonra içe (geç apeks) yönelmek görüş açısını en üst düzeye çıkarır ve viraj çıkışında savrulup karşı şeride taşmayı önler.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ext_003",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Kuryelerin yoğun kullandığı otomatik vitesli (CVT) scooter'larda her iki fren de el manetindedir. Standart olarak SAĞ ve SOL el manetleri hangi frenleri kontrol eder?",
+    "options": [
+      "Sağ el: Ön fren · Sol el: Arka fren (veya kombine CBS fren)",
+      "Sağ el: Arka fren · Sol el: Ön fren",
+      "Her ikisi de sadece arka frendir",
+      "Sol el debriyajdır"
+    ],
+    "correctIndex": 0,
+    "explanation": "Otomatik scooter'larda sağ manet ön freni (ana durdurma gücü), sol manet arka freni kontrol eder (CBS sistemli modellerde sol manet iki tekerleğe dengeli dağıtır).",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_004",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklette 'CBS (Kombine Fren Sistemi)' ile 'ABS (Kilitlenme Önleyici Fren Sistemi)' arasındaki fark nedir?",
+    "options": [
+      "CBS fren gücünü ön ve arka tekerleğe mekanik/hidrolik paylaştırır ama tekerlek kilitlenmesini tamamen önlemez; ABS ise tekerlek kilitlenmesini sensörlerle saniyede defalarca keserek kaymayı/düşmeyi önler",
+      "İkisi tamamen aynı şeydir",
+      "CBS sadece arka tekerleği kilitler",
+      "ABS sadece hız artırır"
+    ],
+    "correctIndex": 0,
+    "explanation": "ABS özellikle ıslak zeminde ve panik frende ön tekerleğin kilitlenip motosikletin anında düşmesini önleyen en önemli aktif güvenlik sistemidir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ext_005",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Yağmurlu havalarda motosiklet lastiklerinin su tahliyesi ve tutunması için lastik basıncı nasıl olmalıdır?",
+    "options": [
+      "Yarı yarıya indirilmelidir",
+      "Üreticinin kılavuzda (yüklü/yüksüz) belirttiği tam standart basınçta olmalıdır",
+      "İki kat fazla şişirilmelidir",
+      "Hiç ölçülmez"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lastik basıncını düşürmek su tahliye kanallarını kapatır ve suda kızaklamayı kolaylaştırır; aşırı şişirmek ise temas alanını daraltır. Her zaman üretici değeri korunmalıdır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ext_006",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet kurye olarak çalışırken kaskın çene kayışının (tokasının) takılmadan sadece başa geçirilmesinin sonucu nedir?",
+    "options": [
+      "Yine de tam koruma sağlar",
+      "İlk çarpışma anında kask baştan fırlayıp çıkar ve hiçbir koruma sağlamaz; ayrıca trafik denetiminde kask takmamakla eşdeğer ceza uygulanır",
+      "Sadece rüzgar sesi yapar",
+      "Kısa mesafede sorun olmaz"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kayışı bağlanmamış kask kaza anında başınız yere değmeden uçup gider; kask çene altından 1-2 parmak boşluk kalacak sıkılıkta mutlaka kilitlenmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_007",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Kurye motosikletlerinde yük taşırken gidon (direksiyon) hakimiyetini korumak için kollar ve omuzlar nasıl konumlandırılmalıdır?",
+    "options": [
+      "Kollar tamamen kilitli ve gergin",
+      "Omuzlar rahat, dirsekler hafif bükülü (esnek) ve dizlerle depo/gövde hafifçe kavranmış halde",
+      "Tek el cepte",
+      "Ayaklar havada"
+    ],
+    "correctIndex": 1,
+    "explanation": "Esnek dirsekler yoldan gelen titreşimin gidona sertçe aktarılmasını engeller ve ani manevralarda hızlı tepki vermeyi sağlar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_008",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Sırt çantası (termal kurye sırt çantası) taşıyan bir kurye için iş sağlığı ve omurga ergonomisi açısından en doğru kullanım hangisidir?",
+    "options": [
+      "Çantayı tek omuza asmak",
+      "Her iki omuz askısını eşit ayarlayıp göğüs/bel kemerini bağlamak, ağır eşyayı sırta yakın ve dengeli yerleştirmek (mümkünse motosiklet arka kutusunu tercih etmek)",
+      "Çantayı 25 kg doldurup sarkıtmak",
+      "Çantanın fermuarını açık bırakmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dengesiz ve aşırı ağır sırt çantası hem bel/boyun fıtığına hem de ani frende sürücünün ağırlık merkezinin kayıp dengesini yitirmesine neden olur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_009",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet kuryesi önünde aniden açılan bir engelden kaçarken aynı anda hem sert fren hem sert yön değiştirme yaparsa ne olur?",
+    "options": [
+      "Lastiğin tutunma sınırı aşılarak kayma/düşme yaşanır; doğru teknik ya önce düz çizgide sert frenleyip hızı düşürdükten sonra freni bırakıp kaçış manevrası yapmak ya da doğrudan kontra ile kaçmaktır",
+      "Motosiklet havalanır",
+      "En güvenli yöntemdir",
+      "Hiçbir şey olmaz"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tutunma dairesi (traction circle) kuralına göre lastik aynı anda %100 frenleme ve %100 yatış kuvvetini taşıyamaz; frenleme ve kaçış birbirinden ayrılmalıdır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ext_010",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Akşam ve gece saatlerinde teslimat yapan kuryenin bina/site girişlerinde kendi kişisel güvenliği için dikkat etmesi gereken husus nedir?",
+    "options": [
+      "Motoru çalışır halde anahtarı üstünde bırakıp 5. kata çıkmak",
+      "Aydınlık ve görünür noktaya park etmek, kontağı kapatıp anahtarı almak, şüpheli durumlarda kapı eşiğinde kalıp firma/güvenlik hattına bilgi vermek",
+      "Kimlik kartını tanımadığı kişilere vermek",
+      "Kaskı motorun üzerine kilitsiz bırakmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Motor çalışır bırakıldığında saniyeler içinde çalınabilir; kişisel ve araç güvenliği için kontak kapatılıp kilitlenmeli ve riskli ortamlarda dikkatli olunmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_011",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet kullanırken kask vizörünün soğuk veya yağmurlu havada buğulanmasını önlemek için en etkili ve güvenli çözüm hangisidir?",
+    "options": [
+      "Vizörü sürüş sırasında elle sürekli silmek",
+      "Pinlock (buğu önleyici iç cam) kullanmak, kask havalandırma kanallarını açmak veya buğu önleyici sprey uygulamak",
+      "Kaskı çıkarıp sürmek",
+      "Koyu renkli gözlük takmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pinlock çift cam teknolojisi buğulanmayı %95'in üzerinde engeller; eldivenle sürüş sırasında iç camı silmeye çalışmak görüşü tamamen kapatır ve kazaya yol açar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_012",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklette lastik değişimi sonrası yepyeni takılan lastiklerin ilk 100-150 kilometresi neden ekstra dikkat gerektirir?",
+    "options": [
+      "Yeni lastikler aşırı yumuşak olduğu için",
+      "Üretim kalıbından çıkan yeni lastik yüzeyi pürüzsüz ve kaygan olduğu için lastik 'rodajını' (yüzey pürüzlenmesini) tamamlayana kadar ani yatış ve sert frende kayabilir",
+      "Yeni lastiklerin havası olmaz",
+      "Sadece arka lastik kayar"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yeni takılan motosiklet lastikleri ilk 100-150 km boyunca kademeli yatış ve yumuşak frenleme ile alıştırılmalıdır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ext_013",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosikletle bir otomobili veya kamyonu solladıktan sonra şeride geri dönerken kurye ne zaman sağa geçmelidir?",
+    "options": [
+      "Ön tekerlek aracı geçer geçmez hemen",
+      "Geçtiği aracın tamamını dikiz aynasında net bir şekilde görüp güvenli mesafe bıraktıktan sonra sağ sinyal vererek",
+      "Sinyal vermeden aniden",
+      "Sadece korna çalarak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ağır araç veya otomobilin önüne çok yakın kıvrılmak hava akımı ve fren mesafesi nedeniyle ölümcül sıkışma riski doğurur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_014",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet kuryesinin yağışlı havada su birikintisine (derinliği belli olmayan su gölüne) yaklaşırken yapması gereken nedir?",
+    "options": [
+      "Hızla içine dalıp geçmek",
+      "Su altında derin çukur veya açık rögar olabileceğini öngörerek hızını iyice düşürmek ve mümkünse güvenli şeritten etrafından dolanmak",
+      "Ön freni sonuna kadar sıkmak",
+      "Ayağını suya koymak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Su dolu birikintiler derin çukurları ve kaygan çamuru gizler; hızla girildiğinde jant eğilir veya motosiklet suda kızaklayıp düşer.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_015",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "P1 ve P2 yetki belgeleri (Dağıtım / Kurye İşletmeciliği) kapsamında dağıtım elemanlarının (kuryelerin) taşıdığı tek bir gönderinin azami ağırlık sınırı mevzuatta genellikle nasıl tanımlanır?",
+    "options": [
+      "En fazla 5 kg (dağıtım / küçük paket standardı)",
+      "500 kg",
+      "1.000 kg",
+      "Sınır yoktur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Karayolu Taşıma Yönetmeliği'nde dağıtım işletmeciliği (P1/P2) tanımında tek parçada en fazla 5 kilogram ağırlığındaki küçük paket/gönderilerin kapıdan kapıya teslimi esas alınır (kargoda 100 kg).",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ext_016",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosikletin fren balatalarının aşırı aşındığını sürüş sırasında veya kontrolde nasıl anlarsınız?",
+    "options": [
+      "Fren yaparken metal sürtünme/ıslık sesi gelmesi, fren manetinin normalden fazla içeri gitmesi ve hidrolik camında seviyenin düşmesi",
+      "Farların daha parlak yanması",
+      "Yakıt göstergesinin dolması",
+      "Kornanın yüksek çalması"
+    ],
+    "correctIndex": 0,
+    "explanation": "Aşınmış balata hem fren mesafesini tehlikeli biçimde uzatır hem de fren diskini çizip bozar; rutin vardiya kontrolünde mutlaka gözden geçirilmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_017",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosikletin arka tekerleğinde (iki tekerlekli araçta) seyir halindeyken lastik patlaması yaşanırsa kurye nasıl tepki vermelidir?",
+    "options": [
+      "Panikle arka frene sonuna kadar basmalıdır",
+      "Gidonu sıkı ve düz tutmalı, gazı yavaşça kesmeli, sert fren yapmadan motosikleti dik tutup motor freni ve çok yumuşak ön frenle güvenli kenara çekmelidir",
+      "Motosikletten atlamalıdır",
+      "Gaza sonuna kadar basmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Arka lastik patladığında arka taraf yalpalamaya başlar; sert arka fren tekerleği tamamen savurur. Gazı kesip motosikleti dik tutarak yumuşakça yavaşlanmalıdır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ext_018",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet kurye olarak yaya bölgeleri, okul önleri ve hastane çevresinde sürüş yaparken temel kural nedir?",
+    "options": [
+      "Sürekli korna çalarak hızlı geçmek",
+      "Hızı 30 km/s ve altına düşürmek, her an yola çocuk veya yaya fırlayabilecekmiş gibi fren hazırında seyretmek ve gürültü yapmamak",
+      "Emniyet şeridinden tam gaz geçmek",
+      "Sadece uzun far yakmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Okul ve yaya bölgelerinde azami hız 30 km/s'tir; çocuklar araçların arasından aniden çıkabilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_019",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Trafikte motosiklet sürücüsünün görünürlüğünü artırmak için aşağıdaki renklerden hangisi kask ve kıyafette EN YÜKSEK fark edilebilirliği sağlar?",
+    "options": [
+      "Mat siyah ve koyu gri",
+      "Fosforlu sarı / neon turuncu / beyaz ve yüksek yansıtıcılı reflektif şeritler",
+      "Koyu lacivert",
+      "Kamuflaj deseni"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mat siyah ekipman asfaltla bütünleşip motosikleti görünmez kılar; yüksek görünürlüklü açık/neon renkler ve reflektif şeritler çarpışma riskini anlamlı şekilde düşürür.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_020",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Kurye teslimatında sıcak içecek veya çorba gibi dökülme riski taşıyan paketler nasıl yerleştirilmelidir?",
+    "options": [
+      "Yan yatırılmış şekilde",
+      "Dökülmeyi önleyen dik bölmeli/bardaklıklı yuvaya sabitlenerek, çevresi devrilmeyecek biçimde desteklenerek ve yumuşak kalkış-frenlemeyle taşınmalıdır",
+      "Ağır kolilerin altına konarak",
+      "Gidona asılarak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sıvı sızıntısı hem müşteri şikayetine hem de termal kutunun kirlenmesine neden olur; sabitleme bölmesi ve sarsıntısız sürüş esastır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_021",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yeni nesil şehirlerarası yolcu otobüslerinde motor bölmesinde çıkan yangını sürücü fark etmeden önce algılayıp söndüren zorunlu güvenlik sistemi hangisidir?",
+    "options": [
+      "Otomatik motor bölmesi yangın algılama ve söndürme sistemi",
+      "Klima radyatörü",
+      "Hız sabitleyici",
+      "Sis farı"
+    ],
+    "correctIndex": 0,
+    "explanation": "22'den fazla yolcu taşıyan M3 sınıfı otobüslerde motor bölmesinde otomatik yangın algılama ve söndürme sistemi bulunması zorunludur.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ext_022",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Şehirlerarası otobüs yolculuğunda bagajı kaybolan veya hasar gören yolcunun zararını kim karşılamakla yükümlüdür?",
+    "options": [
+      "Terminal güvenliği",
+      "Bileti kesen ve bagaj fişini veren yetki belgesi sahibi taşımacı firma",
+      "Diğer yolcular",
+      "Hiç kimse"
+    ],
+    "correctIndex": 1,
+    "explanation": "4925 sayılı Kanun gereği taşımacı teslim aldığı etiketli bagajın güvenli ulaşımından ve kayıp/hasar tazminatından sorumludur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_023",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Otobüs içinde yolcular arasında bir tartışma veya kavga çıktığında sürücünün ilk olarak yapması gereken nedir?",
+    "options": [
+      "Direksiyonu bırakıp arka koltuklara giderek kavgayı ayırmaya çalışmak",
+      "Aracı trafik kurallarına uygun güvenli bir yere/cebe çekip durdurmak, ardından sakinleştirici müdahalede bulunmak veya gerekirse kolluk kuvvetini (112) aramak",
+      "Hızı 120 km/s'e çıkarıp yolcuları korkutmak",
+      "Işıkları kapatıp devam etmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sürüş sırasında gözü yoldan ayırmak tüm otobüsün devrilmesine yol açar; önce araç güvenli yerde tamamen durdurulur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_024",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yolcu otobüslerinde 3 noktalı veya 2 noktalı emniyet kemeri kullanımının devrilme kazalarındaki en kritik hayati faydası nedir?",
+    "options": [
+      "Yolcuyu sıcak tutması",
+      "Yolcuların camlardan araç dışına fırlamasını (fırlama ölüm riskini katlar) ve kabin içinde birbirlerine/tavana çarpmasını önlemesi",
+      "Koltuk kılıfını koruması",
+      "Sadece polis cezasından kurtarması"
+    ],
+    "correctIndex": 1,
+    "explanation": "Otobüs devrilmelerinde ölümlerin büyük çoğunluğu kemer takmadığı için camdan fırlayıp aracın altında kalan yolcularda meydana gelir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_025",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Karayolu Taşıma Yönetmeliği'ne göre tarifeli yolcu taşımalarında firmaların yolcu biletlerini ve yolcu kimlik/TCKN bilgilerini ne zamana kadar U-ETDS sistemine bildirmesi gerekir?",
+    "options": [
+      "Sefer tamamlandıktan 1 ay sonra",
+      "Seferin başlangıcından önce (hareket saatine kadar) ve ara duraklardan alınan yolcuları binişte",
+      "Yıl sonunda topluca",
+      "Bildirim isteğe bağlıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "U-ETDS yolcu bildirimleri sefer hareket etmeden önce elektronik olarak Bakanlık sistemine işlenmek zorundadır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ext_026",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Uzun mesafeli otobüs seferinde (örneğin 14 saatlik İstanbul-Erzurum hattı) tek şoförle mola vermeden veya günlük sürüş limitini aşarak gitmek neden yasaktır?",
+    "options": [
+      "Günlük sürüş sınırı 9 saat (haftada 2 kez 10 saat) olduğundan 9-10 saati aşan kesintisiz seferlerde çift şoför (ekip) veya tam günlük dinlenme zorunludur",
+      "Otobüs motoru 10 saatte bozulduğu için",
+      "Sadece kışın yasaktır",
+      "Yasak değildir"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sürüş süresi sınırını aşmak takograf ihlali ve ağır uykusuzluk kazası sebebidir; uzun hatlar çift şoförlü planlanmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_027",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Otobüsün iç aynası ve geri görüş kamerası yanında özellikle sağ kapı çevresindeki yayaları görmek için sürücünün dikkat etmesi gereken nokta nedir?",
+    "options": [
+      "Sadece ön cama bakmak",
+      "Sağ geniş açılı/kaldırım aynalarını kontrol edip kapı açılırken ve terminal peronundan çıkarken kör noktada yolcu/çocuk kalmadığından emin olmak",
+      "Korna çalıp hızla çıkmak",
+      "Aynaları katlamak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Terminal peronları ve şehir içi duraklar yaya yoğunluğunun en yüksek olduğu yerlerdir; geniş açılı aynalar mutlaka taranmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_028",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yolcu otobüsü sefer sırasında ani bir mekanik arıza nedeniyle yolda kalırsa taşımacı firmanın yükümlülüğü nedir?",
+    "options": [
+      "Yolcuları yol kenarında bırakmak",
+      "Aracın ve yolcuların güvenliğini sağlamak (reflektör/güvenli alan), yolcuları bilgilendirmek ve en kısa sürede yedek araç temin ederek seferi tamamlamak",
+      "Yolculardan tamir parası toplamak",
+      "Bagajları dağıtmadan gitmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Taşımacı yolcuyu taahhüt ettiği varış noktasına güvenle ulaştırmakla yükümlüdür; arıza halinde yedek araç temini zorunludur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_029",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "İletişimde 'geri bildirim (dönüt)' neden önemlidir?",
+    "options": [
+      "Mesajın karşı tarafça doğru anlaşılıp anlaşılmadığını teyit ederek yanlış anlamaları ortadan kaldırdığı için",
+      "Konuşmayı uzatmak için",
+      "Sadece yazılı sınavlarda kullanılır",
+      "Önemsizdir"
+    ],
+    "correctIndex": 0,
+    "explanation": "Geri bildirim olmadan iletişim tek yönlü kalır; yolcunun veya merkezin mesajı doğru anladığı ancak geri bildirimle doğrulanır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_030",
+    "srcTypes": ["SRC1"],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "Uluslararası yolcu otobüsü sınır kapısına geldiğinde yolcuların gümrük ve pasaport kontrolü sürecinde şoförün sorumluluğu nedir?",
+    "options": [
+      "Yolcuların pasaportu olmadan sınırdan geçmeye çalışmak",
+      "Yolcuları pasaport/vize kontrolü ve gümrük muafiyet kuralları hakkında bilgilendirmek, araç bagajında sahipsiz/beyansız paket kabul etmemek",
+      "Başkasının pasaportunu kullanmak",
+      "Gümrük kapısında durmadan geçmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Uluslararası otobüslerde sahipsiz/emanet paket almak ciddi kaçakçılık suçu doğurabilir; yolcu dışı emanet kesinlikle alınmamalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_031",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Trafikte 'empati eksikliği' ve 'benmerkezci sürüş' aşağıdakilerden hangisine yol açar?",
+    "options": [
+      "Diğer sürücülere ve yayalara saygısızlık, yol vermeme, makas atma ve öfke kaynaklı trafik kazalarına",
+      "Daha sakin bir trafiğe",
+      "Yakıt tasarrufuna",
+      "Sigorta indirimine"
+    ],
+    "correctIndex": 0,
+    "explanation": "Trafik ortak bir yaşam alanıdır; empati kuran sürücü diğer yol kullanıcılarının haklarını ve güvenliğini gözetir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_032",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yolcu taşımacılığında 'T1 / T2 / T3 Yetki Belgeleri' hangi faaliyet için düzenlenir?",
+    "options": [
+      "Otobüs şoförlerine verilir",
+      "Yolcu ve eşya terminali işletmeciliği (otogar işletmeciliği) yapacaklara verilir",
+      "Kurye şirketlerine verilir",
+      "Taksi şoförlerine verilir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Karayolu Taşıma Yönetmeliği'ne göre T1 (büyükşehir yolcu terminali), T2 (diğer il/ilçe yolcu terminali) ve T3 (eşya terminali) terminal işletmeciliği belgeleridir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ext_033",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Otobüs içinde yolcu konforu ve sağlık açısından klima ve kabin havalandırması nasıl ayarlanmalıdır?",
+    "options": [
+      "Dış hava girişi tamamen kapatılıp 8 saat aynı hava döndürülmeli",
+      "Taze hava sirkülasyonu sağlanmalı, aşırı soğuk veya bunaltıcı sıcak (karbondioksit artışı sürücüde uyku yapar!) önlenmelidir",
+      "Klima kışın hiç çalıştırılmaz",
+      "Sıcaklık 30°C'de sabitlenir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Havasız ve aşırı sıcak kabinde oksijen azalır, CO2 artar ve sürücüde hızla uyku hali oluşur; taze hava akışı kritik önemdedir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_034",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yolcu otobüslerinde acil çıkış camlarının üzerindeki 'kırmızı nokta' (hedef noktası) neyi gösterir?",
+    "options": [
+      "Camın üretildiği yeri",
+      "Acil durumda cam kırma çekici ile vurulduğunda temperli camın en kolay kırılıp dağılacağı köşe noktasını",
+      "Cam filminin kalınlığını",
+      "Dekoratif bir etikettir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Temperli otobüs camları ortasından çok dayanıklıdır; acil çekiçle camın köşesindeki kırmızı hedef noktasına vurulduğunda cam tek darbede küçük parçalara ayrılarak tahliyeyi sağlar.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ext_035",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Otobüsle virajlı dağ yolunda yolcu taşırken yolcuların araç tutması (mide bulantısı) yaşamaması ve güvenliği için sürüş nasıl olmalıdır?",
+    "options": [
+      "Sert fren ve ani gazla agresif",
+      "Öngörülü, yumuşak direksiyon ve akıcı hız geçişleriyle savrulmayı en aza indirerek",
+      "En yüksek viteste düşük devirde",
+      "Sürekli şerit değiştirerek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yumuşak ve öngörülü sürüş hem yolcu konforunu hem de ağır ve yüksek ağırlık merkezli otobüsün devrilme emniyetini sağlar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_036",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "4925 sayılı Kanun'a göre 'F1 ve F2 Yetki Belgeleri' hangi faaliyet içindir?",
+    "options": [
+      "Yolcu taşımacılığı acenteliği (F1 yurt içi, F2 uluslararası ve yurt içi)",
+      "Eşya taşımacılığı",
+      "Tehlikeli madde taşımacılığı",
+      "Kurye dağıtımı"
+    ],
+    "correctIndex": 0,
+    "explanation": "F1 yurt içi yolcu taşımacılığı acenteliği, F2 ise uluslararası ve yurt içi yolcu taşımacılığı acenteliği yetki belgesidir (G1/G2/G3/G4 ise eşya/kargo acenteliğidir).",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "ext_037",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Otobüs şoförünün seferden hemen önce ağır, aşırı yağlı veya aşırı karbonhidratlı yemek yemesi sürüşü nasıl etkiler?",
+    "options": [
+      "Sürüş performansını zirveye çıkarır",
+      "Kan akışı sindirime yöneldiği için ağırlık, uyku hali ve refleks yavaşlamasına neden olur; hafif ve dengeli beslenmek gerekir",
+      "Hiçbir etkisi yoktur",
+      "Göz görüşünü keskinleştirir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ağır yemekler özellikle gece seferlerinde yoğun uyku bastırmasına yol açar; hafif öğün ve bol su en sağlıklı tercihtir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_038",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Yolcu taşımacılığında 'H1 ve H2 Yetki Belgeleri' kime verilir?",
+    "options": [
+      "Yurt içi (H1) ve uluslararası (H2) eşya taşımacılığı komisyoncularına",
+      "Yolcu otobüsü sahiplerine",
+      "Motosiklet kuryelerine",
+      "Sürücü kurslarına"
+    ],
+    "correctIndex": 0,
+    "explanation": "H1 yurt içi, H2 uluslararası eşya taşımacılığı komisyonculuğu yetki belgeleridir (kendi adlarına taşımacılık yapmaz, taşıtan ile taşımacıyı buluştururlar).",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "ext_039",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Karayolları Trafik Yönetmeliği'ne göre tahriksiz tek dingil ve tahrikli (çekiş) tek dingil için izin verilen azami dingil ağırlıkları sırasıyla kaç tondur?",
+    "options": [
+      "8 ton - 10 ton",
+      "10 ton (tahriksiz) - 11,5 ton (tahrikli tek dingil)",
+      "12 ton - 15 ton",
+      "6 ton - 8 ton"
+    ],
+    "correctIndex": 1,
+    "explanation": "Karayolları Trafik Yönetmeliği Md. 128: Tahriksiz tek dingil en fazla 10 ton, tahrikli (motorlu çekiş) tek dingil ise en fazla 11,5 tondur.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ext_040",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Standart 20 ft (TEU) ve 40 ft (FEU) ISO yük konteynerlerinin yaklaşık uzunlukları nedir?",
+    "options": [
+      "20 ft ≈ 6 metre · 40 ft ≈ 12 metre",
+      "20 ft ≈ 2 metre · 40 ft ≈ 4 metre",
+      "20 ft ≈ 10 metre · 40 ft ≈ 20 metre",
+      "20 ft ≈ 16 metre · 40 ft ≈ 32 metre"
+    ],
+    "correctIndex": 0,
+    "explanation": "1 feet ≈ 30,48 cm'dir. 20 ft konteyner (1 TEU) ≈ 6,06 m, 40 ft konteyner (2 TEU / 1 FEU) ≈ 12,19 m uzunluğundadır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ext_041",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Konteyner şasisine (treylere) yüklenen ISO konteynerin köşelerinden şasiye kilitlenmesini sağlayan kilit mekanizmasına ne ad verilir?",
+    "options": ["Twist-lock (döner kilit)", "Spanzet", "El freni", "Bijon"],
+    "correctIndex": 0,
+    "explanation": "Konteynerlerin 4 köşesindeki twist-lock kilitleri tam kilitlenmeden kesinlikle hareket edilmez; kilitlenmeyen konteyner ilk virajda yola devrilir!",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_042",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Lojistikte 'Ro-Ro Taşımacılığı' (Roll-on / Roll-off) ne anlama gelir?",
+    "options": [
+      "Sadece hava kargo taşımacılığı",
+      "Tekerlekli karayolu taşıtlarının (TIR, kamyon, yarı römork) kendi tekerlekleri üzerinde özel gemilere sürülerek deniz yoluyla taşınması",
+      "Sadece boru hattı taşımacılığı",
+      "Sadece el arabası taşımacılığı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ro-Ro taşımacılığı (örneğin Yalova/Pendik/Çeşme → Trieste/Sete hatları) kara sınır kuyruklarını ve geçiş belgesi kotasını aşmak için Türk nakliyecilerce yoğun kullanılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_043",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Lojistikte 'Ro-La' (Rollende Landstraße - Yürüyen Karayolu) taşımacılığı nedir?",
+    "options": [
+      "TIR ve kamyonların özel alçak tabanlı demiryolu tren vagonlarına bindirilerek taşınması",
+      "Uçakla kamyon taşımak",
+      "Gemiyle konteyner taşımak",
+      "Şehir içi kurye dağıtımı"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ro-La (karayolu + demiryolu kombine taşıma), özellikle Alpler (Avusturya/İsviçre) gibi ekolojik geçiş kısıtlamalı koridorlarda TIR'ların trenle taşınmasıdır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ext_044",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Yük güvenliğinde 'Bloklama (Form-fit / Dayanma)' yöntemi nedir?",
+    "options": [
+      "Yükleri kasada aralarında büyük boşluklar bırakarak dizmek",
+      "Yükün ön panele, yan duvarlara veya aradaki destek takozlarına boşluksuz dayandırılarak kaymasının fiziksel olarak engellenmesi",
+      "Yükü hiç bağlamamak",
+      "Yükü kasa dışına taşırmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ön duvar ve yan desteklere boşluksuz (bloklama) yaslanan yük, spanzet gerdirmesiyle birlikte en yüksek yük emniyetini sağlar.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ext_045",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Aşırı rüzgarlı (şiddetli yan rüzgarlı) viyadük ve açık ovalarda BOŞ tenteli/kapalı kasa TIR veya kamyonun DOLU olana göre devrilme riski nasıldır?",
+    "options": [
+      "Boş tenteli araç yelken etkisi yarattığı ve hafif olduğu için şiddetli yan rüzgarda dolu araca göre ÇOK DAHA KOLAY devrilebilir",
+      "Boş araç asla devrilmez",
+      "Rüzgar sadece otomobilleri etkiler",
+      "İkisi tamamen aynıdır"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yüksek yan yüzeyli boş kapalı/tenteli dorseler şiddetli yan rüzgarda adeta yelken gibi kuvvet toplar; hız mutlaka düşürülmeli, fırtınada güvenli park alanında beklenmelidir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ext_046",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Rulo sac, boru veya tomruk gibi yuvarlanma eğilimli ağır silindirik yükler taşınırken hangi özel önlem şarttır?",
+    "options": [
+      "Kasa tabanına düzce bırakmak",
+      "Özel yük beşiği/havuzu, takoz/kama ve yüksek mukavemetli zincir veya çoklu spanzetlerle yuvarlanmaya karşı kilitlenmesi",
+      "Sadece ince ip bağlamak",
+      "Sadece branda örtmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yuvarlanan silindirik yükler yan duvarları yırtıp diğer araçların üzerine düşebilir; rulo havuzu (coilmulde) ve kama/zincir sabitlemesi şarttır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_047",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Spanzet (yük gerdirme kayışı) kullanmadan önce sürücünün kayış üzerinde kontrol etmesi gereken unsur nedir?",
+    "options": [
+      "Sadece rengi",
+      "Üzerindeki mavi/etiket bilgi bandının (LC / STF dayanım değerlerinin) okunaklı olması ve kayışta kesik, yırtık, yanık veya dikiş söküğü bulunmaması",
+      "Kayışın kokusu",
+      "Fiyat etiketi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Etiketi kopmuş veya genişliğinin %10'undan fazlası kesilmiş/yıpranmış spanzetler yük altında aniden kopar ve yasal denetimlerde geçersiz sayılır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ext_048",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Gümrük mevzuatında 'Antrepo' ne anlama gelir?",
+    "options": [
+      "Şoför dinlenme tesisi",
+      "Gümrük gözetimi altında bulunan, vergileri henüz ödenmemiş ithal/transit eşyanın belirlenen koşullarla depolandığı gümrüklü depo",
+      "Kamyon tamirhanesi",
+      "Otoyol kantarı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gümrük antreposu, gümrük vergileri ödenmeden eşyanın güvenli biçimde gümrük gözetiminde muhafaza edilmesini sağlar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_049",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Canlı hayvan taşımacılığında sürücünün dikkat etmesi gereken temel yasal ve güvenlik kuralları nelerdir?",
+    "options": [
+      "Hayvanları havasız kapalı kasada susuz taşımak",
+      "Veteriner sağlık raporu/nakil belgesinin tam olması, havalandırmalı ve kaymaz tabanlı araç kullanılması, ani fren/sert virajdan kaçınılması ve düzenli dinlenme/su ihtiyaçlarının gözetilmesi",
+      "Yüksek hızla gitmek",
+      "Sadece gece far yakmadan gitmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Canlı hayvan hareket ettikçe aracın ağırlık merkezi aniden değişebilir; ayrıca 5996 sayılı Kanun gereği nakil belgeleri ve hayvan refahı kuralları zorunludur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_050",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Forklift ile kamyon kasasına yükleme/boşaltma yapılırken şoförün güvenliği için nerede durması gerekir?",
+    "options": [
+      "Forkliftin hemen arkasında kör noktada",
+      "Kasa içinde paletin tam altında",
+      "Forklift operatörünün net görebileceği güvenli bekleme alanında (reflektif yelek ve iş ayakkabısı ile) ve aracın tekerlek takozları konmuş halde",
+      "Araç kabininde motor çalışırken"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yükleme sahalarında el freni çekilir, takoz konur, gerekirse anahtar teslim edilir ve şoför forklift manevra alanının dışında güvenli bölgede bekler.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_051",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Damperli kamyonlarla boşaltma yaptıktan sonra hareket etmeden önce sürücünün mutlaka kontrol etmesi gereken hayati husus nedir?",
+    "options": [
+      "Radyonun açık olması",
+      "Damper kasasının tamamen indiği, kilitlendiği ve PTO (yavru şanzıman) devresinin kapatıldığı (açık damper üst geçitlere/köprülere çarparak yıkıma yol açar)",
+      "Sadece ön silecekler",
+      "Sadece sağ ayna"
+    ],
+    "correctIndex": 1,
+    "explanation": "İndirilmeden unutulan damper kasası üst geçit, elektrik hattı ve levha portallarına çarparak ölümcül kazalara neden olur; damper indirildi ikazı gözle de doğrulanmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_052",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Ticari eşya taşımacılığında 'Brüt Ağırlık', 'Dara' ve 'Net Ağırlık' ilişkisi hangisidir?",
+    "options": [
+      "Net Ağırlık = Brüt Ağırlık - Dara (ambalaj/kap/araç boş ağırlığı)",
+      "Brüt Ağırlık = Net Ağırlık - Dara",
+      "Dara = Brüt + Net",
+      "Hepsi eşittir"
+    ],
+    "correctIndex": 0,
+    "explanation": "Brüt ağırlık (mal + ambalaj/araç), Dara (boş ambalaj veya boş araç ağırlığı), Net ağırlık ise yalnızca taşınan saf malın ağırlığıdır (Brüt = Net + Dara).",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_053",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Yükleme tamamlandıktan sonra yola çıkan bir kamyon şoförü, yük bağlama (spanzet) gerginliğini ne zaman yeniden kontrol etmelidir?",
+    "options": [
+      "Sadece varış şehrinde",
+      "Yola çıktıktan kısa bir süre sonra (ilk 15-30 km içinde) ve her mola sonrasında, çünkü yol titreşimiyle yük yerleşip kayışlar gevşeyebilir",
+      "Hiç kontrol etmeye gerek yoktur",
+      "Sadece yağmur yağarsa"
+    ],
+    "correctIndex": 1,
+    "explanation": "İlk kilometrelerde palet ve koliler sarsıntıyla oturur ve spanzetler gevşer; ilk durakta ve her molada gerginlik kontrolü hayati güvenlik kuralıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_054",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Ağır vasıta ile düşük yükseklikli bir köprü veya alt geçide yaklaşırken gabari levhasında yazan değer aracın yüksekliğine çok yakınsa sürücü ne yapmalıdır?",
+    "options": [
+      "Hızlanıp geçmeye çalışmalıdır",
+      "Aracın gerçek yüklü yüksekliğini (hava süspansiyonu/asfalt yenilemesi payıyla) bilmeden kesinlikle riske girmemeli, durup alternatif güvenli güzergahı kullanmalıdır",
+      "Korna çalıp geçmelidir",
+      "Sadece aynaları katlamalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Asfalt yenilemeleri veya körük yüksekliği nedeniyle gerçek boşluk birkaç santimetre azalabilir; şüphede kalınan alt geçide kesinlikle girilmez.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ext_055",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Kamyon ve TIR'ların arkasına ve yanlarına yapıştırılan sarı/kırmızı/beyaz 'reflektif kontur işaretleme bantlarının' (ECE R104) amacı nedir?",
+    "options": [
+      "Sadece süs amaçlıdır",
+      "Gece ve kötü hava koşullarında ağır vasıtanın uzunluğunu, genişliğini ve arka sınırlarını arkadan/yandan gelen araçlara çok uzaktan görünür kılmak",
+      "Aracın hızını artırmak",
+      "Kantar ölçümünü kolaylaştırmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "ECE R104 kontur şeritleri ağır araçların gece silüetini belirginleştirerek özellikle arkadan ve kavşakta yandan çarpma kazalarını büyük ölçüde azaltır.",
+    "difficulty": "easy",
+    "isTrap": false
+  }
+]

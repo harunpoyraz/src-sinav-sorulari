@@ -1,0 +1,448 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:src_sinav_roas/data/question_repository.dart';
+import 'package:src_sinav_roas/main.dart';
+import 'package:src_sinav_roas/models/src_models.dart';
+import 'package:src_sinav_roas/screens/paywall_sheet.dart';
+import 'package:src_sinav_roas/screens/profile_tab.dart';
+import 'package:src_sinav_roas/services/roas_services.dart';
+import 'package:src_sinav_roas/state/app_controller.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('Verified 620+ SRC 1-5 and Kurye question archive integrity and search',
+      () async {
+    final repo = QuestionRepository();
+    await repo.loadAll();
+
+    expect(repo.allQuestions.length, greaterThanOrEqualTo(620));
+    expect(repo.allSummaries.length, equals(12));
+
+    final seenIds = <String>{};
+    for (final q in repo.allQuestions) {
+      expect(seenIds.add(q.id), isTrue, reason: 'Duplicate id: ${q.id}');
+      expect(q.options.length, equals(4), reason: 'Options != 4 on ${q.id}');
+      expect(q.correctIndex, inInclusiveRange(0, 3),
+          reason: 'Bad correctIndex on ${q.id}');
+      expect(q.explanation.trim().length, greaterThanOrEqualTo(35));
+    }
+
+    for (final srcType in SrcType.values) {
+      final pool = repo.questionsFor(srcType);
+      expect(
+        pool.length,
+        greaterThanOrEqualTo(120),
+        reason: '${srcType.code} has only ${pool.length} questions',
+      );
+
+      final exam = repo.buildOfficialExam(
+        srcType: srcType,
+        solvedIds: const {},
+        mistakeIds: const {},
+        count: 40,
+        seed: 42,
+      );
+      expect(exam.length, equals(40));
+      expect(exam.map((e) => e.id).toSet().length, equals(40));
+
+      final quick = repo.buildQuickQuiz(
+        srcType: srcType,
+        solvedIds: const {},
+        count: 10,
+      );
+      expect(quick.length, equals(10));
+
+      final diag = repo.buildDiagnosticQuiz(srcType, count: 5);
+      expect(diag.length, equals(5));
+    }
+
+    // Verify full-text search across archive
+    final adrSearch = repo.searchQuestions('1203');
+    expect(adrSearch, isNotEmpty);
+    final takografSearch = repo.searchQuestions('takograf');
+    expect(takografSearch.length, greaterThanOrEqualTo(5));
+    final guvenceSearch = repo.searchQuestions('güvence hesabı');
+    expect(guvenceSearch, isNotEmpty);
+    final transitSearch = repo.searchQuestions('144');
+    expect(transitSearch, isNotEmpty);
+  });
+
+  testWidgets(
+      'End-to-end onboarding, visual signs, dark mode, quick quiz and ROAS events',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final analytics = RoasAnalyticsService();
+    final controller = AppController(
+      repository: QuestionRepository(),
+      analytics: analytics,
+      ads: AdMonetizationService(analytics),
+      subscriptions: SubscriptionService(
+        analytics,
+        enablePlatformBilling: false,
+      ),
+    );
+
+    await tester.runAsync(() => controller.initialize());
+
+    await tester.pumpWidget(SrcSinavApp(controller: controller));
+    await tester.pumpAndSettle();
+
+    // Onboarding Step 1 shows all 6 SRC types
+    expect(find.text('Hangi SRC Belgesine Hazırlanıyorsun?'), findsOneWidget);
+    expect(find.text('SRC 1'), findsOneWidget);
+    expect(find.text('SRC 4'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('SRC Kurye'), 250);
+    expect(find.text('SRC 5'), findsOneWidget);
+    expect(find.text('SRC Kurye'), findsOneWidget);
+
+    // Complete onboarding into MainShell for SRC 5 (ADR)
+    await tester.runAsync(
+      () => controller.completeOnboarding(
+        srcType: SrcType.src5,
+        examDate: DateTime.now().add(const Duration(days: 14)),
+        diagnosticCorrect: 4,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('SRC e-Sınav Hazırlık'), findsOneWidget);
+    expect(
+      find.text('40 Soruluk Gerçek e-Sınavı Başlat (45 Dk)'),
+      findsOneWidget,
+    );
+    expect(find.text('Hızlı Test'), findsOneWidget);
+
+    // Toggle Dark Mode and verify no render crash
+    await tester.runAsync(() => controller.toggleDarkMode());
+    await tester.pumpAndSettle();
+    expect(controller.isDarkMode, isTrue);
+
+    // Verify daily free exam limit and that disabled AdMob emits ZERO fake ad_impression events
+    expect(controller.ads.adsEnabled, isFalse);
+    expect(controller.ads.isRewardedAdFeatureEnabled, isFalse);
+    expect(controller.remainingFreeExamsToday, equals(2));
+    await tester.runAsync(
+      () => controller.recordExamStarted(ExamMode.officialSimulation),
+    );
+    expect(controller.remainingFreeExamsToday, equals(1));
+    final rewardedUnlocked = await tester.runAsync(
+      () => controller.unlockExtraExamViaRewardedAd(),
+    );
+    expect(rewardedUnlocked, isFalse);
+    expect(controller.remainingFreeExamsToday, equals(1));
+    await tester.runAsync(() => controller.triggerPostExamInterstitial());
+    expect(
+      analytics.recentLogs.any((e) => e.name == 'ad_impression'),
+      isFalse,
+    );
+
+    // Verify IAP purchase flow unlocks Pro and logs TRY revenue for tROAS
+    final flagship = controller.subscriptions
+        .packagesForVariant(controller.abPaywallVariant)
+        .firstWhere((p) => p.isRecommended);
+    final outcome = await tester.runAsync(
+      () => controller.purchasePro(
+        package: flagship,
+        triggerScreen: 'test_paywall',
+      ),
+    );
+    expect(outcome!.success, isTrue);
+    expect(controller.isPro, isTrue);
+    expect(
+      analytics.recentLogs.any(
+        (e) =>
+            e.name == 'in_app_purchase' &&
+            e.params['product_id'] == flagship.id &&
+            e.params['currency'] == 'TRY',
+      ),
+      isTrue,
+    );
+  });
+
+  test(
+      'Release-mode hardening blocks simulator IAP fallback and debug PRO overrides',
+      () async {
+    SharedPreferences.setMockInitialValues({});
+    final analytics = RoasAnalyticsService();
+    final subscriptions = SubscriptionService(
+      analytics,
+      allowSimulatorFallback: false,
+      enablePlatformBilling: false,
+    );
+    final controller = AppController(
+      repository: QuestionRepository(),
+      analytics: analytics,
+      ads: AdMonetizationService(analytics),
+      subscriptions: subscriptions,
+      allowDebugOverrides: false,
+    );
+
+    await controller.initialize();
+
+    expect(subscriptions.isSimulatorFallbackEnabled, isFalse);
+    expect(controller.isDebugOverridesEnabled, isFalse);
+
+    // 1) setDebugPro and toggleDebugAbVariant must be strict no-ops in release
+    final initialVariant = controller.abPaywallVariant;
+    await controller.setDebugPro(true);
+    await controller.toggleDebugAbVariant();
+    expect(controller.isPro, isFalse);
+    expect(controller.abPaywallVariant, equals(initialVariant));
+
+    // 2) Purchasing without a live store product must fail without granting PRO
+    //    or logging fake in_app_purchase revenue
+    final pkg = subscriptions
+        .packagesForVariant(controller.abPaywallVariant)
+        .firstWhere((p) => p.isRecommended);
+    final outcome = await controller.purchasePro(
+      package: pkg,
+      triggerScreen: 'release_test_paywall',
+    );
+    expect(outcome.success, isFalse);
+    expect(controller.isPro, isFalse);
+    expect(
+      analytics.recentLogs.where((e) => e.name == 'in_app_purchase'),
+      isEmpty,
+    );
+  });
+
+  testWidgets(
+      'Release-mode ProfileTab hides Test Pro panel and Paywall blocks free unlock',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({'onboarding_done': true});
+    final analytics = RoasAnalyticsService();
+    final subscriptions = SubscriptionService(
+      analytics,
+      allowSimulatorFallback: false,
+      enablePlatformBilling: false,
+    );
+    final controller = AppController(
+      repository: QuestionRepository(),
+      analytics: analytics,
+      ads: AdMonetizationService(analytics),
+      subscriptions: subscriptions,
+      allowDebugOverrides: false,
+    );
+
+    await tester.runAsync(() => controller.initialize());
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ProfileTab(controller: controller),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Scroll to the bottom of ProfileTab
+    await tester.scrollUntilVisible(
+      find.text('Resmi Kurum Feragatnamesi'),
+      300,
+    );
+    expect(find.text('Resmi Kurum Feragatnamesi'), findsOneWidget);
+
+    // Developer ROAS panel & Test PRO button must NOT exist in release mode
+    expect(find.text('ROAS & tROAS Analitik Kontrol Paneli'), findsNothing);
+    expect(find.text('Test: Pro Aktif Et'), findsNothing);
+
+    // Open PaywallSheet from ProfileTab's "Paketleri İncele" CTA
+    await tester.drag(find.byType(ListView), const Offset(0, 800));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Paketleri İncele'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PaywallSheet), findsOneWidget);
+    expect(
+      find.textContaining('Ödemeler Google Play Faturalandırma güvencesiyle'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Debug test modu'), findsNothing);
+    expect(find.textContaining('1 Kısa Video İzle'), findsNothing);
+
+    // Attempting purchase without live store must NOT unlock PRO
+    final pkg = subscriptions
+        .packagesForVariant(controller.abPaywallVariant)
+        .firstWhere((p) => p.isRecommended);
+    final buyLabel = '${pkg.title} Al · ${pkg.formattedPrice}';
+    await tester.scrollUntilVisible(
+      find.text(buyLabel),
+      200,
+      scrollable: find.descendant(
+        of: find.byType(PaywallSheet),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.tap(find.text(buyLabel));
+    await tester.pumpAndSettle();
+
+    expect(controller.isPro, isFalse);
+    expect(
+      analytics.recentLogs.where((e) => e.name == 'in_app_purchase'),
+      isEmpty,
+    );
+  });
+
+  test(
+      'Startup entitlement sync revokes expired weekly PRO, restores active PRO, and preserves offline cache',
+      () async {
+    // 1) Canceled/expired src_weekly_pro -> Play Store returns empty active set -> PRO revoked
+    SharedPreferences.setMockInitialValues({
+      'is_pro': true,
+      'pro_package_id': SubscriptionService.skuWeeklyPro,
+    });
+    final analytics1 = RoasAnalyticsService();
+    final controller1 = AppController(
+      repository: QuestionRepository(),
+      analytics: analytics1,
+      ads: AdMonetizationService(analytics1),
+      subscriptions: SubscriptionService(
+        analytics1,
+        allowSimulatorFallback: false,
+        enablePlatformBilling: false,
+        activeEntitlementFetcher: () async => <String>{},
+      ),
+      allowDebugOverrides: false,
+    );
+    await controller1.initialize();
+    expect(controller1.isPro, isFalse);
+    expect(controller1.proPackageId, isNull);
+
+    // 2) Reinstalled app with active weekly subscription on Play Store -> PRO auto-restored
+    SharedPreferences.setMockInitialValues({'is_pro': false});
+    final analytics2 = RoasAnalyticsService();
+    final controller2 = AppController(
+      repository: QuestionRepository(),
+      analytics: analytics2,
+      ads: AdMonetizationService(analytics2),
+      subscriptions: SubscriptionService(
+        analytics2,
+        allowSimulatorFallback: false,
+        enablePlatformBilling: false,
+        activeEntitlementFetcher: () async => {
+          SubscriptionService.skuWeeklyPro,
+        },
+      ),
+      allowDebugOverrides: false,
+    );
+    await controller2.initialize();
+    expect(controller2.isPro, isTrue);
+    expect(controller2.proPackageId, equals(SubscriptionService.skuWeeklyPro));
+
+    // 3) Offline / Play Store transient query error (null) -> cached PRO remains intact
+    SharedPreferences.setMockInitialValues({
+      'is_pro': true,
+      'pro_package_id': SubscriptionService.skuAllLifetime249,
+    });
+    final analytics3 = RoasAnalyticsService();
+    final controller3 = AppController(
+      repository: QuestionRepository(),
+      analytics: analytics3,
+      ads: AdMonetizationService(analytics3),
+      subscriptions: SubscriptionService(
+        analytics3,
+        allowSimulatorFallback: false,
+        enablePlatformBilling: false,
+        activeEntitlementFetcher: () async => null,
+      ),
+      allowDebugOverrides: false,
+    );
+    await controller3.initialize();
+    expect(controller3.isPro, isTrue);
+    expect(
+      controller3.proPackageId,
+      equals(SubscriptionService.skuAllLifetime249),
+    );
+
+    // 4) Reviewer PRO session stays intact across app restart even when Play Store returns empty
+    SharedPreferences.setMockInitialValues({
+      'is_pro': true,
+      'pro_package_id': AppController.reviewerAccessPackageId,
+    });
+    final analytics4 = RoasAnalyticsService();
+    final controller4 = AppController(
+      repository: QuestionRepository(),
+      analytics: analytics4,
+      ads: AdMonetizationService(analytics4),
+      subscriptions: SubscriptionService(
+        analytics4,
+        allowSimulatorFallback: false,
+        enablePlatformBilling: false,
+        activeEntitlementFetcher: () async => <String>{},
+      ),
+      allowDebugOverrides: false,
+    );
+    await controller4.initialize();
+    expect(controller4.isPro, isTrue);
+    expect(controller4.isReviewerProSession, isTrue);
+  });
+
+  testWidgets(
+      'Google Play reviewer access code unlocks PRO without fake revenue in release mode',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({'onboarding_done': true});
+    final analytics = RoasAnalyticsService();
+    final controller = AppController(
+      repository: QuestionRepository(),
+      analytics: analytics,
+      ads: AdMonetizationService(analytics),
+      subscriptions: SubscriptionService(
+        analytics,
+        allowSimulatorFallback: false,
+        enablePlatformBilling: false,
+      ),
+      allowDebugOverrides: false,
+    );
+
+    await tester.runAsync(() => controller.initialize());
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ProfileTab(controller: controller),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Tap the "Erişim Kodu" row to open reviewer access dialog
+    await tester.scrollUntilVisible(
+      find.text('Erişim Kodu'),
+      200,
+    );
+    await tester.tap(find.text('Erişim Kodu'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('İnceleme Erişimi / Reviewer Access'), findsOneWidget);
+
+    // Wrong code must NOT unlock PRO
+    await tester.enterText(find.byType(TextField), 'WRONG-CODE');
+    await tester.tap(find.text('Doğrula'));
+    await tester.pumpAndSettle();
+    expect(controller.isPro, isFalse);
+    expect(find.text('Geçersiz kod / Invalid code'), findsOneWidget);
+
+    // Valid reviewer code unlocks PRO and logs ZERO in_app_purchase events
+    await tester.enterText(find.byType(TextField), 'SRC-REV-2027-8492');
+    await tester.tap(find.text('Doğrula'));
+    await tester.pumpAndSettle();
+
+    expect(controller.isPro, isTrue);
+    expect(controller.isReviewerProSession, isTrue);
+    expect(
+      analytics.recentLogs.where((e) => e.name == 'in_app_purchase'),
+      isEmpty,
+    );
+
+    // Tapping "Erişim Kodu" again allows cleanly closing reviewer session
+    await tester.tap(find.text('Erişim Kodu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Oturumu Kapat'));
+    await tester.pumpAndSettle();
+    expect(controller.isPro, isFalse);
+    expect(controller.isReviewerProSession, isFalse);
+  });
+}

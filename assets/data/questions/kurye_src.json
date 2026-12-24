@@ -1,0 +1,702 @@
+[
+  {
+    "id": "kry_001",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet ve motorlu bisiklet (moped) ile şehir içi ticari gönderi/paket dağıtımı yapan kuryelerin alması gereken mesleki yeterlilik belgesi hangisidir?",
+    "options": ["SRC 1", "SRC 2", "SRC 5", "SRC Kurye"],
+    "correctIndex": 3,
+    "explanation": "Motosiklet ve moped kullanarak ticari paket/gönderi dağıtımı yapan sürücüler için SRC Kurye Mesleki Yeterlilik Belgesi düzenlenmiştir (e-Sınav 40 soru, 60 puan baraj).",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_002",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Karayolu Taşıma Yönetmeliği'ne göre il içi dağıtım/kurye işletmeciliği yapan firmaların alması gereken yetki belgesi hangisidir?",
+    "options": ["P1", "B1", "D1", "C1"],
+    "correctIndex": 0,
+    "explanation": "P1 yetki belgesi il içi dağıtım işletmeciliği, P2 yetki belgesi ise yurt içi dağıtım işletmeciliği (kurye/gönderi dağıtımı) için verilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_003",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet ile kuru ve temiz asfaltta acil/etkili frenleme yapılırken ön ve arka fren arasındaki ideal frenleme gücü dağılımı yaklaşık yüzde kaçtır?",
+    "options": [
+      "%30 Ön Fren - %70 Arka Fren",
+      "%70 Ön Fren - %30 Arka Fren",
+      "%100 Arka Fren - %0 Ön Fren",
+      "%50 Ön Fren - %50 Arka Fren"
+    ],
+    "correctIndex": 1,
+    "explanation": "Frenleme anında ağırlık öne transfer olduğu için motosikletin durdurma gücünün yaklaşık %70'i ön tekerlekten, %30'u arka tekerlekten gelir. İki fren kademeli ve birlikte uygulanmalıdır.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "kry_004",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet kullanırken belirli hızların üzerinde (yaklaşık 25-30 km/s üstü) viraja hızlı ve kontrollü yatabilmek için uygulanan 'Kontra Tekniği' (Counter-Steering) nedir?",
+    "options": [
+      "Sağa dönmek için gidonun sağ tarafını hafifçe İLERİYE itmek (sola dönmek için sol tarafı itmek)",
+      "Virajda ayağı yere sürtmek",
+      "Arka freni kilitleyerek kaydırmak",
+      "Gidonu bırakıp sadece vücutla dönmek"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kontra tekniğinde sağa dönmek için sağ elcik hafifçe ileri itilir, motosiklet sağa yatar ve viraja girer; acil engelden kaçışta en hızlı manevra tekniğidir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kry_005",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet kuryeleri için koruyucu başlık (kask) seçerken en yüksek yüz ve çene koruması sağlayan kask tipi hangisidir?",
+    "options": [
+      "Yarım (açık/çenesiz) kask",
+      "Kapalı (Full-Face) ve ECE 22.05 / ECE 22.06 onaylı kask",
+      "Bisiklet kaskı",
+      "İnşaat bareti"
+    ],
+    "correctIndex": 1,
+    "explanation": "Motosiklet kazalarında baş darbelerinin yaklaşık %35'i çene bölgesine gelir. ECE 22.05/22.06 sertifikalı kapalı (full-face) kasklar çene ve yüzü tam korur ve çene kayışı mutlaka bağlı olmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_006",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "2918 sayılı Karayolları Trafik Yönetmeliği düzenlemesine göre gece veya görüşün azaldığı durumlarda motosiklet ve kurye sürücülerinin giymesi zorunlu olan görünürlük ekipmanı hangisidir?",
+    "options": [
+      "Siyah deri ceket",
+      "Reflektif (yansıtıcı) yelek veya reflektif şeritli koruyucu kıyafet",
+      "Sadece güneş gözlüğü",
+      "Koyu renk yağmurluk"
+    ],
+    "correctIndex": 1,
+    "explanation": "Motosikletlerin trafikte fark edilme oranı düşük olduğundan, özellikle gece ve kötü hava koşullarında reflektif yelek/şeritli mont giymek hem yasal zorunluluk hem hayati önem taşır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_007",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Yağmurun yeni başladığı ilk 15-20 dakikada asfalt zeminin çok daha kaygan olmasının temel nedeni nedir?",
+    "options": [
+      "Asfaltın soğuması",
+      "Yol yüzeyinde birikmiş yağ, yakıt ve toz tabakasının ilk yağmur damlalarıyla karışarak kaygan bir film tabakası oluşturması",
+      "Lastiklerin ısınması",
+      "Hava basıncının düşmesi"
+    ],
+    "correctIndex": 1,
+    "explanation": "İlk yağışta asfalttaki yağ ve kir suyla birleşip sabun benzeri kaygan bir tabaka oluşturur; motosiklet kuryeleri bu sürede hızı düşürüp ani fren ve sert yatıştan kaçınmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_008",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Islak havada motosiklet kullanırken aşağıdaki zeminlerden hangisi en yüksek kayma/düşme riski taşır?",
+    "options": [
+      "Kuru pürüzlü asfalt",
+      "Yol üzerindeki boyalı yaya geçidi çizgileri, metal rögar kapakları ve tramvay rayları",
+      "Temiz beton yol",
+      "Düz stabilize toprak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Islak boyalı yol çizgileri, metal rögar kapakları, köprü genleşme derzleri ve raylar buz kadar kaygandır; üzerlerinden geçerken motosiklet dik tutulmalı, fren ve ani gaz verilmemelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_009",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosikletle trafikte şerit konumlandırması yapılırken şeridin TAM ORTASI yerine genellikle sol veya sağ lastik izinin tercih edilmesinin nedeni nedir?",
+    "options": [
+      "Daha hızlı gitmek için",
+      "Otomobillerden damlayan yağ ve kaygan sıvıların en çok şeridin tam ortasında birikmesi ve yan izlerde görünürlüğün daha yüksek olması",
+      "Kaldırıma yakın olmak için",
+      "Trafik levhası bunu emrettiği için"
+    ],
+    "correctIndex": 1,
+    "explanation": "Araç motorlarından damlayan yağ şeridin tam ortasında toplanır. Sol iz (otomobil sürücüsünün aynasında görünme açısı) çoğu durumda en yüksek görünürlüğü sağlar.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kry_010",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Park halindeki araçların yanından geçerken kuryelerin mutlaka en az 1-1,5 metre (bir kapı boyu) açıklık bırakması gereken tehlike bölgesine ne ad verilir?",
+    "options": [
+      "Hız koridoru",
+      "Kapı açılma bölgesi (Door Zone)",
+      "Emniyet cebi",
+      "Dönüş yayı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Park halindeki araçların sürücü veya yolcuları aynaya bakmadan kapıyı aniden açabilir; bu nedenle kapı açılma mesafesinin dışından geçilmeli ve araç içi hareketlilik izlenmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_011",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet arka taşıma kutusu (topcase / kurye çantası) yüklenirken ağırlık dengesi açısından hangisi doğrudur?",
+    "options": [
+      "En ağır paketler çantanın en üstüne ve arkasına konulmalıdır",
+      "Üreticinin belirttiği taşıma kapasitesi aşılmamalı, ağır paketler çantanın tabanına ve sürücüye yakın/ortalı yerleştirilmelidir",
+      "Çanta kapağı açık bırakılarak üst üste paket dizilebilir",
+      "Ağır poşetler gidona asılmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Arka kutunun aşırı veya dengesiz yüklenmesi ön tekerleğin yer temasını azaltır, yüksek hızda gidon sallanmasına (tank slapper/wobble) yol açar. Gidona poşet asmak direksiyonu kilitler ve çok tehlikelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_012",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motorlu bisiklet (moped / L1 sınıfı - 50 cc altı) için yerleşim yeri içi ve dışı azami hız sınırları ile otoyol kuralı hangisidir?",
+    "options": [
+      "Yerleşim içi 50, dışı 80, otoyola girebilir",
+      "Yerleşim içi 30 km/s, yerleşim dışı 45 km/s; otoyollara girmesi yasaktır",
+      "Yerleşim içi 40, dışı 70, otoyol 90",
+      "Hız sınırı yoktur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Motorlu bisikletler (L1/moped) yerleşim içinde 30, yerleşim dışında 45 km/s hıza tabi olup otoyollara girmeleri yasaktır. Motosikletler (L3) ise yerleşim içi 50, çift yönlü 80, bölünmüş 90, otoyol 100 km/s sınırına tabidir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kry_013",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosikletlerin (L3 sınıfı) aksine bir işaret yoksa yerleşim yeri içi, bölünmüş yol ve otoyoldaki azami hız sınırları sırasıyla kaç km/saattir?",
+    "options": ["50 - 80 - 90", "50 - 90 - 100", "60 - 100 - 120", "50 - 110 - 130"],
+    "correctIndex": 1,
+    "explanation": "L3 sınıfı motosikletler için azami hızlar: yerleşim içi 50, çift yönlü şehirlerarası 80, bölünmüş yol 90 ve otoyol 100 km/saattir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "kry_014",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Bir kuryenin teslimat yetiştirmek amacıyla yaya kaldırımında motosiklet sürmesi veya tek yönlü sokağa ters yönden girmesi hakkında hangisi doğrudur?",
+    "options": [
+      "Sipariş acilse serbesttir",
+      "Dörtlüleri yakarsa kaldırımdan gidebilir",
+      "Hem trafik kanununa göre ağır cezai yaptırıma tabidir hem de yayalar ve karşıdan gelen araçlar için ölümcül kaza riski doğurur; kesinlikle yasaktır",
+      "Sadece gece saatlerinde serbesttir"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yaya kaldırımları yalnızca yayalara aittir; kaldırımdan sürmek ve ters yöne girmek kesinlikle yasaktır ve hiçbir teslimat süresi insan hayatından önemli değildir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_015",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet kullanırken viraj içinde bakış (göz odağı) nereye yöneltilmelidir?",
+    "options": [
+      "Hemen ön tekerleğin dibine",
+      "Virajın çıkışına (gitmek istenen noktaya)",
+      "Gösterge paneline / telefon ekranına",
+      "Yol kenarındaki bariyere"
+    ],
+    "correctIndex": 1,
+    "explanation": "Motosiklette 'hedefe kilitlenme' kuralı geçerlidir: motosiklet sürücünün baktığı yere gider. Tehlikeye veya bariyere değil, kaçış yoluna ve viraj çıkışına bakılmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_016",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Sürüş sırasında kuryenin telefon tutucusundaki sipariş/navigasyon ekranıyla uzun süre ilgilenmesi veya elde telefon tutması neye yol açar?",
+    "options": [
+      "Teslimat güvenliğini artırır",
+      "Yoldan göz temasının kopmasına, tek elle denge kaybına ve arkadan çarpma/savrulma kazalarına",
+      "Yakıt tasarrufu sağlar",
+      "Hiçbir risk oluşturmaz"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sipariş kabulü, adres incelemesi veya müşteri araması mutlaka motosiklet güvenli bir yerde tamamen durdurulduktan sonra yapılmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_017",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet kuryesinin bir kamyon veya otobüsün hemen sağ yanında (kabin hizasında) seyretmesi neden aşırı tehlikelidir?",
+    "options": [
+      "Rüzgarı kestiği için güvenlidir",
+      "Ağır vasıtanın en büyük kör noktasında kaldığı ve araç sağa dönerken kuryeyi görmeden ezme riski bulunduğu için",
+      "Motoru soğuttuğu için",
+      "Sadece otoyolda tehlikelidir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kamyon ve otobüslerin sağ yanı ve ön tampon dibi geniş kör noktalardır; motosiklet sürücüleri bu alanda asla beklememeli, sürücünün aynasından kendini göreceği mesafede kalmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_018",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosikletin günlük sürüş öncesi kontrolünde (T-CLOCS) aşağıdakilerden hangisi mutlaka kontrol edilmelidir?",
+    "options": [
+      "Lastik basıncı ve diş derinliği, ön/arka fren tepkisi, zincir/kayış gerginliği, far/stop/sinyal lambaları ve yağ seviyesi",
+      "Sadece kornanın sesi",
+      "Sadece koltuk rengi",
+      "Sadece depo kapağı"
+    ],
+    "correctIndex": 0,
+    "explanation": "İki tekerlekli araçta tek bir lastik veya fren arızası doğrudan düşmeyle sonuçlanır; her vardiya öncesi lastik, fren, aydınlatma, yağ ve zincir kontrolü yapılmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_019",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet kurye kaskının bir kazada sert darbe alması (dışında gözle görülür çatlak olmasa bile) durumunda ne yapılmalıdır?",
+    "options": [
+      "Boyanıp kullanılmaya devam edilir",
+      "İçindeki darbe emici EPS köpük ezilip koruyuculuğunu yitirdiği için kask mutlaka yenisiyle değiştirilmelidir",
+      "Sadece vizörü değiştirilir",
+      "Bantla yapıştırılır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kaskın içindeki EPS köpük tek darbe emecek şekilde tasarlanmıştır; dış kabuk sağlam görünse bile darbe alan kask ikinci bir kazada başı koruyamaz.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kry_020",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Kaza yapmış ve yerde yatan bilinci kapalı bir motosiklet sürücüsünün kaskı, solunumu normalse ne zaman çıkarılmalıdır?",
+    "options": [
+      "Hemen sertçe çekilip çıkarılmalıdır",
+      "Boyun/omurga zedelenmesi riski nedeniyle solunumu ve hava yolu açıksa kask ÇIKARILMAZ, sadece vizörü açılır ve 112 profesyonel ekibi beklenir",
+      "Hava sıcak ise çıkarılır",
+      "Kask mutlaka ilk 10 saniyede çıkarılmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Motosiklet kazalarında boyun kırığı şüphesi çok yüksektir. Yaralı nefes alıyorsa kask asla çıkarılmaz; sadece vizör açılır. Yalnızca solunum durmuş ve müdahale şartsa iki eğitimli kişiyle boyun sabitlenerek çıkarılır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kry_021",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosikletle gündüz saatlerinde kısa farların açık tutulmasının temel faydası nedir?",
+    "options": [
+      "Yolu daha iyi aydınlatmak",
+      "Diğer araç sürücüleri ve yayalar tarafından motosikletin çok daha uzaktan fark edilmesini sağlamak",
+      "Aküyü şarj etmek",
+      "Motoru ısıtmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Motosiklet silüeti dar olduğu için otomobil sürücüleri mesafeyi ve hızı yanlış algılar; gündüz dahi kısa farın açık olması görünürlüğü ciddi biçimde artırır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_022",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Kurye taşımacılığında teslimat sırasında müşteri verilerinin (ad-soyad, telefon, açık adres) korunması (KVKK) kapsamında aşağıdakilerden hangisi yasaktır?",
+    "options": [
+      "Adresi bulmak için sistem üzerinden navigasyon açmak",
+      "Müşterinin kişisel telefon numarasını, adresini veya sipariş fotoğrafını üçüncü kişilerle veya sosyal medyada paylaşmak",
+      "Teslimat kodunu sisteme girmek",
+      "Müşteriye kapıda teslimat yapmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "6698 sayılı KVKK gereği müşteriye ait kişisel veriler yalnızca teslimat amacıyla kullanılabilir; izinsiz saklanması, paylaşılması veya farklı amaçla aranması suçtur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_023",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Gıda/yemek dağıtımı yapan bir kuryenin taşıma çantası (termal box) konusunda uyması gereken en önemli hijyen kuralı hangisidir?",
+    "options": [
+      "Sıcak yemek ile soğuk içecekleri temas edecek şekilde üst üste koymak",
+      "Termal çantayı her gün temizleyip dezenfekte etmek, sıcak-soğuk ürünleri ayırıcı bölme ile ayırmak ve ambalaj bütünlüğünü korumak",
+      "Yemek paketini kapağı açık taşımak",
+      "Çantayı sadece ayda bir silmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gıda güvenliği için termal çantanın düzenli temizliği, ısı izolasyonu ve sıcak-soğuk/sızabilecek ürünlerin ayrılması zorunludur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_024",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Teslimat adresine ulaşıldığında alıcı bulunamazsa veya hasarlı bir paket teslim edilecekse kurye ne yapmalıdır?",
+    "options": [
+      "Paketi sokak ortasına bırakıp gitmelidir",
+      "İşletme/platform prosedürüne uygun şekilde alıcıyla iletişime geçmeli, ulaşılamazsa sisteme kayıt/tutanak düşüp paketi iade sürecine almalıdır",
+      "Paketi kendi almalıdır",
+      "Komşuya kimlik sormadan ve haber vermeden bırakmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gönderi teslim sorumluluğu alıcıya (veya yetkili kıldığı kişiye) imza/kod karşılığı teslimle biter; hasar veya ulaşılamama durumları mutlaka kayıt altına alınmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_025",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosikletle kavşağa yaklaşırken en sık yaşanan ve en ölümcül kaza senaryosu hangisidir?",
+    "options": [
+      "Karşı yönden gelip sola dönen veya tali yoldan çıkan bir otomobilin motosikletin hızını ve mesafesini yanlış tahmin edip önüne kırması",
+      "Düz boş yolda yavaş gitmek",
+      "Park halinde beklemek",
+      "Kırmızı ışıkta durmak"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kavşaklarda sola dönen araçlar motosikleti ya görmez ya da olduğundan uzak sanar. Kurye kavşaklarda hızı düşürmeli, parmaklarını fren manetinde hazır tutmalı ve sürücünün tekerlek hareketini izlemelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_026",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet koruyucu ekipmanları arasında yer alan 'korumalı eldiven' neden sadece kışın değil yazın da takılmalıdır?",
+    "options": [
+      "Sadece estetik göründüğü için",
+      "Düşme anında insan refleks olarak önce ellerini yere koyduğundan asfalt yanığı ve el/bilek kırıklarını önlemek için",
+      "Gidonu sıkmayı zorlaştırmak için",
+      "Sadece yağmurda gereklidir"
+    ],
+    "correctIndex": 1,
+    "explanation": "En düşük hızdaki düşmede bile avuç içi yere çarpar; avuç içi ve eklem korumalı motosiklet eldiveni dört mevsim temel güvenlik donanımıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_027",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklette ön frenin ABS'siz bir motorda aşırı sert sıkılması (panik fren) hangi sonuca yol açar?",
+    "options": [
+      "Motosiklet düz çizgide anında durur",
+      "Ön tekerlek kilitlenir ve motosiklet saniyeler içinde yana yatıp düşer (lowside)",
+      "Arka tekerlek hızlanır",
+      "Hiçbir sorun olmaz"
+    ],
+    "correctIndex": 1,
+    "explanation": "ABS olmayan motosikletlerde ön tekerleğin kilitlenmesi anında denge kaybına ve düşmeye neden olur. Fren kademeli sıkılmalı (sıkmak yerine sağmak gibi) ve tekerlek kilitlenirse anlık bırakılıp tekrar basılmalıdır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "kry_028",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Soğuk ve rüzgarlı havalarda uzun süre motosiklet kullanan bir kuryede koruyucu termal kıyafet giyilmezse gelişen 'hipotermi / üşüme' sürüşü nasıl etkiler?",
+    "options": [
+      "Sürücüyü daha uyanık tutar",
+      "Parmaklarda uyuşma, fren/debriyaj reflekslerinde yavaşlama ve karar verme yeteneğinde ciddi düşüşe yol açar",
+      "Sürüşü etkilemez",
+      "Sadece hızı artırır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rüzgar soğutması (wind chill) nedeniyle 10°C havada 70 km/s hızla giderken hissedilen sıcaklık 0°C'nin altına düşer; uyuşan eller fren yapamaz hale gelir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_029",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet kuryesinin şerit aralarından (akan araçların arasından) yüksek hızla zikzak çizerek (makas atarak) geçmesi hakkında hangisi doğrudur?",
+    "options": [
+      "Kuryeler için yasal ayrıcalıktır",
+      "Trafik güvenliğini tehlikeye sokan, ani şerit değiştiren araçlarla çarpışma riskini zirveye çıkaran yasak ve kusurlu bir davranıştır",
+      "Sadece yeşil ışıkta serbesttir",
+      "Korna çalınırsa serbesttir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tehlikeli şerit değiştirme (makas) ve akan araçların arasından yüksek hızla geçmek 2918 sayılı Kanun'a göre ağır cezalı ihlaldir ve ölümcül kazaların başlıca nedenidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_030",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklette koruyucu mont, pantolon ve botlarda aranan 'CE' (EN 1621 / EN 17092) işareti neyi gösterir?",
+    "options": [
+      "Kıyafetin sadece su geçirdiğini",
+      "Ekipmanın Avrupa güvenlik standartlarına göre sürtünme ve darbe testlerinden geçip onaylandığını",
+      "Kıyafetin ucuz olduğunu",
+      "Yalnızca yazlık olduğunu"
+    ],
+    "correctIndex": 1,
+    "explanation": "CE onaylı motosiklet kıyafetleri ve dirsek/omuz/sırt/diz koruyucuları çarpma enerjisini emer ve asfaltta sürüklenmeye karşı dayanıklılık sunar.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "kry_031",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet kurye olarak çalışırken şiddetli fırtına, yoğun kar veya buzlanma gibi aşırı olumsuz hava koşullarında doğru yaklaşım hangisidir?",
+    "options": [
+      "Her şartta aynı hızla devam etmek",
+      "Hızı büyük ölçüde düşürmek, takip mesafesini artırmak; yol buzlandıysa veya güvenli sürüş imkansızsa seferi durdurup güvenliğe geçmek",
+      "Lastik havalarını yarıya indirmek",
+      "Sadece ön fren kullanmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "İki tekerlekli araçlar buz ve karda tutunmayı tamamen kaybeder; iş sağlığı ve güvenliği açısından güvenli olmayan koşullarda sürüşe ara verilmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_032",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet zincirinin aşırı GEVŞEK veya aşırı GERGİN olması hangi arızalara neden olur?",
+    "options": [
+      "Hiçbir etkisi yoktur",
+      "Gevşek zincir dişliden atıp arka tekerleği kilitleyebilir; aşırı gergin zincir ise şanzıman rulmanını bozup kopabilir",
+      "Sadece yakıtı azaltır",
+      "Sadece egzoz sesini değiştirir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Zincir üreticinin belirttiği boşluk (genelde 2-3 cm esneme payı) aralığında tutulmalı ve düzenli temizlenip yağlanmalıdır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "kry_033",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosikletle yoldaki derin bir çukurdan veya yüksek bir kasisin üzerinden kaçılamayacağı anlaşıldığında nasıl geçilmelidir?",
+    "options": [
+      "Tam çukurun içinde sert ön fren yaparak",
+      "Çukurdan hemen önce hızı azaltıp, tam üzerinden geçerken freni bırakıp gidonu sağlam tutarak ve hafifçe ayaklıklar üzerinde doğrulup geçerek",
+      "Gidonu tek elle tutarak",
+      "Motosikleti yana yatırarak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Çukur anında freni bırakmak ön süspansiyonun açılıp darbeyi emmesini sağlar; dizlerle depoyu kavrayıp hafifçe selenin üzerinden yükselmek darbenin vücuda ve janta etkisini azaltır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kry_034",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosikletle ticari kurye paketi taşırken patlayıcı, yanıcı veya yasadışı içerik şüphesi taşıyan bir gönderi ile karşılaşılırsa kurye ne yapmalıdır?",
+    "options": [
+      "Sormadan hızlıca taşımalıdır",
+      "Gönderiyi kabul etmemeli, durumu işletmesine/yöneticisine ve gerekirse kolluk kuvvetlerine bildirmelidir",
+      "Ek bahşiş isteyip taşımalıdır",
+      "Paketi kendisi açıp kontrol etmeden yola çıkmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Motosiklet/moped ile tehlikeli madde (ADR kapsamlı) ve yasaklı maddelerin taşınması kanunen yasaktır; kuryenin şüpheli veya tehlikeli gönderiyi reddetme hakkı ve sorumluluğu vardır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_035",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "A1 sınıfı sürücü belgesi ile en fazla kaç cc silindir hacmine ve kaç kW güce kadar motosiklet kullanılabilir?",
+    "options": [
+      "50 cc - 4 kW",
+      "125 cc - 11 kW",
+      "250 cc - 25 kW",
+      "600 cc - 35 kW"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ehliyet sınıfları: M (moped ≤50 cc), A1 (≤125 cc ve ≤11 kW, 16 yaş), A2 (≤35 kW, 18 yaş), A (35 kW üstü tüm motosikletler).",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kry_036",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "A2 sınıfı motosiklet sürücü belgesinin azami motor gücü sınırı kaç kW'dır?",
+    "options": ["11 kW", "20 kW", "35 kW", "70 kW"],
+    "correctIndex": 2,
+    "explanation": "A2 sınıfı sürücü belgesi gücü 35 kilovatı (ve güç/ağırlık oranı 0,2 kW/kg'ı) geçmeyen iki tekerlekli motosikletleri kapsar; yaş sınırı 18'dir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "kry_037",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Gece sürüşünde kask vizörünün çizikli, kirli veya koyu güneş vizörlü (siyah cam) olması neden tehlikelidir?",
+    "options": [
+      "Sadece estetiği bozar",
+      "Karşıdan gelen araç farlarını dağıtarak parlama (kamaşma) yapar ve karanlıkta yayaları/çukurları görmeyi imkansızlaştırır",
+      "Kaskı ağırlaştırır",
+      "Rüzgar sesini azaltır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gece sürüşünde mutlaka temiz, çiziksiz ve şeffaf (clear) vizör kullanılmalıdır; koyu renkli vizör yalnızca gündüz güneşli havalarda kullanılmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_038",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet lastiğinin üretim tarihini (DOT kodu, örneğin '2425') nasıl okursunuz?",
+    "options": [
+      "24. gün, 25. ay",
+      "2025 yılının 24. haftası",
+      "2024 yılının 25. haftası",
+      "Lastiğin 2425 km ömrü olduğu"
+    ],
+    "correctIndex": 1,
+    "explanation": "4 haneli DOT kodunun ilk 2 rakamı üretim haftasını, son 2 rakamı üretim yılını gösterir ('2425' = 2025 yılının 24. haftası). 5 yılı aşan lastikler sertleşip tutunmayı kaybeder.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kry_039",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Trafikte dur-kalk yapan araçların arkasında kırmızı ışıkta beklerken bir motosiklet kuryesinin en güvenli duruş stratejisi nedir?",
+    "options": [
+      "Tam ortada, boş viteste ve aynaya bakmadan beklemek",
+      "Birinci viteste hazır beklemek, aynadan arkadan yaklaşan araçları izlemek ve gerektiğinde öne/yana kaçabilecek bir kaçış boşluğu hizasında durmak",
+      "Motoru kapatıp eldivenleri çıkarmak",
+      "Yaya geçidinin tam üstüne çıkmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kırmızı ışıkta arkadan çarpılma motosiklet kazalarında sık görülür; 1. viteste hazır olmak, ayna kontrolü yapmak ve kaçış koridoru bırakmak hayat kurtarır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "kry_040",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Kurye olarak günde 8-10 saat motosiklet süren bir çalışanda 'zaman baskısı ve yorgunluk' yönetimi için hangisi doğrudur?",
+    "options": [
+      "Daha çok sipariş yetiştirmek için hiç mola vermeden kırmızı ışıklardan geçmek",
+      "Düzenli kısa dinlenme ve su molaları vermek, gerçekçi teslimat hızında kalmak ve dikkatin düştüğü anda sürüşe ara vermek",
+      "Aşırı enerji içeceği tüketip uykusuz çalışmak",
+      "Hız sınırlarını %50 aşmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Aşırı çalışma ve zaman stresi dikkat dağınıklığına ve riskli kararlara yol açar; düzenli mola ve sıvı alımı kurye kazalarını en çok azaltan faktörlerdendir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_041",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosikletle rüzgarlı bir köprüden veya büyük bir tırın yanından geçerken hissedilen yan rüzgar (türbülans) etkisinde sürücü ne yapmalıdır?",
+    "options": [
+      "Gidonu ölümüne sıkarak kasılmalıdır",
+      "Gövdesini hafifçe öne eğip dizleriyle depoyu kavramalı, kollarını rahat bırakarak rüzgar yönüne doğru hafif kontra denge vermeli ve hızını kontrollü düşürmelidir",
+      "Ayaklarını iki yana açmalıdır",
+      "Ani fren yapmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gidonu aşırı sıkmak rüzgar etkisini direksiyona aktarır; dizlerle motosikleti kavrayıp kolları esnek tutmak dengeyi korur.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "kry_042",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Apartman veya site önüne paket bırakmak için kısa süreli duran kurye motosikletini nereye ve nasıl park etmelidir?",
+    "options": [
+      "Apartman giriş kapısını veya engelli rampasını tamamen kapatacak şekilde",
+      "Yaya geçişini, engelli rampasını ve araç çıkışlarını engellemeyecek güvenli bir noktaya, gidon kilidini kapatarak",
+      "Trafik şeridinin tam ortasına",
+      "Yangın musluğunun önüne"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kısa süreli teslimatta bile engelli rampası, yaya yolu ve garaj girişleri kapatılmamalı; hırsızlık önlemi olarak kontak çıkarılıp gidon kilitlenmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_043",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklette viraj içinde acilen yavaşlamak gerekirse nasıl fren yapılmalıdır?",
+    "options": [
+      "Ön frene bütün güçle aniden basılır",
+      "Mümkünse motosiklet önce dik konuma getirilip düz çizgide sert fren yapılır; dikleştirilemiyorsa çok yumuşak ve kademeli frenleme uygulanır",
+      "Arka tekerlek tamamen kilitlenir",
+      "Debriyaja basılıp gaz verilir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Motosiklet yatıkken lastiğin tutunma kapasitesinin çoğu viraj kuvvetine harcanır; sert fren tutunmayı aşırıp düşürür. Önce dikleştirip sonra fren yapmak en güvenli yöntemdir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kry_044",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Müşteriyle teslimat sırasında gecikme veya eksik ürün kaynaklı bir tartışma çıktığında kuryenin doğru iletişim tutumu nedir?",
+    "options": [
+      "Müşteriyle yüksek sesle tartışmak",
+      "Sakinliğini korumak, nazikçe dinlemek, kendi yetki sınırını (ürün hazırlığının restorana/satıcıya ait olduğunu) kibar bir dille açıklayıp müşteri hizmetlerine yönlendirmek",
+      "Paketi yere bırakıp uzaklaşmak",
+      "Müşteriyi engellemek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Profesyonel kurye müşteri memnuniyetini ve kendi güvenliğini sakin, saygılı ve çözüm odaklı iletişimle korur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kry_045",
+    "srcTypes": ["SRC_KURYE"],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet egzozunda standart dışı (aşırı gürültü çıkaran / abartı) değişiklik yapılmasının yasal sonucu nedir?",
+    "options": [
+      "Kuryeler için fark edilmeyi artırdığı için serbesttir",
+      "Çevreye rahatsızlık verdiği için idari para cezası uygulanır ve eksiklik giderilene kadar motosiklet trafikten men edilir",
+      "Sadece muayenede hafif kusur sayılır",
+      "Herhangi bir cezası yoktur"
+    ],
+    "correctIndex": 1,
+    "explanation": "2918 sayılı Kanun Md. 32/3 gereği teknik mevzuata aykırı abartı egzoz kullanımı yüksek idari para cezası ve trafikten men sebebidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  }
+]

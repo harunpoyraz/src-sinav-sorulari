@@ -1,0 +1,682 @@
+[
+  {
+    "id": "ilk_001",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Yetişkin bir kazazedeye uygulanan Temel Yaşam Desteği'nde (kalp masajı ve suni solunum) doğru oran aşağıdakilerden hangisidir?",
+    "options": ["15 kalp masajı / 2 suni solunum", "30 kalp masajı / 2 suni solunum", "20 kalp masajı / 1 suni solunum", "30 kalp masajı / 5 suni solunum"],
+    "correctIndex": 1,
+    "explanation": "Yetişkinlerde temel yaşam desteği 30 kalp masajı ve 2 kurtarıcı nefes (30:2) döngüsüyle, dakikada 100-120 bası hızında ve göğüs kafesi 5 cm çökecek şekilde uygulanır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilk_002",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "İlk yardımda 'ABC' değerlendirmesinin doğru açılımı nedir?",
+    "options": [
+      "Acil arama - Bandaj - Canlandırma",
+      "Hava yolu açıklığı (Airway) - Solunum (Breathing) - Dolaşım (Circulation)",
+      "Ateş ölçme - Bilinç kontrolü - Cilt rengi",
+      "Ağrı kontrolü - Bası - Çıkarma"
+    ],
+    "correctIndex": 1,
+    "explanation": "ABC: A = Hava yolu açıklığının sağlanması, B = Solunumun değerlendirilmesi (Bak-Dinle-Hisset 10 sn), C = Dolaşımın değerlendirilmesidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilk_003",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Bilinci kapalı ancak solunumu ve nabzı normal olan bir kazazedeye hangi pozisyon verilmelidir?",
+    "options": [
+      "Şok pozisyonu",
+      "Yarı oturur pozisyon",
+      "Koma (yarı yüzükoyun yan yatış) pozisyonu",
+      "Sırtüstü düz yatış pozisyonu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bilinci kapalı fakat solunumu olan kazazedede dilin geriye kaçmasını ve kusmuk aspirasyonunu önlemek için koma (yan yatış) pozisyonu verilir.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "ilk_004",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Şok tablosundaki (kanaması kontrol edilmiş, kafa travması olmayan) bir kazazedeye şok pozisyonu verilirken bacakları yerden kaç santimetre yukarı kaldırılır?",
+    "options": ["10 cm", "20 cm", "30 cm", "60 cm"],
+    "correctIndex": 2,
+    "explanation": "Şok pozisyonunda hasta sırtüstü düz yatırılır, hayati organlara (beyin ve kalp) kan akışını artırmak için bacakları yaklaşık 30 cm yukarı kaldırılır ve üstü örtülerek sıcak tutulur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilk_005",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Yabancı cisim nedeniyle solunum yolu TAM tıkanmış (konuşamayan, öksüremeyen, boğazını tutan) bilinci açık bir kişiye hangi müdahale yapılır?",
+    "options": [
+      "Su içirilir",
+      "Sırtüstü yatırılır",
+      "Heimlich manevrası (karna bası) uygulanır",
+      "Sadece öksürmeye teşvik edilir, dokunulmaz"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tam tıkanmada kişi nefes alamaz, konuşamaz ve öksüremez; acilen Heimlich manevrası (5 sırt vurusu + 5 karın basısı) uygulanır. Kısmi tıkanmada ise kişi öksürmeye teşvik edilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilk_006",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Kaza yapmış bir araçta yangın/patlama tehlikesi varsa veya yaralının solunumu durmuşsa, omuriliğe zarar vermeden araçtan çıkarmak için hangi yöntem kullanılır?",
+    "options": [
+      "Heimlich manevrası",
+      "Rentek manevrası",
+      "İtfaiyeci taşıma yöntemi",
+      "Baş geri-çene yukarı pozisyonu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rentek manevrası, yalnızca hayati tehlike (yangın, patlama, solunum durması) bulunduğunda yaralının baş-boyun-gövde eksenini bozmadan araçtan çıkarılmasını sağlar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilk_007",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Atardamar (arter) kanamasının en belirgin özelliği hangisidir?",
+    "options": [
+      "Koyu kırmızı renkte ve sızıntı şeklindedir",
+      "Açık (parlak) kırmızı renkte, kalp atımlarıyla uyumlu fışkırır tarzda akar",
+      "Koyu kırmızı renkte ve yavaşça taşar",
+      "Kendiliğinden birkaç saniyede durur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Atardamar kanı oksijence zengin olduğu için parlak kırmızıdır ve basınçlı/fışkırır şekilde akar; en tehlikeli kanama türüdür. Toplardamar koyu kırmızı ve taşar tarzda, kılcal damar ise sızıntı şeklindedir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilk_008",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Zorunlu hallerde (uzuv kopması veya bası ile durmayan kanama) uygulanan turnike kaç dakikada bir 5-10 saniye gevşetilmelidir?",
+    "options": ["5 dakikada bir", "15-20 dakikada bir", "45 dakikada bir", "Hiç gevşetilmez"],
+    "correctIndex": 1,
+    "explanation": "Turnike uygulandığında saat mutlaka not edilir ve dokuların beslenmesi için her 15-20 dakikada bir 5-10 saniye gevşetilir; toplam turnike süresi mümkünse 2 saati geçmemelidir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "ilk_009",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Vücuda batan bir cisim (bıçak, demir parçası vb.) varsa ilk yardımcı ne yapmalıdır?",
+    "options": [
+      "Cismi hızla çekip çıkarmalıdır",
+      "Cismi kesinlikle çıkarmadan etrafını temiz bezle destekleyip sabitleyerek acil yardım beklemelidir",
+      "Üzerine tentürdiyot dökmelidir",
+      "Cismi derine itmelidir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Batan cisim damar üzerinde tampon görevi görüyor olabilir; çıkarılması ölümcül iç/dış kanamaya yol açar. Cisim sabitlenir ve 112 beklenir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilk_010",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Isı ile oluşan hafif yanıklarda yapılacak en doğru ilk yardım uygulaması hangisidir?",
+    "options": [
+      "Yanık bölgeye diş macunu veya yoğurt sürmek",
+      "Su toplayan kabarcıkları patlatmak",
+      "Yanık bölgeyi en az 20 dakika çeşme suyu altında tutmak ve üzerini temiz bezle örtmek",
+      "Buz koyup sertçe ovmak"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yanıkta bölge en az 20 dakika soğuk/ılık akan su altında soğutulur. Diş macunu/yoğurt/yağ sürmek ve su kabarcıklarını patlatmak enfeksiyon riskini ciddi şekilde artırır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilk_011",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Kaza geçiren bir motosiklet veya araç sürücüsünde omurga (boyun/bel) yaralanması şüphesi varsa hangisi kesinlikle YAPILMAMALIDIR?",
+    "options": [
+      "112 Acil Yardım'ı aramak",
+      "Baş-boyun-gövde eksenini korumak",
+      "Kazazedeyi oturtmaya veya yürütmeye çalışmak",
+      "Olay yerinin güvenliğini sağlamak"
+    ],
+    "correctIndex": 2,
+    "explanation": "Omurga yaralanması şüphesinde en küçük yanlış hareket kalıcı felce neden olabilir. Hayati tehlike yoksa yaralı hareket ettirilmez ve baş-boyun sabit tutulur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilk_012",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Solunum değerlendirmesi yapılırken uygulanan 'Bak-Dinle-Hisset' yöntemi en fazla kaç saniye sürmelidir?",
+    "options": ["3 saniye", "5 saniye", "10 saniye", "30 saniye"],
+    "correctIndex": 2,
+    "explanation": "Göğüs hareketine bakılır, solunum sesi dinlenir ve nefes sıcaklığı yanakta hissedilir; bu değerlendirme 10 saniye sürer.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ilk_013",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Göğüs bölgesinde açık (delici) yaralanması ve solunum sıkıntısı olan bilinci açık kazazedeye hangi pozisyon verilir?",
+    "options": [
+      "Şok pozisyonu",
+      "Yüzükoyun pozisyon",
+      "Yarı oturur pozisyon",
+      "Baş aşağı pozisyon"
+    ],
+    "correctIndex": 2,
+    "explanation": "Göğüs yaralanması, kaburga kırığı ve solunum güçlüğü olan bilinci açık hastalara nefes almalarını kolaylaştırmak için yarı oturur pozisyon verilir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ilk_014",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Burun kanaması olan bir kişiye uygulanacak doğru ilk yardım hangisidir?",
+    "options": [
+      "Baş geriye yatırılır ve buruna pamuk tıkılır",
+      "Kişi oturtulur, baş hafifçe ÖNE eğilir ve burun kanatlarına 5 dakika baskı yapılır",
+      "Sırtüstü yatırılır, bacaklar kaldırılır",
+      "Sümkürmesi istenir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Başın geriye yatırılması kanın genze/solunum yoluna kaçmasına neden olur. Doğru yöntem: oturtup başı hafif öne eğmek ve burun kanatlarını 5 dakika sıkmaktır.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "ilk_015",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Kırık şüphesi olan bir kol veya bacakta ilk yardımcı ne yapmalıdır?",
+    "options": [
+      "Kırık kemiği yerine oturtmaya çalışmalıdır",
+      "Kırık bölgeyi hareket ettirmeden alttaki ve üstteki eklemi de içine alacak şekilde atel ile tespit etmelidir",
+      "Sıcak su ile masaj yapmalıdır",
+      "Kazazedeyi yürütmelidir"
+    ],
+    "correctIndex": 1,
+    "explanation": "İlk yardımcı kırık veya çıkığı asla yerine oturtmaya çalışmaz; kırık uçların damar/sinirlere zarar vermemesi için bir üst ve bir alt eklemi kapsayacak şekilde sabitler (atel).",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilk_016",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Karın bölgesinde organların dışarı çıktığı açık bir yaralanmada ne yapılmalıdır?",
+    "options": [
+      "Dışarı çıkan organlar elle içeri itilir",
+      "Organlar içeri itilmeden üzeri temiz ve nemli bir bezle örtülür, bacaklar bükülü sırtüstü yatırılır",
+      "Kuru pamukla sıkıca sarılır",
+      "Yaralıya bol su içirilir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dışarı çıkan organlar asla içeri itilmez; kurumasını önlemek için nemli temiz bezle örtülür, ağızdan yiyecek-içecek verilmez ve bacaklar hafif bükülü sırtüstü yatırılır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "ilk_017",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Olay yerinde ilk yardımcının yapması gereken İLK işlem nedir?",
+    "options": [
+      "Hemen kalp masajına başlamak",
+      "Kendi can güvenliğini ve olay yeri güvenliğini sağlamak (ikincil kazaları önlemek)",
+      "Yaralıları hemen kendi aracına taşımak",
+      "Yaralılara su vermek"
+    ],
+    "correctIndex": 1,
+    "explanation": "İlk yardımın temel uygulaması 'Koruma - Bildirme - Kurtarma' sırasıyla yapılır. Önce olay yeri güvenliği sağlanır (kontak kapatma, reflektör koyma), sonra 112 aranır, ardından müdahale edilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilk_018",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Baş-boyun travması şüphesi olan bilinci kapalı bir kazazedenin hava yolu nasıl açılmalıdır?",
+    "options": [
+      "Baş tamamen geriye itilerek",
+      "Baş sabit tutulup sadece çene itme (alt çeneyi yukarı kaldırma) yöntemiyle",
+      "Baş yana çevrilerek",
+      "Boynun altına yüksek yastık konularak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Boyun travması şüphesinde 'Baş geri-çene yukarı' pozisyonu omuriliğe zarar verebilir; bu nedenle baş hareket ettirilmeden çene itme manevrası tercih edilir.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "ilk_019",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "Sara (epilepsi) krizi geçiren bir yolcuya yapılacak en doğru yaklaşım nedir?",
+    "options": [
+      "Kilitlenen çenesini zorla açıp kaşık sokmak",
+      "Kol ve bacaklarını sıkıca tutarak kasılmasını engellemek",
+      "Başının altına yumuşak bir şey koyup çevredeki sert cisimleri uzaklaştırmak, nöbetin geçmesini beklemek",
+      "Yüzüne soğuk su dökmek ve soğan koklatmak"
+    ],
+    "correctIndex": 2,
+    "explanation": "Epilepsi nöbeti engellenmeye çalışılmaz, çene zorla açılmaz ve bir şey koklatılmaz. Kişinin kendine zarar vermemesi için başı korunur, yakası gevşetilir ve nöbet sonrası yan yatırılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "ilk_020",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5", "SRC_KURYE"],
+    "topic": "İlk Yardım",
+    "question": "İç kanama belirtileri arasında aşağıdakilerden hangisi yer alır?",
+    "options": [
+      "Ciltte sıcaklık ve kızarıklık",
+      "Hızlı ve zayıf nabız, soğuk terleme, soluk cilt, susuzluk hissi ve baş dönmesi",
+      "Tansiyonun hızla yükselmesi",
+      "Yüzde aşırı canlılık"
+    ],
+    "correctIndex": 1,
+    "explanation": "İç kanamada kan dolaşım hacmi düştüğü için nabız hızlı ve zayıf, cilt soluk/soğuk ve nemli olur; baş dönmesi ve susuzluk hissi görülür (ancak ağızdan su verilmez).",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "arc_021",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Motorlu taşıt lastiklerinin yasal asgari diş derinliği kaç milimetredir?",
+    "options": ["0,8 mm", "1,0 mm", "1,6 mm", "3,0 mm"],
+    "correctIndex": 2,
+    "explanation": "Karayolları Trafik Yönetmeliği'ne göre lastiklerin ana kanallarındaki diş derinliği en az 1,6 mm olmalıdır. Kış lastiklerinde güvenli tutunma için 4 mm altı önerilmez.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_022",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "ABS (Anti-Blokaj Fren Sistemi) ani frenlemede sürücüye hangi avantajı sağlar?",
+    "options": [
+      "Tekerleklerin kilitlenmesini önleyerek frenleme sırasında direksiyon hakimiyetinin korunmasını sağlar",
+      "Aracın yakıt tüketimini yarıya indirir",
+      "Fren mesafesini buzlu yolda sıfıra indirir",
+      "El freninin otomatik çekilmesini sağlar"
+    ],
+    "correctIndex": 0,
+    "explanation": "ABS tekerleklerin kilitlenip kızaklamasını engelleyerek ani fren esnasında engelden kaçabilmek için direksiyon kontrolünü korumanızı sağlar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_023",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "ESP (Elektronik Stabilite Programı) aracın hangi durumunda devreye girer?",
+    "options": [
+      "Sadece park ederken",
+      "Virajda veya ani manevrada araç savrulmaya başladığında tekerleklere ayrı ayrı fren uygulayarak aracı rotada tutar",
+      "Sadece motor soğukken",
+      "Vites geçişlerini yumuşatmak için"
+    ],
+    "correctIndex": 1,
+    "explanation": "ESP sensörlerle aracın kayma/savrulma eğilimini algılar, motor gücünü azaltıp ilgili tekerleklere bağımsız fren uygulayarak aracın yoldan çıkmasını önler.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_024",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Ağır vasıtalarda (otobüs ve kamyonlarda) uzun rampa inişlerinde servis freninin aşırı ısınıp tutmaz hale gelmesini önlemek için hangi yardımcı fren sistemi kullanılır?",
+    "options": [
+      "El freni",
+      "Retarder (yavaşlatıcı) ve motor/egzoz freni",
+      "Debriyaja basarak boşa alma",
+      "Klima kompresörü"
+    ],
+    "correctIndex": 1,
+    "explanation": "Retarder ve motor freni, uzun inişlerde tekerlek balatalarını ısıtmadan aracı yavaşlatır. Ağır vasıtada rampa inerken vites asla boşa alınmaz; çıkılan vitesle inilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_025",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Seyir halindeyken gösterge panelinde KIRMIZI yağ basıncı veya şarj (akü) ikaz lambası yanarsa sürücü ne yapmalıdır?",
+    "options": [
+      "En yakın büyük şehre kadar hızla devam etmelidir",
+      "Trafik kurallarına uyarak aracı derhal güvenli bir yere çekip motoru durdurmalıdır",
+      "Motor devrini yükseltmelidir",
+      "Sadece klimayı kapatıp yola devam etmelidir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kırmızı renkli yağ basıncı, hararet veya şarj lambası ciddi arıza uyarısıdır. Yağ basıncı düşüklüğünde yola devam etmek motorun yatak sarmasına yol açar; derhal durulmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_026",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Lastik hava basıncının tavsiye edilen değerden DÜŞÜK olması aşağıdakilerden hangisine yol açar?",
+    "options": [
+      "Yakıt tüketiminin artmasına, lastik yanaklarının aşırı ısınıp kenarlardan aşınmasına",
+      "Yakıt tasarrufu sağlanmasına",
+      "Lastiğin sadece orta kısmının aşınmasına",
+      "Fren mesafesinin kısalmasına"
+    ],
+    "correctIndex": 0,
+    "explanation": "Düşük basınç yuvarlanma direncini ve yakıt tüketimini artırır, lastik omuzlarının (kenarlarının) aşınmasına ve yüksek hızda patlamaya neden olur. Yüksek basınç ise lastiğin ortasını aşındırır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "arc_027",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Lastik hava basıncı ne zaman ölçülmelidir?",
+    "options": [
+      "Uzun yolculuktan hemen sonra lastikler sıcakken",
+      "Lastikler soğukken (araç hareket etmeden önce)",
+      "Sadece araç tam yüklüyken",
+      "Yağmur yağarken"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sürüş sırasında lastik içindeki hava ısınıp genleştiği için basınç yüksek görünür. Doğru ölçüm lastikler soğukken yapılmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_028",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Motor hararet yaptığında (radyatör kaynarken) aşağıdakilerden hangisinin yapılması YANLIŞTIR?",
+    "options": [
+      "Aracı güvenli yere çekip klimayı kapatmak",
+      "Radyatör kapağını hemen hızla açıp soğuk su dökmek",
+      "Motorun soğumasını beklemek",
+      "Vantilatör kayışını ve hortumları kontrol etmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sıcak radyatör kapağını aniden açmak basınçlı kaynar suyun fışkırıp ağır yanıklara yol açmasına, sıcak motora soğuk su dökmek ise motor bloğunun çatlamasına neden olur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_029",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Aşağıdakilerden hangisi yakıt tasarrufu (ekonomik sürüş) sağlayan doğru bir davranıştır?",
+    "options": [
+      "Ani hızlanma ve sert frenleme yapmak",
+      "Aracı uygun yüksek viteste, üreticinin önerdiği yeşil devir bandında sabit hızla kullanmak",
+      "Yüksek hızda camları açık tutmak",
+      "Rampa inerken vitesi boşa almak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sabit hız, yeşil devir bandında vites geçişi, doğru lastik basıncı ve öngörülü (motor frenli) sürüş yakıt tüketimini %15-20'ye kadar azaltır. Rampa inerken viteste gazsız inmek yakıtı keser, boşa almak ise hem güvensizdir hem rölanti yakıtı harcar.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "arc_030",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Dizel motorlarda egzoz emisyonlarını (NOx) azaltmak için SCR sisteminde kullanılan sıvı hangisidir?",
+    "options": ["Antifriz", "AdBlue (üre çözeltisi)", "Fren hidroliği", "Şanzıman yağı"],
+    "correctIndex": 1,
+    "explanation": "Euro 5 ve Euro 6 dizel ticari araçlarda AdBlue (%32,5 üre + %67,5 saf su) egzoz gazındaki zararlı azot oksitleri zararsız azot ve su buharına dönüştürür.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_031",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Akü (batarya) kutup başları sökülürken hangi sıra izlenmelidir?",
+    "options": [
+      "Önce artı (+), sonra eksi (-) kutup başı sökülür",
+      "Önce eksi (-), sonra artı (+) kutup başı sökülür",
+      "İkisi aynı anda sökülür",
+      "Sıralama önemli değildir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kısa devre ve kıvılcım riskini önlemek için sökme işleminde önce şaseye bağlı olan eksi (-) kutup başı, takarken ise önce artı (+) kutup başı bağlanır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "arc_032",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Motor yağı seviyesi kontrol edilirken araç nasıl konumlandırılmalıdır?",
+    "options": [
+      "Yokuş yukarı park edilmiş ve motor çalışırken",
+      "Düz bir zeminde, motor durdurulup yağın kartere süzülmesi için 4-5 dakika beklendikten sonra",
+      "Sadece soğuk kış sabahlarında motor çalışırken",
+      "Eğimli yolda el freni inikken"
+    ],
+    "correctIndex": 1,
+    "explanation": "Doğru ölçüm için araç düz zeminde olmalı, motor durdurulup yağın kartere inmesi için birkaç dakika beklenmeli ve yağ seviyesi çubuktaki iki çizgi (min-max) arasında olmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_033",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Soğutma suyuna antifriz konulmasının temel amacı nedir?",
+    "options": [
+      "Sadece motorun daha sessiz çalışmasını sağlamak",
+      "Soğuk havalarda suyun donmasını önlemek, paslanmayı/korozyonu engellemek ve kaynama noktasını yükseltmek",
+      "Yakıtın oktanını artırmak",
+      "Fren balatasını soğutmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Antifriz sadece kışın donmayı önlemekle kalmaz, yazın da kaynama noktasını yükseltir ve soğutma sistemini paslanmaya karşı korur; bu nedenle dört mevsim kullanılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_034",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Aracın hızı 2 katına çıkarıldığında (örneğin 50 km/s'ten 100 km/s'e) fren mesafesi yaklaşık kaç katına çıkar?",
+    "options": ["2 katına", "3 katına", "4 katına", "8 katına"],
+    "correctIndex": 2,
+    "explanation": "Kinetik enerji hızın karesiyle orantılıdır (v²). Bu nedenle hız 2 katına çıktığında fren mesafesi yaklaşık 4 katına, hız 3 katına çıktığında ise 9 katına çıkar!",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "arc_035",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Güvenli (defansif) sürüşün temel ilkesi aşağıdakilerden hangisidir?",
+    "options": [
+      "Her zaman en hızlı şeritten gitmek",
+      "Diğer sürücülerin ve yayaların hata yapabileceğini önceden öngörüp tedbirli davranmak",
+      "Sadece kendi geçiş hakkını sonuna kadar kullanmak",
+      "Diğer araçları sürekli korna ve selektörle uyarmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Defansif sürüş, haklı olsanız bile başkalarının yapabileceği hataları önceden tahmin edip kaza riskini en aza indiren proaktif sürüş anlayışıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_036",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Sürücünün uykusuzluk ve yorgunluk hissetmeye başladığı anda yapması gereken EN doğru hareket nedir?",
+    "options": [
+      "Camı açıp müziğin sesini sonuna kadar açmak",
+      "Hızı artırarak bir an önce varış noktasına ulaşmak",
+      "En yakın güvenli tesiste durup en az 15-20 dakika şekerleme yapmak veya uyumak",
+      "Sadece şekerli içecek tüketip devam etmek"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yüksek müzik, soğuk hava veya kahve uykusuzluğu sadece birkaç dakika maskeler; mikro-uyku kazalarını önlemenin tek gerçek çözümü durup dinlenmek/uyumaktır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_037",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Ağır vasıtalarda (kamyon, tır, otobüs) 'kör nokta' en çok hangi bölgelerde oluşur?",
+    "options": [
+      "Sadece aracın tam önünde",
+      "Aracın hemen önü, hemen arkası ve özellikle sağ-sol yan kapı hizaları",
+      "Sadece sol aynada",
+      "Yüksek araçlarda kör nokta oluşmaz"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yüksek kabin ve uzun gövde nedeniyle ağır vasıtaların hemen ön tampon dibi, sağ tarafı, sol kabin yanı ve arkası geniş kör noktalardır; dönüşlerde ek geniş açılı aynalar mutlaka kontrol edilmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_038",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Hız arttıkça sürücünün görüş alanında meydana gelen daralmaya ne ad verilir?",
+    "options": ["Gece körlüğü", "Tünel görüşü", "Renk körlüğü", "Kamaşma"],
+    "correctIndex": 1,
+    "explanation": "Hız yükseldikçe sürücünün yan tarafları algılama açısı daralır ve sadece ileriye odaklanır; buna 'tünel görüşü' denir. 100 km/s hızda görüş açısı yaklaşık 40-45 dereceye kadar düşer.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "arc_039",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Araç motorunda veya elektrik tesisatında başlayan bir yangına aşağıdakilerden hangisi ile müdahale edilmelidir?",
+    "options": [
+      "Bol su ile",
+      "Kuru kimyevi tozlu (KKT) veya CO2 yangın söndürücü ile",
+      "Sadece üfleyerek",
+      "Benzin dökerek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Akaryakıt ve elektrik kaynaklı araç yangınlarında su kullanılmaz (yakıtı yayar, elektrik çarpması yapar). Önce kontak kapatılır ve KKT (ABC) yangın söndürücü ile alevin dibine sıkılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_040",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Havalı (pnömatik) fren sistemine sahip kamyon veya otobüslerde hareket etmeden önce mutlaka ne kontrol edilmelidir?",
+    "options": [
+      "Radyo frekansı",
+      "Hava basınç göstergesinin çalışma basıncına ulaştığı ve hava kaçağı olmadığı",
+      "Bagaj lambasının rengi",
+      "Sadece cam silecek suyu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Havalı fren sistemlerinde yeterli hava basıncı oluşmadan imdat (park) freni çözülmez ve güvenli frenleme yapılamaz. Hava tüplerindeki su da periyodik tahliye edilmelidir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "arc_041",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Viraja girerken doğru hız ve frenleme tekniği hangisidir?",
+    "options": [
+      "Virajın tam ortasında sert fren yapmak",
+      "Viraja girmeden önce düz yolda hızı düşürüp uygun vitese geçmek, viraj içinde dengeli gazla çıkmak",
+      "Viraj içinde debriyaja basıp boşa almak",
+      "Viraja yüksek hızla girip el freni çekmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Viraj içinde sert fren veya debriyaja basmak ağırlık transferini bozar ve savrulmaya neden olur. Yavaşlama mutlaka viraja girmeden önce tamamlanmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_042",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Kamyon veya otobüslerde hız sınırlayıcı (takometre/limitör) cihazının görevi nedir?",
+    "options": [
+      "Motor gücünü iki katına çıkarmak",
+      "Aracın belirlenen azami teknik hızın üzerine çıkmasını otomatik olarak engellemek",
+      "Sadece park hızını ölçmek",
+      "Yakıt deposunu kilitlemek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hız sınırlayıcılar ağır ticari araçlarda (kamyonlarda genelde 90 km/s, otobüslerde 100 km/s) belirlenen yasal sınırın aşılmasını önleyerek trafik güvenliğini artırır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_043",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Sürüş sırasında cep telefonu ile elde görüşmek veya mesajlaşmak kazaya karışma riskini nasıl etkiler?",
+    "options": [
+      "Etkilemez",
+      "Dikkat dağınıklığına ve reaksiyon süresinin ciddi oranda uzamasına neden olarak kaza riskini katlar",
+      "Sadece şehirlerarası yolda tehlikelidir",
+      "Sürücünün uykusunu açtığı için faydalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sürüş anında telefona 3 saniye bakmak, 90 km/s hızda yaklaşık 75 metreyi gözü kapalı gitmek demektir; ayrıca 2918 sayılı Kanun'a göre yasaktır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "arc_044",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Sisli havalarda görüş mesafesi çok düştüğünde hangi ışıklar kullanılmalıdır?",
+    "options": [
+      "Uzağı gösteren farlar",
+      "Yakını gösteren farlar ve varsa sis lambaları",
+      "Sadece park lambaları",
+      "Tavan iç aydınlatması"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sisli havalarda uzun farlar sis zerreciklerinden yansıyarak sürücünün önünde beyaz bir duvar oluşturur ve görüşü bozar; mutlaka kısa farlar ve sis lambaları kullanılmalıdır.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "arc_045",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5"],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Karlı ve buzlu yolda çekiş tekerleklerine patinaj zinciri takılırken hangi tekerleklere takılmalıdır?",
+    "options": [
+      "Sadece ön tek tekerleğe",
+      "Aracın çekiş (tahrik) yapan dingilindeki her iki tekerleğe",
+      "Sadece stepneye",
+      "Sadece sağ ön ve sol arka tekerleğe çapraz olarak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Zincir aracın çekiş (tahrik) tekerleklerine çift olarak takılır; tek tekerleğe takılması diferansiyel arızasına ve aracın yoldan savrulmasına yol açar.",
+    "difficulty": "easy",
+    "isTrap": false
+  }
+]

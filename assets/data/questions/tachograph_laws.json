@@ -1,0 +1,572 @@
+[
+  {
+    "id": "tkg_001",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Ticari araç sürücüleri, 24 saatlik bir süre içinde toplam en fazla kaç saat araç kullanabilir (normal kural)?",
+    "options": ["8 saat", "9 saat", "11 saat", "12 saat"],
+    "correctIndex": 1,
+    "explanation": "Karayolları Trafik Yönetmeliği ve AETR kurallarına göre günlük normal sürüş süresi en fazla 9 saattir. Bu süre haftada en fazla iki kez 10 saate çıkarılabilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_002",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Bir ticari araç sürücüsü devamlı (kesintisiz) olarak en fazla kaç saat araç kullanabilir?",
+    "options": ["3 saat", "4 saat", "4,5 saat", "5 saat"],
+    "correctIndex": 2,
+    "explanation": "Devamlı sürüş süresi en fazla 4,5 saattir. 4,5 saatlik sürüşten sonra sürücü en az 45 dakika mola vermek zorundadır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_003",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "4,5 saatlik kesintisiz sürüş sonrasında verilmesi zorunlu olan 45 dakikalık mola, AETR kurallarına göre iki parçaya bölünmek istenirse nasıl bölünebilir?",
+    "options": [
+      "Önce 30 dakika, sonra 15 dakika",
+      "Önce en az 15 dakika, sonra en az 30 dakika",
+      "Üç kez 15'er dakika",
+      "20 dakika + 25 dakika"
+    ],
+    "correctIndex": 1,
+    "explanation": "AETR ve güncel sayısal takograf kuralına göre 45 dakikalık mola yalnızca 'önce en az 15 dakika, ardından en az 30 dakika' şeklinde bölünebilir. Ters sıralama (30+15) geçersiz sayılır!",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "tkg_004",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Günlük 9 saatlik sürüş süresi, bir hafta içinde en fazla kaç kez 10 saate çıkarılabilir?",
+    "options": ["1 kez", "2 kez", "3 kez", "4 kez"],
+    "correctIndex": 1,
+    "explanation": "Günlük sürüş süresi kural olarak 9 saattir; haftada en fazla 2 kez 10 saate kadar uzatılabilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_005",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "AETR kurallarına göre bir sürücünün haftalık toplam sürüş süresi en fazla kaç saat olabilir?",
+    "options": ["45 saat", "50 saat", "56 saat", "60 saat"],
+    "correctIndex": 2,
+    "explanation": "Bir takvim haftasında toplam araç kullanma süresi en fazla 56 saat olabilir. Ancak ardışık 2 haftalık toplam sürüş 90 saati geçemez.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "tkg_006",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Ardışık 2 hafta boyunca bir sürücünün toplam araç kullanma süresi en fazla kaç saat olabilir?",
+    "options": ["80 saat", "90 saat", "100 saat", "112 saat"],
+    "correctIndex": 1,
+    "explanation": "Birinci hafta 56 saat araç kullanan bir sürücü, ardışık 2 haftada toplam 90 saat sınırını aşmamak için ikinci hafta en fazla 34 saat araç kullanabilir (56 + 34 = 90).",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "tkg_007",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Ticari araç sürücülerinin normal günlük kesintisiz dinlenme süresi en az kaç saattir?",
+    "options": ["8 saat", "9 saat", "11 saat", "12 saat"],
+    "correctIndex": 2,
+    "explanation": "Her 24 saatlik süre içinde kesintisiz günlük dinlenme süresi en az 11 saattir. Bu süre haftada en fazla 3 kez 9 saate indirilebilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_008",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "AETR kurallarına göre normal haftalık kesintisiz dinlenme süresi en az kaç saattir?",
+    "options": ["24 saat", "36 saat", "45 saat", "48 saat"],
+    "correctIndex": 2,
+    "explanation": "Normal haftalık dinlenme en az 45 saattir. Azaltılmış haftalık dinlenme en az 24 saat olabilir ancak eksik kalan süre takip eden 3 hafta içinde telafi edilmelidir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_009",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Sayısal (dijital) takograf kayıtları ve sürücü kartı verileri işletme (firma) tarafından en az kaç yıl süreyle saklanmak zorundadır?",
+    "options": ["1 yıl", "2 yıl", "3 yıl", "5 yıl"],
+    "correctIndex": 3,
+    "explanation": "Karayolları Trafik Yönetmeliği'ne göre takograf kayıtları kayıt tarihinden itibaren işletmelerde 5 yıl süreyle saklanmak zorundadır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "tkg_010",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Sayısal takograf sürücü kartının geçerlilik süresi kaç yıldır?",
+    "options": ["2 yıl", "3 yıl", "5 yıl", "10 yıl"],
+    "correctIndex": 2,
+    "explanation": "Sayısal takograf sürücü kartı kişiye özeldir ve geçerlilik süresi 5 yıldır. Başka bir sürücü tarafından kesinlikle kullanılamaz.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_011",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Sürücü kartı arızalandığında, çalındığında veya kaybolduğunda sürücü en fazla kaç takvim günü boyunca kart olmadan (günlük çıktı alarak) araç kullanabilir?",
+    "options": ["5 gün", "7 gün", "15 gün", "30 gün"],
+    "correctIndex": 2,
+    "explanation": "Kartın kaybolması/çalınması/arızalanması halinde sürücü 7 gün içinde yenisine başvurmalı ve en fazla 15 takvim günü boyunca her gün başı/sonu çıktı alıp imzalayarak araç kullanabilir.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "tkg_012",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Takograf cihazlarının periyodik kalibrasyon ve muayenesi en geç kaç yılda bir yapılmalıdır?",
+    "options": ["Her yıl", "2 yılda bir", "3 yılda bir", "5 yılda bir"],
+    "correctIndex": 1,
+    "explanation": "Takograf cihazları yetkili servislerde en geç 2 yılda bir kalibre edilmelidir. Ayrıca lastik ebadı değiştiğinde veya plaka değiştiğinde de kalibrasyon yenilenir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_013",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Ticari amaçla yük ve yolcu taşımacılığı yapan sürücülerin almak zorunda olduğu Psikoteknik Değerlendirme Belgesi kaç yılda bir yenilenir?",
+    "options": ["2 yılda bir", "3 yılda bir", "5 yılda bir", "10 yılda bir"],
+    "correctIndex": 2,
+    "explanation": "Psikoteknik değerlendirme raporu 5 yıl geçerlidir ve psikiyatri uzmanı onayı ile tamamlanır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_014",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "4925 sayılı Karayolu Taşıma Kanunu'na göre aşağıdakilerden hangisi SRC 1 belgesinin kapsamıdır?",
+    "options": [
+      "Yurt içi yolcu taşımacılığı",
+      "Uluslararası yolcu taşımacılığı",
+      "Uluslararası eşya-kargo taşımacılığı",
+      "Tehlikeli madde taşımacılığı"
+    ],
+    "correctIndex": 1,
+    "explanation": "SRC 1: Uluslararası yolcu (SRC 2'yi de kapsar), SRC 2: Yurt içi yolcu, SRC 3: Uluslararası eşya-kargo (SRC 4'ü de kapsar), SRC 4: Yurt içi eşya-kargo, SRC 5: Tehlikeli madde (ADR).",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_015",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "SRC 3 Mesleki Yeterlilik Belgesi alan bir sürücü aşağıdakilerden hangisini de almış sayılır?",
+    "options": ["SRC 1", "SRC 2", "SRC 4", "SRC 5"],
+    "correctIndex": 2,
+    "explanation": "Uluslararası eşya-kargo belgesi olan SRC 3, yurt içi eşya-kargo belgesi olan SRC 4'ü otomatik olarak kapsar. Benzer şekilde SRC 1 de SRC 2'yi kapsar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_016",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Büyük otobüs kullanacak sürücülerin Karayolu Taşıma Yönetmeliği'ne göre en az kaç yaşını doldurmuş olmaları gerekir?",
+    "options": ["21 yaş", "24 yaş", "26 yaş", "28 yaş"],
+    "correctIndex": 2,
+    "explanation": "Karayolu Taşıma Yönetmeliği'ne göre büyük otobüs (D sınıfı) kullanan şoförlerin 26 yaşından gün almış olmaları şarttır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "tkg_017",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Karayolu Taşıma Yönetmeliği'ne göre ticari yolcu ve eşya taşımacılığı yapan şoförlerde standart üst yaş sınırı nedir?",
+    "options": [
+      "60 yaşından gün almamış olmak",
+      "63 yaşından gün almamış olmak",
+      "66 yaşından gün almamış olmak",
+      "70 yaşından gün almamış olmak"
+    ],
+    "correctIndex": 2,
+    "explanation": "Karayolu Taşıma Yönetmeliği'nin temel maddesinde ticari şoförler için üst yaş sınırı '66 yaşından gün almamış olmak' şeklinde düzenlenmiştir (dönemsel geçici düzenlemeler dışında temel kural 66 yaştır).",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "tkg_018",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Karayolu Taşıma Yönetmeliği'ne göre yetki belgelerinin standart geçerlilik süresi kaç yıldır?",
+    "options": ["2 yıl", "3 yıl", "5 yıl", "10 yıl"],
+    "correctIndex": 2,
+    "explanation": "Karayolu Taşıma Yönetmeliği kapsamında verilen yetki belgeleri (A, B, C, D, K, L, M, N, P, R vb.) 5 yıl süreyle geçerlidir ve süresi dolmadan yenilenebilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_019",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Ticari amaçla sadece yurt içinde eşya taşımacılığı yapacak gerçek veya tüzel kişiler hangi yetki belgesini almalıdır?",
+    "options": ["K1", "K2", "K3", "C2"],
+    "correctIndex": 0,
+    "explanation": "K1: Yurt içi ticari eşya taşımacılığı. K2: Kendi esas iştigal konusu ile ilgili (hususi) yurt içi eşya taşımacılığı. K3: Yurt içi ev ve büro eşyası taşımacılığı.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_020",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Bir mobilya fabrikasının yalnızca kendi ürettiği mobilyaları yurt içinde kendi kamyonuyla taşıması için hangi yetki belgesini alması gerekir?",
+    "options": ["K1", "K2", "K3", "L1"],
+    "correctIndex": 1,
+    "explanation": "Ticari amaçla başkasına ait yük taşımayıp sadece kendi esas iştigal konusuna ait eşyayı yurt içinde taşıyan firmalar K2 yetki belgesi alır.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "tkg_021",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Ticari amaçla yurt içinde ev ve büro eşyası (evden eve nakliyat) taşımacılığı yapacaklar hangi yetki belgesini almalıdır?",
+    "options": ["K1", "K2", "K3", "C3"],
+    "correctIndex": 2,
+    "explanation": "Yurt içi ev ve büro eşyası taşımacılığı için K3, uluslararası ve yurt içi ev ve büro eşyası taşımacılığı için ise C3 yetki belgesi alınır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_022",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Ticari amaçla otobüsle yurt içi tarifeli yolcu taşımacılığı yapacak firmalar hangi yetki belgesini almalıdır?",
+    "options": ["B1", "B2", "D1", "D2"],
+    "correctIndex": 2,
+    "explanation": "D1: Yurt içi tarifeli yolcu, D2: Yurt içi tarifesiz (turizm/grup) yolcu, B1: Uluslararası ve yurt içi tarifeli yolcu, B2: Uluslararası ve yurt içi tarifesiz yolcu taşımacılığıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_023",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Ticari amaçla uluslararası ve yurt içi tarifesiz (turizm, gezi, grup) yolcu taşımacılığı yapacak firmalar hangi yetki belgesini alır?",
+    "options": ["B1", "B2", "D1", "D4"],
+    "correctIndex": 1,
+    "explanation": "Uluslararası ve yurt içi tarifesiz yolcu taşımacılığı B2 yetki belgesi ile yapılır. B1 ise tarifeli hat taşımacılığıdır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_024",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "İl içi veya 100 kilometreye kadar olan şehirlerarası mesafelerde tarifeli veya tarifesiz yolcu taşımacılığı hangi yetki belgesi ile yapılır?",
+    "options": ["D1", "D2", "D4", "B2"],
+    "correctIndex": 2,
+    "explanation": "D4 yetki belgesi, il içi ile taşıma mesafesine bakılmaksızın iliçi/komşu iller arası 100 km'ye kadar olan yolcu taşımacılığını kapsar.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_025",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Ticari amaçla uluslararası ve yurt içi eşya taşımacılığı yapacak firmalar hangi yetki belgesini almalıdır?",
+    "options": ["C1", "C2", "K1", "M1"],
+    "correctIndex": 1,
+    "explanation": "C2 yetki belgesi uluslararası ve yurt içi ticari eşya taşımacılığını kapsar. C1 ise sadece kendi esas iştigal konusuyla ilgili uluslararası eşya taşımacılığı içindir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_026",
+    "srcTypes": ["SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Karayolu Taşıma Yönetmeliği'ne göre 'Dağıtım İşletmeciliği' (kurye/gönderi dağıtımı) yapan firmalara verilen yetki belgeleri hangi harf ile gösterilir?",
+    "options": ["K1 / K2", "M1 / M2", "P1 / P2", "L1 / L2"],
+    "correctIndex": 2,
+    "explanation": "P1 (il içi dağıtım) ve P2 (yurt içi dağıtım) yetki belgeleri dağıtım/kurye işletmeciliği içindir. M1/M2 kargo işletmeciliği, L1/L2 ise lojistik işletmeciliğidir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "tkg_027",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Karayolu Taşıma Yönetmeliği'nde 'Lojistik İşletmeciliği' (depolama, paketleme, nakliye vb. bütünleşik hizmet) hangi yetki belgeleri ile yapılır?",
+    "options": ["K1 - K2", "L1 - L2", "N1 - N2", "R1 - R2"],
+    "correctIndex": 1,
+    "explanation": "L1 yurt içi lojistik işletmeciliği, L2 uluslararası ve yurt içi lojistik işletmeciliğidir. N1/N2 nakliyat ambarı, R1/R2 (veya TİO) ise taşıma işleri organizatörlüğüdür.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_028",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Bir yetki belgesi eki taşıt belgesinde kayıtlı olan her bir ticari taşıt için düzenlenen ve araçta bulundurulması zorunlu belge hangisidir?",
+    "options": ["Taşıt Kartı", "Kasko Poliçesi", "Vergi Levhası", "Gümrük Beyannamesi"],
+    "correctIndex": 0,
+    "explanation": "Yetki belgesine kayıtlı her araç için düzenlenen 'Taşıt Kartı' (veya e-Devlet/U-ETDS dijital kaydı), aracın o yetki belgesi kapsamında çalıştığını kanıtlar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_029",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "4925 sayılı Karayolu Taşıma Kanunu'nun amacı aşağıdakilerden hangisi DEĞİLDİR?",
+    "options": [
+      "Karayolu taşımalarını ülke ekonomisinin gerektirdiği şekilde düzenlemek",
+      "Taşımada düzeni ve güvenliği sağlamak",
+      "Taşımacı, acente ve komisyoncuların hizmet şartlarını belirlemek",
+      "Özel binek otomobillerin satış fiyatlarını belirlemek"
+    ],
+    "correctIndex": 3,
+    "explanation": "4925 sayılı Kanun, ticari karayolu taşımacılığında düzeni, güvenliği, yetki belgesi ve mesleki yeterlilik şartlarını belirler; özel otomobil satış fiyatlarını düzenlemez.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_030",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "U-ETDS (Ulaştırma Elektronik Takip ve Denetim Sistemi) nedir?",
+    "options": [
+      "Yalnızca otoyol geçiş ücreti ödeme sistemidir",
+      "Ticari yolcu, eşya ve kargo taşımalarına ait sefer ve taşıma verilerinin Bakanlığa elektronik olarak bildirildiği sistemdir",
+      "Araç muayene randevu sistemidir",
+      "Trafik cezası itiraz portalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "U-ETDS, yetki belgesi sahiplerinin gerçekleştirdikleri yolcu ve eşya taşımalarına dair bilgileri Ulaştırma ve Altyapı Bakanlığına elektronik ortamda bildirdikleri takip ve denetim sistemidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_031",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Aynı araçta iki sürücü (çift şoför / ekip çalışması) görev yaptığında, her bir sürücü 30 saatlik bir süre içinde en az kaç saat kesintisiz günlük dinlenme yapmak zorundadır?",
+    "options": ["7 saat", "8 saat", "9 saat", "11 saat"],
+    "correctIndex": 2,
+    "explanation": "Ekip çalışmasında (iki şoför) 30 saatlik zaman dilimi içinde her sürücü en az 9 saat kesintisiz günlük dinlenme almalıdır.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "tkg_032",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Takograf ekranındaki 'çapraz çekiçler' (⚒) sembolü hangi çalışma faaliyetini ifade eder?",
+    "options": [
+      "Araç kullanma (sürüş)",
+      "Mola / Dinlenme",
+      "Diğer işler (yükleme, boşaltma, bakım, evrak vb.)",
+      "Hazır bulunma (bekleme)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Takograf simgeleri: Direksiyon = Sürüş, Çapraz çekiç = Diğer işler (yükleme/boşaltma vb.), Çapraz çizgili kare = Hazır bulunma, Yatak = Mola/Dinlenme.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_033",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Takograf cihazında 'yatak' simgesi neyi gösterir?",
+    "options": [
+      "Sürüş süresini",
+      "Mola ve dinlenme süresini",
+      "Yükleme-boşaltma süresini",
+      "Arıza uyarısını"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yatak simgesi sürücünün mola veya günlük/haftalık dinlenme halinde olduğunu gösterir. Sürücü dinlenmeye geçtiğinde modu mutlaka yatak konumuna almalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_034",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Aşağıdaki araçlardan hangisinde takograf cihazı bulundurma ve kullanma zorunluluğu vardır?",
+    "options": [
+      "Hususi binek otomobillerde",
+      "Şehirlerarası yük ve yolcu taşımacılığı yapan otobüs, kamyon ve çekicilerde",
+      "Motosiklet ve mopedlerde",
+      "Lastik tekerlekli traktörlerde"
+    ],
+    "correctIndex": 1,
+    "explanation": "Karayolları Trafik Yönetmeliği'ne göre otobüs, kamyon ve çekicilerde (azami yüklü ağırlığı 3,5 tonu geçen yük araçları ve 9'dan fazla koltuklu yolcu taşıtları) takograf cihazı zorunludur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_035",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "ÜDY (Üst Düzey Yönetici) ve ODY (Orta Düzey Yönetici) belgeleri kimler için zorunludur?",
+    "options": [
+      "Tüm şoförler için",
+      "Yetki belgesi sahibi taşımacılık firmalarında yönetim/operasyon sorumlusu olarak istihdam edilen yöneticiler için",
+      "Sadece araç sahipleri için",
+      "Yalnızca kurye çalışanları için"
+    ],
+    "correctIndex": 1,
+    "explanation": "SRC belgeleri araç kullanan şoförler içindir; ODY ve ÜDY ise C2, L2, B1, D1, M2 gibi belirli yetki belgesine sahip firmaların istihdam etmek zorunda olduğu yönetici mesleki yeterlilik belgeleridir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_036",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Karayolu Taşıma Yönetmeliği'ne göre şoförlerde aranan şartlardan biri aşağıdakilerden hangisi DEĞİLDİR?",
+    "options": [
+      "İlgili mevzuatın öngördüğü mesleki yeterlilik belgesine (SRC) sahip olmak",
+      "Kullanacağı taşıtın niteliğine uygun sürücü belgesine sahip olmak",
+      "Sağlık ve psikoteknik açıdan sürücülüğe engel hali bulunmamak",
+      "En az üniversite (lisans) mezunu olmak"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ticari şoförler için üniversite mezunu olma şartı yoktur; uygun ehliyet, SRC, sağlık/psikoteknik raporu, yaş şartı ve adli sicil şartları aranır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_037",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Bir sürücü günlük 11 saatlik dinlenme süresini iki parçaya bölerek kullanmak isterse (bölünmüş günlük dinlenme), en az nasıl bölmelidir?",
+    "options": [
+      "5 saat + 6 saat",
+      "Önce en az 3 saat, sonra en az 9 saat (toplam 12 saat)",
+      "4 saat + 7 saat",
+      "2 saat + 9 saat"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bölünmüş günlük dinlenme yalnızca 'ilk parça en az 3 saat kesintisiz + ikinci parça en az 9 saat kesintisiz' (toplam 12 saat) şeklinde uygulanabilir.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "tkg_038",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Sürücü, yolda takograf cihazının arızalandığını fark ederse ne yapmalıdır?",
+    "options": [
+      "Hiçbir kayıt tutmadan sefere devam etmelidir",
+      "Arızayı kaydetmeli, sürüş/dinlenme bilgilerini kağıda (takograf çıktısının arkasına) elle işleyip imzalamalı ve araç üsse döndüğünde veya en geç 7 gün içinde tamir ettirmelidir",
+      "Aracı yol ortasında bırakmalıdır",
+      "Başka bir şoförün kartını takmalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Takograf arızasında sürücü faaliyetlerini manuel olarak kaydedip imzalamalıdır. Araç 7 gün içinde işletmeye dönemeyecekse yol üzerindeki yetkili serviste tamir ettirilmelidir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_039",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Kamyon ve otobüs gibi ticari araçların periyodik TÜVTÜRK araç muayenesi ne sıklıkla yapılır?",
+    "options": ["6 ayda bir", "Her yıl (yılda 1 kez)", "2 yılda bir", "3 yılda bir"],
+    "correctIndex": 1,
+    "explanation": "Hususi binek otomobiller ilk 3 yaştan sonra 2 yılda bir muayene edilirken, ticari araçlar (kamyon, otobüs, çekici, taksi vb.) ilk 1 yaştan sonra her yıl muayeneye tabi tutulur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_040",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Karayolu Taşıma Kanunu'na göre taşımacının sorumluluğu ne zaman başlar ve ne zaman sona erer?",
+    "options": [
+      "Araç hareket ettiğinde başlar, motor durduğunda biter",
+      "Yolcunun/eşyanın teslim alınmasıyla başlar, varış noktasında güvenli biçimde teslim edilmesiyle sona erer",
+      "Sadece şehirlerarası otoyolda geçerlidir",
+      "Fatura kesildiğinde sona erer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Taşımacının sorumluluğu eşyayı/yolcuyu teslim aldığı andan itibaren başlar ve varış yerinde güvenli biçimde teslim edene kadar devam eder.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_041",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Aşağıdakilerden hangisi 4925 sayılı Karayolu Taşıma Kanunu kapsamı DIŞINDADIR?",
+    "options": [
+      "Şehirlerarası otobüsle yolcu taşımacılığı",
+      "Ticari kamyonla yurt içi eşya taşımacılığı",
+      "Özel otomobillerle ve bunların römorklarıyla yapılan hususi taşımalar",
+      "Kargo ve dağıtım işletmeciliği"
+    ],
+    "correctIndex": 2,
+    "explanation": "Özel otomobillerle yapılan hususi taşımalar, resmi hizmet taşıtları ve Türk Silahlı Kuvvetlerine ait taşıtlar 4925 sayılı Kanun kapsamı dışındadır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_042",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Sürüş & Dinlenme (Takograf)",
+    "question": "Haftalık dinlenme süresi üst üste en fazla kaç tane 24 saatlik çalışma periyodunun ardından başlamak zorundadır?",
+    "options": ["4 periyot", "5 periyot", "6 periyot", "7 periyot"],
+    "correctIndex": 2,
+    "explanation": "AETR kuralına göre bir önceki haftalık dinlenmenin bitişinden itibaren en geç altı adet 24 saatlik dönem (6 gün) sonunda yeni bir haftalık dinlenme başlamalıdır.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "tkg_043",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "C sınıfı (kamyon) sürücü belgesi alabilmek için gereken en az yaş sınırı kaçtır?",
+    "options": ["18 yaş", "20 yaş", "21 yaş", "24 yaş"],
+    "correctIndex": 2,
+    "explanation": "C ve CE sınıfı kamyon/çekici ehliyetleri için alt yaş sınırı 21'dir. D sınıfı otobüs ehliyeti için ise 24 yaştır (ancak ticari büyük otobüs kullanımında KTY 26 yaş şartı arar).",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "tkg_044",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Sürücü belgesini geri alma veya iptal gibi durumlar dışında, yeni tip C, CE, D ve DE sınıfı ağır vasıta sürücü belgelerinin geçerlilik süresi kaç yıldır?",
+    "options": ["3 yıl", "5 yıl", "10 yıl", "Ömür boyu"],
+    "correctIndex": 1,
+    "explanation": "B ve A sınıfı sürücü belgeleri 10 yıl geçerliyken; C1, C1E, C, CE, D1, D1E, D ve DE sınıfı ağır vasıta sürücü belgeleri 5 yılda bir sağlık raporuyla yenilenir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "tkg_045",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Güncel MEB SRC e-Sınavında toplam kaç soru sorulur ve başarılı olmak için en az kaç puan (kaç doğru) alınması gerekir?",
+    "options": [
+      "50 soru - 70 puan (35 doğru)",
+      "40 soru - 60 puan (24 doğru)",
+      "40 soru - 70 puan (28 doğru)",
+      "30 soru - 60 puan (18 doğru)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Güncel MEB e-Sınav yönetmeliğine göre tüm SRC türlerinde 40 soru sorulur, sınav süresi 45 dakikadır, yanlış doğruyu götürmez ve 60 puan (24 doğru) alan aday başarılı sayılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  }
+]

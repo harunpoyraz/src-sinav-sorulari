@@ -1,0 +1,632 @@
+[
+  {
+    "id": "trf_001",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Ticari araç sürücüleri için Karayolları Trafik Kanunu'nda belirlenen yasal alkol sınırı kaç promildir?",
+    "options": ["0,20 promil", "0,50 promil", "0,30 promil", "1,00 promil"],
+    "correctIndex": 0,
+    "explanation": "Hususi otomobil sürücüleri için yasal sınır 0,50 promil iken, ticari araç ve kamu hizmeti yapan tüm sürücüler için yasal alkol sınırı 0,20 promildir.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "trf_002",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "90 km/saat hızla seyreden bir ticari aracın, kuru hava ve normal yol koşullarında önündeki araçla bırakması gereken en az takip mesafesi kaç metredir?",
+    "options": ["30 metre", "45 metre", "60 metre", "90 metre"],
+    "correctIndex": 1,
+    "explanation": "Takip mesafesi, saatteki hızın metre cinsinden yarısı kadar olmalıdır (90 / 2 = 45 metre). Bu mesafe aynı zamanda 2 saniye kuralına karşılık gelir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_003",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Tehlikeli madde taşıyan araçlar, yerleşim yerleri dışındaki karayollarında diğer araçları en az kaç metre mesafeden takip etmek zorundadır?",
+    "options": ["25 metre", "35 metre", "50 metre", "75 metre"],
+    "correctIndex": 2,
+    "explanation": "Tehlikeli madde taşıyan araçlar, hızları ne olursa olsun yerleşim yerleri dışındaki karayollarında diğer araçları en az 50 metre mesafeden takip etmelidir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "trf_004",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Bir yıl içinde toplam 100 ceza puanını ilk kez dolduran sürücünün sürücü belgesi ne kadar süre ile geri alınır?",
+    "options": ["1 ay", "2 ay", "4 ay", "6 ay"],
+    "correctIndex": 1,
+    "explanation": "Aynı yıl içinde 100 ceza puanını ilk kez dolduran sürücülerin belgeleri 2 ay süreyle geri alınır ve eğitime tabi tutulurlar. Aynı yıl ikinci kez dolduranlarda süre 4 aya çıkar ve psikoteknik istenir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_005",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Aksine bir işaret bulunmadıkça tüm motorlu araçlar için yerleşim yeri içindeki azami hız sınırı kaç km/saattir?",
+    "options": ["30 km/saat", "40 km/saat", "50 km/saat", "60 km/saat"],
+    "correctIndex": 2,
+    "explanation": "Aksine bir işaret yoksa yerleşim yeri içi genel azami hız sınırı 50 km/saattir. Tehlikeli madde taşıyan araçlar ve mopedler için ise yerleşim içi sınır 30 km/saattir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_006",
+    "srcTypes": ["SRC3", "SRC4"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Aksine bir işaret bulunmadıkça kamyon ve çekicilerin (N2, N3) şehirlerarası bölünmüş yollarda ve otoyollardaki azami hız sınırları sırasıyla nedir?",
+    "options": ["80 km/s - 90 km/s", "85 km/s - 90 km/s", "90 km/s - 100 km/s", "90 km/s - 110 km/s"],
+    "correctIndex": 1,
+    "explanation": "Kamyon ve çekiciler için yasal azami hızlar: yerleşim içi 50, şehirlerarası çift yönlü yol 80, bölünmüş yol 85 ve otoyol 90 km/saattir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "trf_007",
+    "srcTypes": ["SRC1", "SRC2"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Aksine bir işaret bulunmadıkça otobüslerin (M2, M3) bölünmüş yollarda ve otoyollardaki azami hız sınırları sırasıyla kaç km/saattir?",
+    "options": ["80 km/s - 90 km/s", "85 km/s - 95 km/s", "90 km/s - 100 km/s", "100 km/s - 110 km/s"],
+    "correctIndex": 2,
+    "explanation": "Otobüsler için azami hız sınırları: yerleşim içi 50, çift yönlü karayolu 80, bölünmüş yol 90 ve otoyol 100 km/saattir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_008",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC5"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Tehlikeli madde taşıyan araçların yerleşim yeri içi ve otoyoldaki azami hız sınırları sırasıyla kaç km/saattir?",
+    "options": ["30 km/s - 70 km/s", "40 km/s - 80 km/s", "50 km/s - 80 km/s", "30 km/s - 90 km/s"],
+    "correctIndex": 0,
+    "explanation": "Tehlikeli madde taşıyan araçlar yerleşim içinde en fazla 30, çift yönlü yollarda 50, bölünmüş yollarda 60 ve otoyollarda 70 km/saat hızla seyredebilir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "trf_009",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Kontrolsüz bir kavşakta karşılaşan iki motorlu araçtan (ikisi de düz gidiyorsa) ilk geçiş hakkı hangisine aittir?",
+    "options": ["Soldan gelen araca", "Sağdan gelen araca", "Daha hızlı olan araca", "Daha büyük tonajlı araca"],
+    "correctIndex": 1,
+    "explanation": "Kontrolsüz kavşaklarda bütün sürücüler, sağdan gelen araçlara ilk geçiş hakkını vermek zorundadır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_010",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Trafik işaretlerinin öncelik sıralamasına göre bir kavşakta hem trafik polisi hem de kırmızı ışık varsa sürücü hangisine uymak zorundadır?",
+    "options": ["Kırmızı ışığa", "Trafik polisine", "Yol çizgilerine", "Trafik levhasına"],
+    "correctIndex": 1,
+    "explanation": "Öncelik sırası her zaman: 1) Trafik polisi (görevli), 2) Işıklı trafik işaretleri, 3) Trafik işaret levhaları, 4) Yol çizgileri ve kurallar şeklindedir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_011",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Aşağıdakilerden hangisi geçiş üstünlüğüne sahip araçların doğru öncelik sıralamasıdır?",
+    "options": [
+      "Polis - İtfaiye - Ambulans - Sivil Savunma",
+      "Ambulans - İtfaiye - Polis - Sivil Savunma",
+      "İtfaiye - Ambulans - Polis - Sivil Savunma",
+      "Ambulans - Polis - İtfaiye - Sivil Savunma"
+    ],
+    "correctIndex": 1,
+    "explanation": "Geçiş üstünlüğüne sahip araçlar kavşakta karşılaştığında öncelik sırası: 1) Cankurtaran (ambulans) ve organ nakli araçları, 2) İtfaiye, 3) Zabıta/Polis/Jandarma, 4) Sivil savunma araçlarıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_012",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Fasılalı (yanıp sönen) kırmızı trafik ışığı hangi trafik işaret levhası ile aynı anlamı taşır?",
+    "options": ["Yol Ver", "Dur", "Girişi Olmayan Yol", "Dikkat"],
+    "correctIndex": 1,
+    "explanation": "Fasılalı yanıp sönen kırmızı ışık 'DUR' levhası ile aynı anlamdadır; mutlaka durulur, yol kontrol edildikten sonra güvenli ise geçilir. Fasılalı sarı ışık ise 'Yol Ver' anlamındadır.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "trf_013",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Aşağıdaki yerlerin hangisinde öndeki aracı geçmek (sollama yapmak) yasak DEĞİLDİR?",
+    "options": [
+      "Yaya ve okul geçitlerine yaklaşırken",
+      "Görüşün yetersiz olduğu tepe üstlerinde",
+      "Kesik yol çizgisinin bulunduğu düz ve görüşü açık yollarda",
+      "Demiryolu hemzemin geçitlerinde"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tepe üstü, dönemeç, yaya/okul geçidi, kavşak, köprü ve hemzemin geçitlerde sollama yasaktır. Kesik çizgili, görüşü açık yollarda kurallara uyarak sollama yapılabilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_014",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Yol kaplaması üzerindeki devamlı (düz) tek çizgi sürücüye neyi bildirir?",
+    "options": [
+      "Öndeki aracı geçmenin serbest olduğunu",
+      "Hiçbir sebeple şerit değiştirilemeyeceğini ve öndeki aracın geçilemeyeceğini",
+      "Sadece kamyonların sağ şeritte gitmesi gerektiğini",
+      "Park etmenin serbest olduğunu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Devamlı çizgi boyunca şerit değiştirilmez ve öndeki araç geçilmez. Kesik ve devamlı çizgi yan yana ise sürücü kendi tarafındaki çizgiye göre hareket eder.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_015",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Otoyollarda aksine bir işaret bulunmadıkça asgari (en düşük) hız sınırı kaç km/saattir?",
+    "options": ["30 km/saat", "40 km/saat", "50 km/saat", "60 km/saat"],
+    "correctIndex": 1,
+    "explanation": "Otoyollarda asgari hız sınırı 40 km/saattir. Şehirlerarası karayollarında ise asgari hız 15 km/saattir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "trf_016",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Yerleşim yeri dışındaki bölünmüş yollarda arıza nedeniyle durmak zorunda kalan aracın önüne ve arkasına reflektör en az kaç metre mesafeye yerleştirilmelidir?",
+    "options": ["10 metre", "15 metre", "30 metre", "100 metre"],
+    "correctIndex": 2,
+    "explanation": "Arızalanan araçların diğer sürücülerce en az 150 metreden görülebilecek şekilde, aracın önüne ve arkasına en az 30 metre mesafeye reflektör yerleştirilmelidir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "trf_017",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Üçgen şeklindeki kırmızı çerçeveli trafik işaret levhaları hangi gruba girer?",
+    "options": [
+      "Trafik tanzim işaretleri",
+      "Tehlike uyarı işaretleri",
+      "Bilgi işaretleri",
+      "Durma ve park etme işaretleri"
+    ],
+    "correctIndex": 1,
+    "explanation": "Üçgen levhalar tehlike uyarı işaretleridir (istisna: ters üçgen 'Yol Ver' tanzim işaretidir). Yuvarlak levhalar tanzim (yasaklama/mecburiyet), dikdörtgen/kare levhalar bilgi işaretleridir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_018",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Geceleri karşıdan gelen araçla karşılaşırken veya bir aracı yakından takip ederken hangi ışıklar yakılmalıdır?",
+    "options": [
+      "Uzağı gösteren ışıklar",
+      "Yakını gösteren ışıklar",
+      "Sadece park lambaları",
+      "Dörtlü ikaz lambaları"
+    ],
+    "correctIndex": 1,
+    "explanation": "Karşılaşmalarda, aydınlatmanın yeterli olduğu yerleşim yerlerinde ve bir aracı yakından takip ederken diğer sürücülerin gözünü kamaştırmamak için yakını gösteren farlar kullanılmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_019",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Duraklama ile park etme arasındaki temel süre farkı nedir?",
+    "options": [
+      "3 dakikayı aşan beklemeler park etme sayılır",
+      "5 dakikadan fazla bekleme park etme sayılır",
+      "10 dakikadan fazla bekleme park etme sayılır",
+      "Sadece motor kapatılırsa park etme sayılır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yolcu indirme-bindirme veya yükleme-boşaltma gibi kısa süreli beklemeler duraklamadır. Aracın 5 dakikadan fazla bekletilmesi (trafik zorunluluğu hariç) park etme sayılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_020",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Yangın musluklarına her iki yönden kaç metre mesafe içinde park etmek yasaktır?",
+    "options": ["3 metre", "5 metre", "10 metre", "15 metre"],
+    "correctIndex": 1,
+    "explanation": "Yangın musluklarına her iki yönden 5 metre, kamu hizmeti yapan yolcu taşıtlarının durak levhalarına ise her iki yönden 15 metre mesafe içinde park etmek yasaktır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "trf_021",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Kamu hizmeti yapan yolcu taşıtlarının (otobüs/minibüs) duraklarını belirten levhalara her iki yönden kaç metre mesafe içinde park etmek yasaktır?",
+    "options": ["5 metre", "10 metre", "15 metre", "25 metre"],
+    "correctIndex": 2,
+    "explanation": "Yolcu taşıt durak levhalarına her iki yönden 15 metre mesafe içinde park etmek yasaktır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "trf_022",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Trafik kazası sonrası maddi hasarlı kazaya karışan taraflar anlaşabiliyorsa hangi belgeyi düzenleyerek olay yerinden ayrılabilirler?",
+    "options": [
+      "Trafik polisi gelmeden hiçbir şekilde ayrılamazlar",
+      "Maddi Hasarlı Trafik Kazası Tespit Tutanağı",
+      "Sadece sigorta poliçe fotokopisi yeterlidir",
+      "Noter onaylı feragatname"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yalnızca maddi hasarla sonuçlanan, sürücülerin alkolsüz/belgeli olduğu ve kamu malına zarar gelmeyen kazalarda taraflar kendi aralarında Maddi Hasarlı Trafik Kazası Tespit Tutanağı doldurabilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_023",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Aşağıdaki durumlardan hangisinde maddi hasarlı kaza olsa bile sürücüler kendi aralarında tutanak tutamaz, mutlaka trafik polisini/jandarmayı çağırmalıdır?",
+    "options": [
+      "Araçlardan birinin rengi koyu ise",
+      "Kazada kamu malına (trafik lambası, bariyer vb.) zarar verilmişse",
+      "Kaza akşam saatinde meydana gelmişse",
+      "Araçlardan biri ticari araç ise"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kamu malına zarar gelmesi, sürücülerden birinin ehliyetsiz/alkollü olması, zorunlu trafik sigortasının bulunmaması veya yaralanma/ölüm halinde mutlaka kolluk kuvveti çağrılmalıdır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "trf_024",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Eğimli iki yönlü dar bir yolda karşılaşan bir kamyon ile bir otomobilden hangisi diğerine geçiş kolaylığı sağlamak zorundadır?",
+    "options": [
+      "Otomobil sürücüsü kamyona yol verir",
+      "Kamyon sürücüsü otomobile yol verir",
+      "Yokuş çıkan araç inene yol verir",
+      "Hızlı gelen araç önce geçer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dar yollarda karşılaşmalarda büyük araçlar küçüklere yol verir (sıralama: otomobil, minibüs, kamyonet, otobüs, kamyon, arazi taşıtı, lastik tekerlekli traktör, iş makinesi). Ayrıca genel olarak inen araç çıkana yol verir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "trf_025",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Dönel kavşaklarda (ada etrafında dönen araç ile kavşağa yeni giren araç karşılaştığında) ilk geçiş hakkı kimindir?",
+    "options": [
+      "Kavşağa yeni giren aracın",
+      "Dönel kavşak içinde bulunan (dönen) aracın",
+      "Sağdan yaklaşan büyük aracın",
+      "İlk kornaya basanın"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dönel kavşak dışındaki sürücüler, dönel kavşak içindeki araçlara ilk geçiş hakkını vermek zorundadır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_026",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Yaya geçidi bulunan bir kavşakta sağa veya sola dönüş yapan sürücü aşağıdakilerden hangisini yapmak zorundadır?",
+    "options": [
+      "Korna çalarak yayayı uyarmak ve hızla dönmek",
+      "Dönüş yaptığı yola girmekte olan veya geçitten geçen yayalara ilk geçiş hakkını vermek",
+      "Sadece okul geçidinde durmak",
+      "Yaya ortadaysa durmak, kenardaysa devam etmek"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dönüş yapan sürücüler, kurallara uygun olarak geçiş yapan yayalara ve varsa bisiklet yolundaki bisikletlilere ilk geçiş hakkını vermek zorundadır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_027",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Trafik işaret levhalarından 'DUR' (sekizgen kırmızı levha) ile karşılaşıldığında ne yapılmalıdır?",
+    "options": [
+      "Yol boşsa yavaşlayıp durmadan geçilir",
+      "Yol boş olsa bile tam olarak durulur, kontrol edilir ve güvenli ise geçilir",
+      "Sadece sağdan araç geliyorsa durulur",
+      "Sadece gece saatlerinde durulur"
+    ],
+    "correctIndex": 1,
+    "explanation": "DUR levhasında trafik olmasa dahi aracın tekerlekleri tam olarak durdurulmalı, kavşak kontrol edildikten sonra yola devam edilmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_028",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Türkiye'de ticari yük ve yolcu taşımacılığı yapan araçlarda kış lastiği takma zorunluluğu her yıl hangi tarihler arasında geçerlidir?",
+    "options": [
+      "1 Kasım - 1 Mart",
+      "1 Aralık - 1 Nisan",
+      "15 Kasım - 15 Mart",
+      "15 Aralık - 15 Nisan"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ulaştırma ve Altyapı Bakanlığı tebliğine göre şehirlerarası karayollarında yolcu ve eşya taşımacılığında kullanılan araçlarda 1 Aralık - 1 Nisan tarihleri arasında kış lastiği zorunludur (valilikler hava şartlarına göre 1 ay uzatabilir).",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_029",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Aşağıdakilerden hangisi 'asli kusur' sayılan hallerden biri DEĞİLDİR?",
+    "options": [
+      "Kırmızı ışıkta geçmek",
+      "Arkadan çarpmak",
+      "Geçme yasağı olan yerlerde öndeki aracı geçmek",
+      "Sürücü belgesini yanında bulundurmamak"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kırmızı ışık ihlali, arkadan çarpma, sollama yasağı ihlali ve şerit ihlali kazada asli kusur sayılır. Sürücü belgesini yanında bulundurmamak idari para cezası gerektirir ancak kazada asli kusur nedeni değildir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "trf_030",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Bir sürücü, aksine bir işaret yoksa yerleşim yerleri içinde kavşaklara kaç metre mesafe içinde şerit değiştiremez?",
+    "options": ["15 metre", "30 metre", "50 metre", "100 metre"],
+    "correctIndex": 1,
+    "explanation": "Kavşaklara yaklaşırken yerleşim yerleri içinde 30 metre, yerleşim yerleri dışında 150 metre mesafe içinde şerit değiştirmek yasaktır.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "trf_031",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Yerleşim yerleri dışındaki karayollarında kavşaklara kaç metre mesafe içinde şerit değiştirmek yasaktır?",
+    "options": ["30 metre", "50 metre", "100 metre", "150 metre"],
+    "correctIndex": 3,
+    "explanation": "Kavşaklara yaklaşırken sürücüler yerleşim yerleri içinde 30 metre, yerleşim yerleri dışında 150 metre kala uygun şeride geçmiş olmalı ve bu mesafe içinde şerit değiştirmemelidir.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "trf_032",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "İki yönlü trafikte hız sınırının %10'u kadar tolerans uygulaması ne anlama gelir?",
+    "options": [
+      "Hız sınırını %10 aşana kadar radar cezası uygulanmaz",
+      "Kamyonlar hız sınırını %20 aşabilir",
+      "Sadece otoyollarda geçerlidir",
+      "Okul önlerinde %30 tolerans vardır"
+    ],
+    "correctIndex": 0,
+    "explanation": "Karayolları Trafik Kanunu'na göre yasal hız sınırlarını %10'dan %30'a kadar (yüzde 30 dahil) aşanlara idari para cezası uygulanır; %10'a kadar ölçüm toleransı tanınır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_033",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Sürücüler, önlerindeki aracı geçmeye başlamadan önce aşağıdakilerden hangisini yapmalıdır?",
+    "options": [
+      "Sadece korna çalmak yeterlidir",
+      "Arkadan gelen aracın kendisini geçmeye başlamamış olduğunu aynadan kontrol edip sola sinyal vermek",
+      "Sağ şeritten hızlanarak geçmek",
+      "Dörtlü flaşörleri yakmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sollama öncesi aynalarla arka ve kör nokta kontrol edilir, öndeki aracın da başka bir aracı geçmediğinden emin olunur ve sola dönüş ışığı (sinyal) yakılır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_034",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Üç şeritli iki yönlü karayollarında en sol şerit hangi amaçla kullanılır?",
+    "options": [
+      "Sürekli yüksek hızla seyretmek için",
+      "Sadece sollama ve sola dönüş için (karşı yönün şeridi ihlal edilmeden)",
+      "Ağır vasıtaların seyri için",
+      "Duraklama yapmak için"
+    ],
+    "correctIndex": 1,
+    "explanation": "İki yönlü çok şeritli yollarda en sol şerit karşıdan gelen trafiğe aittir ve girilemez; gidişe ayrılmış en sol şerit ise sürekli işgal edilmez, sadece geçme ve dönme için kullanılır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "trf_035",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Trafik polisinin iki kolunu omuz hizasında yana doğru açması (T şekli) hangi anlama gelir?",
+    "options": [
+      "Bütün yönlerdeki trafik durmalıdır",
+      "Sadece polisin ön ve arkasındaki trafik geçebilir",
+      "Polisin kolları doğrultusundaki (sağ ve sol) trafik akabilir, ön ve arkadaki araçlar durmalıdır",
+      "Hızlanın anlamına gelir"
+    ],
+    "correctIndex": 2,
+    "explanation": "Trafik görevlisinin kollarının uzandığı doğrultudaki trafik açıktır; görevlinin ön ve arka cephesine bakan araçlar ise durmak zorundadır.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "trf_036",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Trafik polisinin bir kolunu dik olarak havaya kaldırması ne anlama gelir?",
+    "options": [
+      "Sadece sağdaki araçlar geçsin",
+      "Bütün yönlerdeki trafik için 'DUR' işaretidir (sarı ışık gibi geçiş değişimi)",
+      "Yalnızca yayalar durmalıdır",
+      "Yol tamamen trafiğe açılmıştır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Görevlinin bir elini havaya kaldırması trafik ışıklarındaki sarı ışığa benzer; kavşak içindekiler kavşağı boşaltır, diğer tüm yönlerdeki araçlar durur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_037",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Yağmurlu ve kaygan yolda takip mesafesi nasıl ayarlanmalıdır?",
+    "options": [
+      "Kuru havadaki ile aynı bırakılır",
+      "Fren mesafesi uzadığı için takip mesafesi artırılır (en az 3-4 saniye)",
+      "Öndeki aracın izinden gitmek için daha çok yaklaşılır",
+      "Vites boşa alınır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Islak, karlı veya buzlu zeminlerde lastik-yol tutunması düşer ve durma mesafesi 2 ila 4 katına kadar çıkar; bu nedenle takip mesafesi mutlaka artırılmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_038",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Suda kızaklama (aquaplaning) olayının meydana gelmesinde en önemli iki etken hangisidir?",
+    "options": [
+      "Düşük hız ve yeni lastik",
+      "Yüksek hız ve aşınmış/yetersiz diş derinlikli lastik",
+      "Motor yağının eksilmesi ve klima kullanımı",
+      "Gece sürüşü ve kısa far kullanımı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Aşınmış lastik kanalları suyu tahliye edemez ve yüksek hızda lastik ile asfalt arasına su tabakası girer. Bu durumda ani fren ve sert direksiyon yerine gazdan ayak çekilmelidir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "trf_039",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Zorunlu Mali Sorumluluk (Trafik) Sigortası neyi teminat altına alır?",
+    "options": [
+      "Sadece sigortalının kendi aracındaki hasarı",
+      "Kusurlu sürücünün kazada üçüncü kişilere (karşı tarafın aracına veya canına) verdiği zararları",
+      "Sadece aracın çalınmasını",
+      "Sadece doğal afet zararlarını"
+    ],
+    "correctIndex": 1,
+    "explanation": "Zorunlu Trafik Sigortası üçüncü şahıslara verilen maddi ve bedeni zararları poliçe limitleri dahilinde karşılar; kendi aracınızın hasarını ise isteğe bağlı Kasko sigortası karşılar.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "trf_040",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Demiryolu (hemzemin) geçidine yaklaşan sürücü ne yapmalıdır?",
+    "options": [
+      "Hızlanarak bariyer kapanmadan geçmelidir",
+      "Işıklı/sesli uyarı varsa mutlaka durmalı, kontrolsüz geçitte ise durup her iki yönü kontrol etmelidir",
+      "Öndeki yavaş aracı geçit üzerinde sollamalıdır",
+      "Sadece tren düdüğü duyarsa yavaşlamalıdır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hemzemin geçitlerde bariyer/ışık/ses uyarısı varsa kesinlikle durulur; kontrolsüz geçitlerde makul mesafede durularak tren gelmediğinden emin olunduktan sonra geçilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_041",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Sürücünün tehlikeyi görüp frene basmasına kadar geçen 'reaksiyon (intikal) süresi' ortalama kaç saniye kabul edilir?",
+    "options": ["0,10 saniye", "0,75 - 1 saniye", "3 - 4 saniye", "5 saniye"],
+    "correctIndex": 1,
+    "explanation": "Normal, dinlenmiş bir sürücünün tehlikeyi algılayıp ayağını frene götürme süresi ortalama 0,75 ile 1 saniye arasındadır; yorgunluk ve alkol bu süreyi katlayarak artırır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "trf_042",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Otoyolda giderken yanlışlıkla çıkışı kaçıran sürücü ne yapmalıdır?",
+    "options": [
+      "Emniyet şeridinden geri geri gelerek çıkışa girmelidir",
+      "Orta refüjdeki servis aralığından U dönüşü yapmalıdır",
+      "Bir sonraki kavşak/çıkışa kadar yola devam etmelidir",
+      "Dörtlüleri yakıp sağ şeritte beklemelidir"
+    ],
+    "correctIndex": 2,
+    "explanation": "Otoyollarda duraklamak, park etmek, geri gitmek ve geriye dönmek kesinlikle yasaktır. Çıkış kaçırıldıysa mutlaka bir sonraki çıkışa kadar ilerlenmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_043",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Emniyet şeridi hangi durumlarda kullanılabilir?",
+    "options": [
+      "Trafik sıkışıklığında zamandan kazanmak için",
+      "Yalnızca acil arıza, kaza ve geçiş üstünlüğü bulunan araçların geçişi için",
+      "Sağdan sollama yapmak için",
+      "Kurye araçları teslimat yetiştirirken"
+    ],
+    "correctIndex": 1,
+    "explanation": "Emniyet şeridi normal trafik akışı veya sollama için kullanılamaz; sadece acil arıza/kaza hallerinde ve ambulans/itfaiye/polis gibi acil durum araçları içindir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_044",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Mavi zemin üzerine beyaz ok bulunan yuvarlak trafik levhası ne anlama gelir?",
+    "options": [
+      "İsteğe bağlı yön önerisi",
+      "Ok yönünde gidilmesi mecburi (mecburi yön) işaretidir",
+      "O yöne girişin yasak olduğunu gösterir",
+      "Tek yönlü park alanını gösterir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mavi zeminli yuvarlak trafik levhaları mecburiyet bildirir; sürücüler okun gösterdiği yöne uymak zorundadır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "trf_045",
+    "srcTypes": ["SRC1", "SRC2", "SRC3", "SRC4", "SRC_KURYE"],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Tünel içinde seyrederken aşağıdakilerden hangisinin yapılması yasaktır?",
+    "options": [
+      "Yakını gösteren farları yakmak",
+      "Takip mesafesini korumak",
+      "Öndeki aracı sollamak, duraklamak ve U dönüşü yapmak",
+      "Hız sınırlarına uymak"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tünellerde yakını gösteren ışıklar yakılır, hız limitine ve takip mesafesine uyulur; ancak sollama yapmak, duraklamak, park etmek ve geri dönmek yasaktır.",
+    "difficulty": "easy",
+    "isTrap": false
+  }
+]

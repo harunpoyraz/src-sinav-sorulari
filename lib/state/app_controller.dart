@@ -1,0 +1,558 @@
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../data/question_repository.dart';
+import '../models/src_models.dart';
+import '../services/roas_services.dart';
+
+class AppController extends ChangeNotifier {
+  AppController({
+    required this.repository,
+    required this.analytics,
+    required this.ads,
+    required this.subscriptions,
+    bool? allowDebugOverrides,
+  }) : _allowDebugOverrides = allowDebugOverrides ?? kDebugMode;
+
+  final QuestionRepository repository;
+  final RoasAnalyticsService analytics;
+  final AdMonetizationService ads;
+  final SubscriptionService subscriptions;
+  final bool _allowDebugOverrides;
+
+  bool get isDebugOverridesEnabled => kDebugMode && _allowDebugOverrides;
+
+  static const int freeDailyExamLimit = 2;
+
+  /// Dedicated package marker for Google Play App Access reviewer sessions.
+  /// Never logs fake `in_app_purchase` revenue to Firebase / Google Ads tROAS.
+  static const String reviewerAccessPackageId = 'google_play_reviewer_access';
+  static const String _reviewerAccessCode = String.fromEnvironment(
+    'REVIEWER_ACCESS_CODE',
+    defaultValue: 'SRC-REV-2027-8492',
+  );
+
+  static const _kOnboardingDone = 'onboarding_done';
+  static const _kSelectedSrc = 'selected_src';
+  static const _kExamDateIso = 'exam_date_iso';
+  static const _kIsPro = 'is_pro';
+  static const _kProPackageId = 'pro_package_id';
+  static const _kDailyDate = 'daily_date';
+  static const _kDailyUsed = 'daily_used';
+  static const _kExtraUnlocks = 'extra_unlocks';
+  static const _kSolvedIds = 'solved_ids';
+  static const _kMistakeIds = 'mistake_ids';
+  static const _kFavoriteIds = 'favorite_ids';
+  static const _kReportedIds = 'reported_ids';
+  static const _kExamHistory = 'exam_history';
+  static const _kAbVariant = 'ab_paywall_variant';
+  static const _kEventLogs = 'roas_event_logs';
+  static const _kDarkMode = 'dark_mode';
+  static const _kFontScale = 'font_scale';
+  static const _kStreakCount = 'streak_count';
+  static const _kLastStudyDate = 'last_study_date';
+
+  SharedPreferences? _prefs;
+  bool _initialized = false;
+  bool _hasCompletedOnboarding = false;
+  SrcType _selectedSrcType = SrcType.src4;
+  DateTime _examDate = DateTime.now().add(const Duration(days: 14));
+  bool _isPro = false;
+  String? _proPackageId;
+  String _dailyDateKey = '';
+  int _dailyExamsUsed = 0;
+  int _extraUnlockedExams = 0;
+  String _abPaywallVariant = 'A';
+  bool _isDarkMode = false;
+  double _fontScale = 1.0;
+  int _studyStreakDays = 1;
+  String _lastStudyDateKey = '';
+
+  final Set<String> _solvedCorrectIds = {};
+  final Set<String> _mistakeIds = {};
+  final Set<String> _favoriteIds = {};
+  final Set<String> _reportedQuestionIds = {};
+  final List<ExamResult> _examHistory = [];
+
+  bool get isInitialized => _initialized;
+  bool get hasCompletedOnboarding => _hasCompletedOnboarding;
+  SrcType get selectedSrcType => _selectedSrcType;
+  DateTime get examDate => _examDate;
+  bool get isPro => _isPro;
+  bool get isReviewerProSession => _proPackageId == reviewerAccessPackageId;
+  String? get proPackageId => _proPackageId;
+  String get abPaywallVariant => _abPaywallVariant;
+  bool get isDarkMode => _isDarkMode;
+  double get fontScale => _fontScale;
+  int get studyStreakDays => _studyStreakDays;
+
+  Set<String> get solvedCorrectIds => Set.unmodifiable(_solvedCorrectIds);
+  Set<String> get mistakeIds => Set.unmodifiable(_mistakeIds);
+  Set<String> get favoriteIds => Set.unmodifiable(_favoriteIds);
+  Set<String> get reportedQuestionIds => Set.unmodifiable(_reportedQuestionIds);
+  List<ExamResult> get examHistory => List.unmodifiable(_examHistory);
+
+  int get daysUntilExam {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final target = DateTime(_examDate.year, _examDate.month, _examDate.day);
+    final diff = target.difference(today).inDays;
+    return diff < 0 ? 0 : diff;
+  }
+
+  int get remainingFreeExamsToday {
+    _syncDailyCounterIfNeeded();
+    if (_isPro) return 999;
+    final totalAllowed = freeDailyExamLimit + _extraUnlockedExams;
+    return max(0, totalAllowed - _dailyExamsUsed);
+  }
+
+  bool get canStartOfficialExam => _isPro || remainingFreeExamsToday > 0;
+
+  List<Question> get activeQuestions =>
+      repository.questionsFor(_selectedSrcType);
+
+  List<Question> get activeMistakeQuestions => activeQuestions
+      .where((q) => _mistakeIds.contains(q.id))
+      .toList();
+
+  List<Question> get activeFavoriteQuestions => activeQuestions
+      .where((q) => _favoriteIds.contains(q.id))
+      .toList();
+
+  /// Readiness score (0-100%) combining question-bank mastery and recent exam accuracy.
+  int get readinessPercent {
+    final totalPool = activeQuestions.length;
+    if (totalPool == 0) return 0;
+
+    final masteredCount = activeQuestions
+        .where(
+          (q) =>
+              _solvedCorrectIds.contains(q.id) && !_mistakeIds.contains(q.id),
+        )
+        .length;
+    final coverageScore =
+        (masteredCount / min(totalPool, 100)).clamp(0.0, 1.0);
+
+    final relevantExams = _examHistory
+        .where((e) => e.srcTypeKey == _selectedSrcType.key)
+        .take(5)
+        .toList();
+    if (relevantExams.isEmpty) {
+      return (coverageScore * 100).round().clamp(0, 100);
+    }
+
+    final avgExam = relevantExams.map((e) => e.score).reduce((a, b) => a + b) /
+        relevantExams.length;
+    final blended = (coverageScore * 45) + ((avgExam / 100.0) * 55);
+    return blended.round().clamp(0, 100);
+  }
+
+  Future<void> initialize() async {
+    await repository.loadAll();
+    _prefs = await SharedPreferences.getInstance();
+
+    _hasCompletedOnboarding = _prefs!.getBool(_kOnboardingDone) ?? false;
+    _selectedSrcType =
+        SrcType.fromKey(_prefs!.getString(_kSelectedSrc) ?? SrcType.src4.key);
+
+    final savedDate = _prefs!.getString(_kExamDateIso);
+    if (savedDate != null) {
+      _examDate = DateTime.tryParse(savedDate) ??
+          DateTime.now().add(const Duration(days: 14));
+    }
+
+    _isPro = _prefs!.getBool(_kIsPro) ?? false;
+    _proPackageId = _prefs!.getString(_kProPackageId);
+    _isDarkMode = _prefs!.getBool(_kDarkMode) ?? false;
+    _fontScale = (_prefs!.getDouble(_kFontScale) ?? 1.0).clamp(0.9, 1.3);
+    _studyStreakDays = _prefs!.getInt(_kStreakCount) ?? 1;
+    _lastStudyDateKey = _prefs!.getString(_kLastStudyDate) ?? _todayKey();
+
+    _dailyDateKey = _prefs!.getString(_kDailyDate) ?? _todayKey();
+    _dailyExamsUsed = _prefs!.getInt(_kDailyUsed) ?? 0;
+    _extraUnlockedExams = _prefs!.getInt(_kExtraUnlocks) ?? 0;
+    _syncDailyCounterIfNeeded();
+
+    final savedVariant = _prefs!.getString(_kAbVariant);
+    if (savedVariant == 'A' || savedVariant == 'B') {
+      _abPaywallVariant = savedVariant!;
+    } else {
+      _abPaywallVariant = Random().nextBool() ? 'A' : 'B';
+      await _prefs!.setString(_kAbVariant, _abPaywallVariant);
+    }
+
+    _solvedCorrectIds.addAll(_prefs!.getStringList(_kSolvedIds) ?? const []);
+    _mistakeIds.addAll(_prefs!.getStringList(_kMistakeIds) ?? const []);
+    _favoriteIds.addAll(_prefs!.getStringList(_kFavoriteIds) ?? const []);
+    _reportedQuestionIds
+        .addAll(_prefs!.getStringList(_kReportedIds) ?? const []);
+
+    final historyRaw = _prefs!.getStringList(_kExamHistory) ?? const [];
+    _examHistory
+      ..clear()
+      ..addAll(
+        historyRaw.map(
+          (item) => ExamResult.fromJson(
+            jsonDecode(item) as Map<String, dynamic>,
+          ),
+        ),
+      );
+
+    final logRaw = _prefs!.getStringList(_kEventLogs) ?? const [];
+    analytics.hydrateLogs(
+      logRaw
+          .map(
+            (item) => RoasEventLog.fromJson(
+              jsonDecode(item) as Map<String, dynamic>,
+            ),
+          )
+          .toList(),
+    );
+
+    await subscriptions.initialize(
+      onEntitlementGranted: _handleEntitlementGranted,
+      onEntitlementRevoked: _handleEntitlementRevoked,
+      currentlyHasPro: _isPro,
+      preserveReviewerSession: isReviewerProSession,
+    );
+    await ads.initialize();
+
+    await analytics.setUserProperties(
+      srcType: _selectedSrcType,
+      isPro: _isPro,
+      abVariant: _abPaywallVariant,
+    );
+
+    _initialized = true;
+    notifyListeners();
+  }
+
+  Future<void> _handleEntitlementGranted(
+    String productId,
+    String? transactionId,
+  ) async {
+    _isPro = true;
+    _proPackageId = productId;
+    await _prefs?.setBool(_kIsPro, true);
+    await _prefs?.setString(_kProPackageId, productId);
+    await analytics.setUserProperties(
+      srcType: _selectedSrcType,
+      isPro: true,
+      abVariant: _abPaywallVariant,
+    );
+    await _persistLogs();
+    notifyListeners();
+  }
+
+  Future<void> _handleEntitlementRevoked() async {
+    if (!_isPro) return;
+    _isPro = false;
+    _proPackageId = null;
+    await _prefs?.setBool(_kIsPro, false);
+    await _prefs?.remove(_kProPackageId);
+    await analytics.setUserProperties(
+      srcType: _selectedSrcType,
+      isPro: false,
+      abVariant: _abPaywallVariant,
+    );
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    subscriptions.dispose();
+    ads.dispose();
+    super.dispose();
+  }
+
+  String _dateKey(DateTime dt) =>
+      '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
+
+  String _todayKey() => _dateKey(DateTime.now());
+
+  void _syncDailyCounterIfNeeded() {
+    final today = _todayKey();
+    if (_dailyDateKey != today) {
+      _dailyDateKey = today;
+      _dailyExamsUsed = 0;
+      _extraUnlockedExams = 0;
+      _prefs?.setString(_kDailyDate, today);
+      _prefs?.setInt(_kDailyUsed, 0);
+      _prefs?.setInt(_kExtraUnlocks, 0);
+    }
+  }
+
+  Future<void> _bumpStudyStreak() async {
+    final today = _todayKey();
+    if (_lastStudyDateKey == today) return;
+    final yesterday = _dateKey(DateTime.now().subtract(const Duration(days: 1)));
+    if (_lastStudyDateKey == yesterday) {
+      _studyStreakDays += 1;
+    } else {
+      _studyStreakDays = 1;
+    }
+    _lastStudyDateKey = today;
+    await _prefs?.setInt(_kStreakCount, _studyStreakDays);
+    await _prefs?.setString(_kLastStudyDate, today);
+  }
+
+  Future<void> _persistLogs() async {
+    final encoded = analytics.recentLogs.reversed
+        .map((e) => jsonEncode(e.toJson()))
+        .toList();
+    await _prefs?.setStringList(_kEventLogs, encoded);
+  }
+
+  Future<void> toggleDarkMode() async {
+    _isDarkMode = !_isDarkMode;
+    await _prefs?.setBool(_kDarkMode, _isDarkMode);
+    notifyListeners();
+  }
+
+  Future<void> adjustFontScale(double delta) async {
+    _fontScale = (_fontScale + delta).clamp(0.9, 1.3);
+    await _prefs?.setDouble(_kFontScale, _fontScale);
+    notifyListeners();
+  }
+
+  Future<void> selectSrcType(SrcType type) async {
+    _selectedSrcType = type;
+    await _prefs?.setString(_kSelectedSrc, type.key);
+    await analytics.setUserProperties(
+      srcType: _selectedSrcType,
+      isPro: _isPro,
+      abVariant: _abPaywallVariant,
+    );
+    notifyListeners();
+  }
+
+  Future<void> setExamDate(DateTime date) async {
+    _examDate = date;
+    await _prefs?.setString(_kExamDateIso, date.toIso8601String());
+    notifyListeners();
+  }
+
+  Future<void> completeOnboarding({
+    required SrcType srcType,
+    required DateTime examDate,
+    required int diagnosticCorrect,
+  }) async {
+    _selectedSrcType = srcType;
+    _examDate = examDate;
+    _hasCompletedOnboarding = true;
+
+    await _prefs?.setString(_kSelectedSrc, srcType.key);
+    await _prefs?.setString(_kExamDateIso, examDate.toIso8601String());
+    await _prefs?.setBool(_kOnboardingDone, true);
+
+    analytics.logEvent('onboarding_complete', {
+      'src_type': srcType.key,
+      'days_to_exam': daysUntilExam,
+      'diagnostic_correct': diagnosticCorrect,
+      'ab_variant': _abPaywallVariant,
+    });
+    await _persistLogs();
+    notifyListeners();
+  }
+
+  Future<void> recordExamStarted(ExamMode mode) async {
+    if (mode == ExamMode.officialSimulation && !_isPro) {
+      _syncDailyCounterIfNeeded();
+      _dailyExamsUsed += 1;
+      await _prefs?.setInt(_kDailyUsed, _dailyExamsUsed);
+    }
+    analytics.logEvent('exam_started', {
+      'src_type': _selectedSrcType.key,
+      'mode': mode.name,
+      'is_pro': _isPro,
+    });
+    await _persistLogs();
+    notifyListeners();
+  }
+
+  Future<ExamResult> recordExamCompleted({
+    required ExamMode mode,
+    required List<Question> questions,
+    required Map<String, int> answers,
+    required int durationSeconds,
+  }) async {
+    int correct = 0;
+    final wrongIds = <String>[];
+
+    for (final q in questions) {
+      final chosen = answers[q.id];
+      if (chosen == q.correctIndex) {
+        correct += 1;
+        _solvedCorrectIds.add(q.id);
+        _mistakeIds.remove(q.id);
+      } else {
+        wrongIds.add(q.id);
+        _mistakeIds.add(q.id);
+      }
+    }
+
+    await _bumpStudyStreak();
+
+    final result = ExamResult(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      srcTypeKey: _selectedSrcType.key,
+      mode: mode.name,
+      timestampIso: DateTime.now().toIso8601String(),
+      totalQuestions: questions.length,
+      correctCount: correct,
+      durationSeconds: durationSeconds,
+      wrongQuestionIds: wrongIds,
+    );
+
+    _examHistory.insert(0, result);
+    if (_examHistory.length > 30) {
+      _examHistory.removeLast();
+    }
+
+    await _prefs?.setStringList(_kSolvedIds, _solvedCorrectIds.toList());
+    await _prefs?.setStringList(_kMistakeIds, _mistakeIds.toList());
+    await _prefs?.setStringList(
+      _kExamHistory,
+      _examHistory.map((e) => jsonEncode(e.toJson())).toList(),
+    );
+
+    analytics.logEvent('exam_completed', {
+      'src_type': _selectedSrcType.key,
+      'mode': mode.name,
+      'score': double.parse(result.score.toStringAsFixed(1)),
+      'passed': result.passed,
+      'correct_count': correct,
+      'total_questions': questions.length,
+    });
+    await _persistLogs();
+    notifyListeners();
+    return result;
+  }
+
+  Future<void> toggleFavorite(String questionId) async {
+    if (_favoriteIds.contains(questionId)) {
+      _favoriteIds.remove(questionId);
+    } else {
+      _favoriteIds.add(questionId);
+    }
+    await _prefs?.setStringList(_kFavoriteIds, _favoriteIds.toList());
+    notifyListeners();
+  }
+
+  Future<void> reportQuestion(String questionId, String reason) async {
+    _reportedQuestionIds.add(questionId);
+    await _prefs?.setStringList(_kReportedIds, _reportedQuestionIds.toList());
+    analytics.logEvent('question_reported', {
+      'question_id': questionId,
+      'reason': reason,
+      'src_type': _selectedSrcType.key,
+    });
+    await _persistLogs();
+    notifyListeners();
+  }
+
+  Future<void> logPaywallViewed(String triggerScreen) async {
+    analytics.logEvent('paywall_viewed', {
+      'trigger_screen': triggerScreen,
+      'src_type': _selectedSrcType.key,
+      'ab_variant': _abPaywallVariant,
+    });
+    await _persistLogs();
+    notifyListeners();
+  }
+
+  Future<PurchaseOutcome> purchasePro({
+    required PaywallPackage package,
+    required String triggerScreen,
+  }) async {
+    final outcome = await subscriptions.purchase(
+      package: package,
+      triggerScreen: triggerScreen,
+      abVariant: _abPaywallVariant,
+    );
+    await _persistLogs();
+    notifyListeners();
+    return outcome;
+  }
+
+  Future<PurchaseOutcome> restorePurchases() async {
+    final outcome = await subscriptions.restorePurchases();
+    await _persistLogs();
+    notifyListeners();
+    return outcome;
+  }
+
+  Future<bool> unlockExtraExamViaRewardedAd() async {
+    final watched =
+        await ads.showRewardedVideo(placement: 'unlock_extra_official_exam');
+    if (watched) {
+      _syncDailyCounterIfNeeded();
+      _extraUnlockedExams += 1;
+      await _prefs?.setInt(_kExtraUnlocks, _extraUnlockedExams);
+      await _persistLogs();
+      notifyListeners();
+    }
+    return watched;
+  }
+
+  Future<bool> unlockFeatureViaRewardedAd(String placement) async {
+    final watched = await ads.showRewardedVideo(placement: placement);
+    await _persistLogs();
+    notifyListeners();
+    return watched;
+  }
+
+  Future<void> triggerPostExamInterstitial() async {
+    await ads.showPostExamInterstitial(
+      isPro: _isPro,
+      placement: 'post_exam_result',
+    );
+    await _persistLogs();
+    notifyListeners();
+  }
+
+  /// Unlocks PRO features for Google Play Store reviewers using the private
+  /// code provided exclusively in Play Console -> Sign-in credentials.
+  /// Intentionally emits ZERO `in_app_purchase` revenue events so tROAS stays clean.
+  Future<bool> activateReviewerPro(String inputCode) async {
+    final normalized = inputCode.trim().toUpperCase();
+    if (normalized.isEmpty ||
+        normalized != _reviewerAccessCode.trim().toUpperCase()) {
+      return false;
+    }
+    _isPro = true;
+    _proPackageId = reviewerAccessPackageId;
+    await _prefs?.setBool(_kIsPro, true);
+    await _prefs?.setString(_kProPackageId, reviewerAccessPackageId);
+    notifyListeners();
+    return true;
+  }
+
+  /// Exits a Google Play reviewer PRO session back to standard free mode.
+  Future<void> deactivateReviewerPro() async {
+    if (!isReviewerProSession) return;
+    _isPro = false;
+    _proPackageId = null;
+    await _prefs?.setBool(_kIsPro, false);
+    await _prefs?.remove(_kProPackageId);
+    notifyListeners();
+  }
+
+  Future<void> setDebugPro(bool value) async {
+    if (!isDebugOverridesEnabled) return;
+    _isPro = value;
+    await _prefs?.setBool(_kIsPro, value);
+    notifyListeners();
+  }
+
+  Future<void> toggleDebugAbVariant() async {
+    if (!isDebugOverridesEnabled) return;
+    _abPaywallVariant = _abPaywallVariant == 'A' ? 'B' : 'A';
+    await _prefs?.setString(_kAbVariant, _abPaywallVariant);
+    notifyListeners();
+  }
+}
