@@ -191,7 +191,10 @@ class _PaywallSheetState extends State<PaywallSheet> {
                           onPressed: _processing
                               ? null
                               : () => Navigator.of(context).pop(false),
-                          icon: const Icon(Icons.close_rounded),
+                          icon: const Icon(
+                            Icons.close_rounded,
+                            color: AppTheme.ink,
+                          ),
                           tooltip: 'Kapat',
                         ),
                       ],
@@ -417,6 +420,9 @@ class _PaywallSheetState extends State<PaywallSheet> {
                     const SizedBox(height: 8),
                     TextButton.icon(
                       onPressed: _processing ? null : _handleRestore,
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppTheme.navy,
+                      ),
                       icon: const Icon(Icons.restore_rounded, size: 17),
                       label: const Text(
                         'Önceki Satın Almaları Geri Yükle',

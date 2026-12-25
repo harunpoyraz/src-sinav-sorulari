@@ -35,17 +35,22 @@ class _MainShellState extends State<MainShell> {
 
   Future<void> _maybeShowPostOnboardingPaywall() async {
     if (!mounted) return;
-    if (!widget.controller.consumePendingOnboardingPaywall()) return;
-    await Future<void>.delayed(const Duration(milliseconds: 450));
-    if (!mounted || widget.controller.isPro) return;
-    final src = widget.controller.selectedSrcType.code;
-    final days = widget.controller.daysUntilExam;
-    await PaywallSheet.show(
-      context,
-      controller: widget.controller,
-      triggerScreen: 'onboarding_auto_paywall',
-      headline: '$src Sınavına $days Gün Kaldı — İlk Seferde Geç!',
-    );
+    if (widget.controller.consumePendingOnboardingPaywall()) {
+      await Future<void>.delayed(const Duration(milliseconds: 450));
+      if (!mounted) return;
+      if (!widget.controller.isPro) {
+        final src = widget.controller.selectedSrcType.code;
+        final days = widget.controller.daysUntilExam;
+        await PaywallSheet.show(
+          context,
+          controller: widget.controller,
+          triggerScreen: 'onboarding_auto_paywall',
+          headline: '$src Sınavına $days Gün Kaldı — İlk Seferde Geç!',
+        );
+      }
+    }
+    if (!mounted) return;
+    await widget.controller.requestAndSyncRemindersIfPending();
   }
 
   @override

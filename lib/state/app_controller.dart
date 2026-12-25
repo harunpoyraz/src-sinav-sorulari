@@ -82,6 +82,7 @@ class AppController extends ChangeNotifier {
   bool _initialized = false;
   bool _hasCompletedOnboarding = false;
   bool _pendingOnboardingPaywall = false;
+  bool _pendingReminderPermissionPrompt = false;
   bool _dailyRemindersEnabled = true;
   DateTime? _lastInAppReviewAt;
   int _inAppReviewCount = 0;
@@ -460,6 +461,20 @@ class AppController extends ChangeNotifier {
     return !isPro;
   }
 
+  /// Requests Android 13+ notification permission & schedules the 7-day countdown
+  /// reminders cleanly AFTER any post-onboarding Paywall finishes (no dialog overlap).
+  Future<void> requestAndSyncRemindersIfPending() async {
+    if (!_pendingReminderPermissionPrompt) return;
+    _pendingReminderPermissionPrompt = false;
+    if (!_dailyRemindersEnabled) return;
+    await reminderService.syncReminders(
+      enabled: true,
+      srcType: _selectedSrcType,
+      examDate: _examDate,
+      requestPermissionIfNeeded: true,
+    );
+  }
+
   /// Eligible to trigger native Google Play In-App Review right after a passing
   /// exam score (≥60) — capped at 2 total requests and at least 60 days apart.
   bool shouldRequestInAppReview(ExamResult result) {
@@ -626,21 +641,11 @@ class AppController extends ChangeNotifier {
     _examDate = examDate;
     _hasCompletedOnboarding = true;
     _pendingOnboardingPaywall = requestPostOnboardingPaywall && !isPro;
+    _pendingReminderPermissionPrompt = _dailyRemindersEnabled;
 
     await _prefs?.setString(_kSelectedSrc, srcType.key);
     await _prefs?.setString(_kExamDateIso, examDate.toIso8601String());
     await _prefs?.setBool(_kOnboardingDone, true);
-
-    if (_dailyRemindersEnabled) {
-      unawaited(
-        reminderService.syncReminders(
-          enabled: true,
-          srcType: _selectedSrcType,
-          examDate: _examDate,
-          requestPermissionIfNeeded: true,
-        ),
-      );
-    }
 
     analytics.logEvent('onboarding_complete', {
       'src_type': srcType.key,

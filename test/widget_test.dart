@@ -690,12 +690,16 @@ void main() {
     expect(ads.shouldUseCollapsibleBanner(), isTrue);
     expect(ads.shouldUseCollapsibleBanner(), isFalse);
 
-    // Active exam strictly blocks App Open Ad on warm resume
+    // Active exam strictly blocks App Open Ad AND hides main shell banner
+    // (prevents AdMob obscured-ad background refresh policy violations)
+    expect(ads.canShowMainBanner, isTrue);
     ads.setInActiveExam(true);
+    expect(ads.canShowMainBanner, isFalse);
     ads.onAppBackgrounded();
     final shownDuringExam = await ads.onAppResumed(isPro: false);
     expect(shownDuringExam, isFalse);
     ads.setInActiveExam(false);
+    expect(ads.canShowMainBanner, isTrue);
 
     // No-fill review safety: without a loaded RewardedAd, rewarded CTAs stay hidden
     expect(ads.isRewardedAdReady, isFalse);

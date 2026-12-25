@@ -383,6 +383,7 @@ class AdMonetizationService {
   final String _rewardedUnitId;
   final Future<bool> Function(String placement)? _debugRewardedOverride;
   VoidCallback? _onTaichiStateChanged;
+  VoidCallback? _onAvailabilityChanged;
 
   late final PlatformAdMobDriver _driver;
 
@@ -415,7 +416,10 @@ class AdMonetizationService {
   }
 
   bool get canShowMainBanner =>
-      adsEnabled && _config.homeBannerMode > 0 && _bannerUnitId.isNotEmpty;
+      adsEnabled &&
+      !_isInActiveExam &&
+      _config.homeBannerMode > 0 &&
+      _bannerUnitId.isNotEmpty;
 
   bool canShowNativePlacement(String placement) {
     if (!adsEnabled) return false;
@@ -466,11 +470,19 @@ class AdMonetizationService {
   }
 
   void attachAvailabilityListener(VoidCallback listener) {
+    _onAvailabilityChanged = listener;
     _driver.onAvailabilityChanged = listener;
   }
 
   void setInActiveExam(bool inExam) {
+    if (_isInActiveExam == inExam) return;
     _isInActiveExam = inExam;
+    // Defer notification to a microtask so calling from initState/dispose never
+    // triggers "setState/markNeedsBuild called during build".
+    final cb = _onAvailabilityChanged;
+    if (cb != null) {
+      Future<void>.microtask(cb);
+    }
   }
 
   Future<void> initialize() async {
