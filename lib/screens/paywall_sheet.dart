@@ -432,8 +432,8 @@ class _PaywallSheetState extends State<PaywallSheet> {
                                   .isSimulatorFallbackEnabled &&
                               !widget.controller.subscriptions
                                   .isLiveStoreAvailable
-                          ? 'Debug test modu: Release sürümde yalnızca Google Play Faturalandırma aktiftir. Resmi MEB uygulaması değildir.'
-                          : 'Ödemeler Google Play Faturalandırma güvencesiyle işlenir. Bu uygulama resmi MEB uygulaması değildir.',
+                          ? 'Debug test modu: Release sürümde yalnızca Google Play Faturalandırma aktiftir. Haftalık abonelik otomatik yenilenir; Google Play\'den dilediğin zaman iptal edebilirsin. Resmi MEB uygulaması değildir.'
+                          : 'Ödemeler Google Play Faturalandırma güvencesiyle işlenir. Haftalık abonelik dönem sonunda otomatik yenilenir; Google Play\'den dilediğin zaman iptal edebilirsin. Resmi MEB uygulaması değildir.',
                       textAlign: TextAlign.center,
                       style:
                           const TextStyle(fontSize: 11, color: AppTheme.muted),

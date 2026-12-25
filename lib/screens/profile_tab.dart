@@ -226,6 +226,32 @@ class ProfileTab extends StatelessWidget {
                 onTap: () => _pickExamDate(context),
               ),
               const Divider(height: 1),
+              SwitchListTile(
+                secondary: Icon(
+                  controller.dailyRemindersEnabled
+                      ? Icons.notifications_active_rounded
+                      : Icons.notifications_off_outlined,
+                  color: controller.dailyRemindersEnabled
+                      ? AppTheme.emerald
+                      : AppTheme.textSecondary(context),
+                ),
+                title: Text(
+                  'Günlük Sınav Hatırlatıcısı (20:00)',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: AppTheme.textPrimary(context),
+                  ),
+                ),
+                subtitle: Text(
+                  controller.dailyRemindersEnabled
+                      ? '${controller.selectedSrcType.code} geri sayım & 5 dk test hatırlatması aktif'
+                      : 'Kapalı — sınav tarihine geri sayım bildirimi al',
+                  style: TextStyle(color: AppTheme.textSecondary(context)),
+                ),
+                value: controller.dailyRemindersEnabled,
+                onChanged: (v) => controller.setDailyRemindersEnabled(v),
+              ),
+              const Divider(height: 1),
               ListTile(
                 leading: const Icon(Icons.restore_rounded,
                     color: AppTheme.emerald),
@@ -517,8 +543,10 @@ class ProfileTab extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Taichi tROAS: \$${controller.analytics.taichiAccumulatedRevenueUsd.toStringAsFixed(4)} / '
-                        '\$${controller.remoteConfig.taichiRevenueThresholdUsd.toStringAsFixed(2)} · '
+                        'Taichi tROAS: ${controller.analytics.taichiAccumulatedRevenueNative.toStringAsFixed(4)} '
+                        '${controller.analytics.taichiCurrencyCode} '
+                        '(~\$${controller.analytics.taichiAccumulatedRevenueUsd.toStringAsFixed(4)} / '
+                        '\$${controller.remoteConfig.taichiRevenueThresholdUsd.toStringAsFixed(2)}) · '
                         '${controller.analytics.taichiAdImpressionCount}/${controller.remoteConfig.taichiAdCountThreshold} reklam',
                         style: TextStyle(
                           fontSize: 11.5,

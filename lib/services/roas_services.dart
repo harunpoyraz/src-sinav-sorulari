@@ -16,18 +16,52 @@ import 'remote_monetization_config.dart';
 /// Automatically dispatches:
 /// - Custom funnel events (`onboarding_complete`, `exam_started`, `exam_completed`, `paywall_viewed`)
 /// - Canonical GA4 `purchase` event (`logPurchase`) for Google Ads tROAS bidding
-/// - `ad_impression` + placement-specific `ad_impr_<placement>` events (ILRD revenue)
+/// - Placement-specific `ad_impr_<placement>` events (ILRD revenue) — note that
+///   canonical GA4 `ad_impression` is auto-collected by the linked AdMob SDK, so
+///   manual Dart logging keeps `ad_impression` local-only to prevent 2x counting
 /// - **Taichi Cumulative Ad-Revenue Milestones** (`troas_ad_rev_milestone` &
-///   `troas_ad_count_milestone`) for Google Ads tROAS for Ad Revenue optimization
+///   `troas_ad_count_milestone`) with multi-currency support (`TRY`, `USD`, `EUR`,
+///   `GBP`, etc.) for Google Ads tROAS for Ad Revenue optimization
 /// - User properties (`src_type`, `is_pro`, `ab_paywall_variant`) for GA4 cohort breakdown
 class RoasAnalyticsService {
+  /// Approximate FX rates to USD used ONLY to evaluate when a multi-currency
+  /// Taichi bucket crosses `taichiRevenueThresholdUsd` (default $0.05 USD).
+  /// `troas_ad_rev_milestone` always reports the exact native `value` and
+  /// `currency` emitted by AdMob `onPaidEvent`.
+  static const Map<String, double> _approxToUsdRates = {
+    'USD': 1.0,
+    'EUR': 1.08,
+    'GBP': 1.27,
+    'CAD': 0.73,
+    'AUD': 0.65,
+    'CHF': 1.13,
+    'TRY': 0.026,
+    'AZN': 0.59,
+  };
+
+  /// AdMob <-> Firebase automatically collects GA4's `ad_impression` event with
+  /// exact ILRD revenue. Never manually dispatch `ad_impression` from Dart to
+  /// Firebase Analytics or ad revenue will be double-counted (2x) in tROAS.
+  static bool shouldDispatchEventToFirebase(String eventName) =>
+      eventName != 'ad_impression';
+
+  static double estimateUsdValue(double value, String currencyCode) {
+    if (value <= 0) return 0.0;
+    final rate = _approxToUsdRates[currencyCode.toUpperCase()] ?? 1.0;
+    return value * rate;
+  }
+
   final List<RoasEventLog> _logs = [];
 
   double _taichiAccumulatedRevenueUsd = 0.0;
+  double _taichiAccumulatedRevenueNative = 0.0;
+  String _taichiCurrencyCode = 'USD';
   int _taichiAdImpressionCount = 0;
 
   List<RoasEventLog> get recentLogs => List.unmodifiable(_logs.reversed);
   double get taichiAccumulatedRevenueUsd => _taichiAccumulatedRevenueUsd;
+  double get taichiAccumulatedRevenueNative => _taichiAccumulatedRevenueNative;
+  String get taichiCurrencyCode => _taichiCurrencyCode;
   int get taichiAdImpressionCount => _taichiAdImpressionCount;
 
   void hydrateLogs(List<RoasEventLog> persisted) {
@@ -39,13 +73,23 @@ class RoasAnalyticsService {
   void hydrateTaichiState({
     required double accumulatedRevenueUsd,
     required int totalAdCount,
+    double? accumulatedRevenueNative,
+    String? currencyCode,
   }) {
     _taichiAccumulatedRevenueUsd =
         accumulatedRevenueUsd < 0 ? 0.0 : accumulatedRevenueUsd;
+    final nativeVal = accumulatedRevenueNative ?? _taichiAccumulatedRevenueUsd;
+    _taichiAccumulatedRevenueNative = nativeVal < 0 ? 0.0 : nativeVal;
+    final code = (currencyCode ?? 'USD').trim().toUpperCase();
+    _taichiCurrencyCode = code.isEmpty ? 'USD' : code;
     _taichiAdImpressionCount = totalAdCount < 0 ? 0 : totalAdCount;
   }
 
-  RoasEventLog logEvent(String name, Map<String, Object> params) {
+  RoasEventLog logEvent(
+    String name,
+    Map<String, Object> params, {
+    bool dispatchToFirebase = true,
+  }) {
     final entry = RoasEventLog(
       name: name,
       timestampIso: DateTime.now().toIso8601String(),
@@ -55,11 +99,16 @@ class RoasAnalyticsService {
     if (_logs.length > 100) {
       _logs.removeAt(0);
     }
-    unawaited(_dispatchToFirebase(entry));
+    if (dispatchToFirebase && shouldDispatchEventToFirebase(name)) {
+      unawaited(_dispatchToFirebase(entry));
+    } else if (kDebugMode) {
+      debugPrint('[ROAS_LOCAL_ONLY] ${entry.name} => ${entry.params}');
+    }
     return entry;
   }
 
-  /// Records a genuine ILRD ad impression and updates Taichi cumulative tROAS buckets.
+  /// Records a genuine ILRD ad impression and updates Taichi cumulative tROAS buckets
+  /// in the account's native currency (`TRY`, `USD`, `EUR`, `GBP`, etc.).
   /// Returns true if a milestone threshold was crossed.
   bool recordTaichiAdRevenue({
     required String adFormat,
@@ -68,50 +117,76 @@ class RoasAnalyticsService {
     required String currencyCode,
     required RemoteMonetizationConfig config,
   }) {
+    final normalizedCurrency = currencyCode.trim().isEmpty
+        ? 'USD'
+        : currencyCode.trim().toUpperCase();
     final cleanValue = double.parse(value.toStringAsFixed(6));
-    logEvent('ad_impression', {
-      'ad_platform': 'AdMob',
-      'ad_format': adFormat,
-      'placement': placement,
-      'value': cleanValue,
-      'currency': currencyCode,
-    });
+
+    // Kept in local debug log only — AdMob <-> Firebase native SDK auto-logs
+    // canonical `ad_impression` so we never double-count ad revenue in GA4/tROAS.
+    logEvent(
+      'ad_impression',
+      {
+        'ad_platform': 'AdMob',
+        'ad_format': adFormat,
+        'placement': placement,
+        'value': cleanValue,
+        'currency': normalizedCurrency,
+      },
+      dispatchToFirebase: false,
+    );
 
     final sanitizedPlacement = placement.replaceAll(RegExp(r'[^a-zA-Z0-9_]'), '_');
     logEvent('ad_impr_$sanitizedPlacement', {
       'ad_format': adFormat,
       'value': cleanValue,
-      'currency': currencyCode,
+      'currency': normalizedCurrency,
     });
 
     _taichiAdImpressionCount += 1;
     var milestoneTriggered = false;
+
+    if (value > 0) {
+      if (_taichiAccumulatedRevenueNative > 0 &&
+          _taichiCurrencyCode != normalizedCurrency) {
+        // Avoid mixing two different currencies inside the same native bucket.
+        _taichiAccumulatedRevenueNative = 0.0;
+        _taichiAccumulatedRevenueUsd = 0.0;
+      }
+      _taichiCurrencyCode = normalizedCurrency;
+      _taichiAccumulatedRevenueNative += value;
+      _taichiAccumulatedRevenueUsd +=
+          estimateUsdValue(value, normalizedCurrency);
+    }
 
     if (config.taichiAdCountThreshold > 0 &&
         _taichiAdImpressionCount == config.taichiAdCountThreshold) {
       milestoneTriggered = true;
       logEvent('troas_ad_count_milestone', {
         'ad_count': _taichiAdImpressionCount,
-        'currency': currencyCode,
-        'value': double.parse(_taichiAccumulatedRevenueUsd.toStringAsFixed(6)),
+        'currency': normalizedCurrency,
+        'value': double.parse(
+          _taichiAccumulatedRevenueNative.toStringAsFixed(6),
+        ),
       });
     }
 
-    // Approximate USD bucket when currency is USD (default AdMob ILRD currency)
-    if (currencyCode.toUpperCase() == 'USD' && value > 0) {
-      _taichiAccumulatedRevenueUsd += value;
-      final threshold = config.taichiRevenueThresholdUsd;
-      if (threshold > 0 && _taichiAccumulatedRevenueUsd >= threshold) {
-        final reported = _taichiAccumulatedRevenueUsd;
-        _taichiAccumulatedRevenueUsd = 0.0;
-        milestoneTriggered = true;
-        logEvent('troas_ad_rev_milestone', {
-          'value': double.parse(reported.toStringAsFixed(6)),
-          'currency': 'USD',
-          'ad_count': _taichiAdImpressionCount,
-          'threshold': threshold,
-        });
-      }
+    final threshold = config.taichiRevenueThresholdUsd;
+    if (value > 0 &&
+        threshold > 0 &&
+        _taichiAccumulatedRevenueUsd >= threshold) {
+      final reportedNative = _taichiAccumulatedRevenueNative;
+      final reportedUsdEst = _taichiAccumulatedRevenueUsd;
+      _taichiAccumulatedRevenueNative = 0.0;
+      _taichiAccumulatedRevenueUsd = 0.0;
+      milestoneTriggered = true;
+      logEvent('troas_ad_rev_milestone', {
+        'value': double.parse(reportedNative.toStringAsFixed(6)),
+        'currency': normalizedCurrency,
+        'value_usd_est': double.parse(reportedUsdEst.toStringAsFixed(6)),
+        'ad_count': _taichiAdImpressionCount,
+        'threshold': threshold,
+      });
     }
 
     return milestoneTriggered;
@@ -151,6 +226,7 @@ class RoasAnalyticsService {
   }
 
   Future<void> _dispatchToFirebase(RoasEventLog entry) async {
+    if (!shouldDispatchEventToFirebase(entry.name)) return;
     if (kDebugMode) {
       debugPrint('[ROAS_EVENT] ${entry.name} => ${entry.params}');
     }

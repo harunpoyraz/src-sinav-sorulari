@@ -29,6 +29,7 @@ class RemoteMonetizationConfig {
     this.offerOnPaywallClose = true,
     this.offerOnPaywallCloseCooldownHours = 24,
     this.paywallShowComparisonMatrix = true,
+    this.paywallAfterOnboarding = true,
     this.paywallAfterFirstExam = true,
     this.taichiRevenueThresholdUsd = 0.05,
     this.taichiAdCountThreshold = 10,
@@ -53,6 +54,7 @@ class RemoteMonetizationConfig {
   static const kOfferOnPaywallClose = 'offer_on_paywall_close';
   static const kOfferOnPaywallCloseCooldownHours = 'offer_paywall_close_cooldown_h';
   static const kPaywallShowComparisonMatrix = 'paywall_show_comparison_matrix';
+  static const kPaywallAfterOnboarding = 'paywall_after_onboarding';
   static const kPaywallAfterFirstExam = 'paywall_after_first_exam';
   static const kTaichiRevenueThresholdUsd = 'taichi_revenue_threshold_usd';
   static const kTaichiAdCountThreshold = 'taichi_ad_count_threshold';
@@ -75,6 +77,7 @@ class RemoteMonetizationConfig {
   bool offerOnPaywallClose;
   int offerOnPaywallCloseCooldownHours;
   bool paywallShowComparisonMatrix;
+  bool paywallAfterOnboarding;
   bool paywallAfterFirstExam;
   double taichiRevenueThresholdUsd;
   int taichiAdCountThreshold;
@@ -101,6 +104,7 @@ class RemoteMonetizationConfig {
         kOfferOnPaywallClose: offerOnPaywallClose,
         kOfferOnPaywallCloseCooldownHours: offerOnPaywallCloseCooldownHours,
         kPaywallShowComparisonMatrix: paywallShowComparisonMatrix,
+        kPaywallAfterOnboarding: paywallAfterOnboarding,
         kPaywallAfterFirstExam: paywallAfterFirstExam,
         kTaichiRevenueThresholdUsd: taichiRevenueThresholdUsd,
         kTaichiAdCountThreshold: taichiAdCountThreshold,
@@ -150,6 +154,7 @@ class RemoteMonetizationConfig {
       offerOnPaywallCloseCooldownHours =
           rc.getInt(kOfferOnPaywallCloseCooldownHours).clamp(1, 168);
       paywallShowComparisonMatrix = rc.getBool(kPaywallShowComparisonMatrix);
+      paywallAfterOnboarding = rc.getBool(kPaywallAfterOnboarding);
       paywallAfterFirstExam = rc.getBool(kPaywallAfterFirstExam);
 
       final revThreshold = rc.getDouble(kTaichiRevenueThresholdUsd);

@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/question_repository.dart';
 import '../models/src_models.dart';
+import '../services/growth_services.dart';
 import '../services/remote_monetization_config.dart';
 import '../services/roas_services.dart';
 
@@ -17,8 +18,12 @@ class AppController extends ChangeNotifier {
     required this.ads,
     required this.subscriptions,
     RemoteMonetizationConfig? remoteConfig,
+    ReviewPromptService? reviewService,
+    StudyReminderService? reminderService,
     bool? allowDebugOverrides,
   })  : remoteConfig = remoteConfig ?? ads.config,
+        reviewService = reviewService ?? ReviewPromptService(),
+        reminderService = reminderService ?? StudyReminderService(),
         _allowDebugOverrides = allowDebugOverrides ?? kDebugMode;
 
   final QuestionRepository repository;
@@ -26,6 +31,8 @@ class AppController extends ChangeNotifier {
   final AdMonetizationService ads;
   final SubscriptionService subscriptions;
   final RemoteMonetizationConfig remoteConfig;
+  final ReviewPromptService reviewService;
+  final StudyReminderService reminderService;
   final bool _allowDebugOverrides;
 
   bool get isDebugOverridesEnabled => kDebugMode && _allowDebugOverrides;
@@ -64,11 +71,20 @@ class AppController extends ChangeNotifier {
   static const _kLastPaywallExitOfferMs = 'last_paywall_exit_offer_ms';
   static const _kFirstExamPaywallShown = 'first_exam_paywall_shown';
   static const _kTaichiRevUsd = 'taichi_accumulated_rev_usd';
+  static const _kTaichiRevNative = 'taichi_accumulated_rev_native';
+  static const _kTaichiCurrency = 'taichi_currency_code';
   static const _kTaichiAdCount = 'taichi_ad_count';
+  static const _kDailyRemindersEnabled = 'daily_reminders_enabled';
+  static const _kInAppReviewRequestedAtMs = 'in_app_review_requested_at_ms';
+  static const _kInAppReviewCount = 'in_app_review_count';
 
   SharedPreferences? _prefs;
   bool _initialized = false;
   bool _hasCompletedOnboarding = false;
+  bool _pendingOnboardingPaywall = false;
+  bool _dailyRemindersEnabled = true;
+  DateTime? _lastInAppReviewAt;
+  int _inAppReviewCount = 0;
   SrcType _selectedSrcType = SrcType.src4;
   DateTime _examDate = DateTime.now().add(const Duration(days: 14));
   bool _isPro = false;
@@ -237,6 +253,13 @@ class AppController extends ChangeNotifier {
     }
     _firstExamPaywallShown =
         _prefs!.getBool(_kFirstExamPaywallShown) ?? false;
+    _dailyRemindersEnabled =
+        _prefs!.getBool(_kDailyRemindersEnabled) ?? true;
+    final lastReviewMs = _prefs!.getInt(_kInAppReviewRequestedAtMs);
+    if (lastReviewMs != null && lastReviewMs > 0) {
+      _lastInAppReviewAt = DateTime.fromMillisecondsSinceEpoch(lastReviewMs);
+    }
+    _inAppReviewCount = _prefs!.getInt(_kInAppReviewCount) ?? 0;
 
     _isDarkMode = _prefs!.getBool(_kDarkMode) ?? false;
     _fontScale = (_prefs!.getDouble(_kFontScale) ?? 1.0).clamp(0.9, 1.3);
@@ -286,6 +309,8 @@ class AppController extends ChangeNotifier {
 
     analytics.hydrateTaichiState(
       accumulatedRevenueUsd: _prefs!.getDouble(_kTaichiRevUsd) ?? 0.0,
+      accumulatedRevenueNative: _prefs!.getDouble(_kTaichiRevNative),
+      currencyCode: _prefs!.getString(_kTaichiCurrency),
       totalAdCount: _prefs!.getInt(_kTaichiAdCount) ?? 0,
     );
     ads.attachTaichiChangeListener(_persistTaichiAndLogs);
@@ -307,12 +332,28 @@ class AppController extends ChangeNotifier {
       abVariant: _abPaywallVariant,
     );
 
+    if (_hasCompletedOnboarding && _dailyRemindersEnabled) {
+      unawaited(
+        reminderService.syncReminders(
+          enabled: true,
+          srcType: _selectedSrcType,
+          examDate: _examDate,
+          requestPermissionIfNeeded: false,
+        ),
+      );
+    }
+
     _initialized = true;
     notifyListeners();
   }
 
   void _persistTaichiAndLogs() {
     _prefs?.setDouble(_kTaichiRevUsd, analytics.taichiAccumulatedRevenueUsd);
+    _prefs?.setDouble(
+      _kTaichiRevNative,
+      analytics.taichiAccumulatedRevenueNative,
+    );
+    _prefs?.setString(_kTaichiCurrency, analytics.taichiCurrencyCode);
     _prefs?.setInt(_kTaichiAdCount, analytics.taichiAdImpressionCount);
     unawaited(_persistLogs());
   }
@@ -410,6 +451,65 @@ class AppController extends ChangeNotifier {
     );
   }
 
+  bool get dailyRemindersEnabled => _dailyRemindersEnabled;
+
+  /// Consumes the single-shot post-onboarding Paywall flag set when onboarding completes.
+  bool consumePendingOnboardingPaywall() {
+    if (!_pendingOnboardingPaywall) return false;
+    _pendingOnboardingPaywall = false;
+    return !isPro;
+  }
+
+  /// Eligible to trigger native Google Play In-App Review right after a passing
+  /// exam score (≥60) — capped at 2 total requests and at least 60 days apart.
+  bool shouldRequestInAppReview(ExamResult result) {
+    if (!result.passed) return false;
+    if (_inAppReviewCount >= 2) return false;
+    if (_lastInAppReviewAt != null &&
+        DateTime.now().difference(_lastInAppReviewAt!).inDays < 60) {
+      return false;
+    }
+    return true;
+  }
+
+  Future<bool> maybeRequestInAppReview(ExamResult result) async {
+    if (!shouldRequestInAppReview(result)) return false;
+    final shown = await reviewService.requestInAppReview();
+    if (!shown) return false;
+    _lastInAppReviewAt = DateTime.now();
+    _inAppReviewCount += 1;
+    await _prefs?.setInt(
+      _kInAppReviewRequestedAtMs,
+      _lastInAppReviewAt!.millisecondsSinceEpoch,
+    );
+    await _prefs?.setInt(_kInAppReviewCount, _inAppReviewCount);
+    analytics.logEvent('in_app_review_requested', {
+      'src_type': _selectedSrcType.key,
+      'exam_score': result.score,
+      'request_count': _inAppReviewCount,
+    });
+    await _persistLogs();
+    return true;
+  }
+
+  Future<void> setDailyRemindersEnabled(bool enabled) async {
+    _dailyRemindersEnabled = enabled;
+    await _prefs?.setBool(_kDailyRemindersEnabled, enabled);
+    await reminderService.syncReminders(
+      enabled: enabled,
+      srcType: _selectedSrcType,
+      examDate: _examDate,
+      requestPermissionIfNeeded: enabled,
+    );
+    analytics.logEvent('study_reminder_toggled', {
+      'enabled': enabled,
+      'src_type': _selectedSrcType.key,
+      'days_to_exam': daysUntilExam,
+    });
+    await _persistLogs();
+    notifyListeners();
+  }
+
   bool shouldTriggerPostFirstExamPaywall(ExamResult result) {
     if (isPro || _firstExamPaywallShown) return false;
     if (!remoteConfig.paywallAfterFirstExam) return false;
@@ -487,12 +587,32 @@ class AppController extends ChangeNotifier {
       isPro: isPro,
       abVariant: _abPaywallVariant,
     );
+    if (_hasCompletedOnboarding && _dailyRemindersEnabled) {
+      unawaited(
+        reminderService.syncReminders(
+          enabled: true,
+          srcType: _selectedSrcType,
+          examDate: _examDate,
+          requestPermissionIfNeeded: false,
+        ),
+      );
+    }
     notifyListeners();
   }
 
   Future<void> setExamDate(DateTime date) async {
     _examDate = date;
     await _prefs?.setString(_kExamDateIso, date.toIso8601String());
+    if (_hasCompletedOnboarding && _dailyRemindersEnabled) {
+      unawaited(
+        reminderService.syncReminders(
+          enabled: true,
+          srcType: _selectedSrcType,
+          examDate: _examDate,
+          requestPermissionIfNeeded: false,
+        ),
+      );
+    }
     notifyListeners();
   }
 
@@ -500,14 +620,27 @@ class AppController extends ChangeNotifier {
     required SrcType srcType,
     required DateTime examDate,
     required int diagnosticCorrect,
+    bool requestPostOnboardingPaywall = false,
   }) async {
     _selectedSrcType = srcType;
     _examDate = examDate;
     _hasCompletedOnboarding = true;
+    _pendingOnboardingPaywall = requestPostOnboardingPaywall && !isPro;
 
     await _prefs?.setString(_kSelectedSrc, srcType.key);
     await _prefs?.setString(_kExamDateIso, examDate.toIso8601String());
     await _prefs?.setBool(_kOnboardingDone, true);
+
+    if (_dailyRemindersEnabled) {
+      unawaited(
+        reminderService.syncReminders(
+          enabled: true,
+          srcType: _selectedSrcType,
+          examDate: _examDate,
+          requestPermissionIfNeeded: true,
+        ),
+      );
+    }
 
     analytics.logEvent('onboarding_complete', {
       'src_type': srcType.key,

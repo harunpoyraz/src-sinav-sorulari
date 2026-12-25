@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../models/src_models.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
-import 'paywall_sheet.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key, required this.controller});
@@ -41,21 +40,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Future<void> _finishOnboarding({required bool openPaywall}) async {
+    final shouldShowPaywall =
+        openPaywall || widget.controller.remoteConfig.paywallAfterOnboarding;
     await widget.controller.completeOnboarding(
       srcType: _chosenSrc,
       examDate: _chosenDate,
       diagnosticCorrect: _diagCorrectCount,
+      requestPostOnboardingPaywall: shouldShowPaywall,
     );
-    if (!mounted) return;
-    if (openPaywall) {
-      await PaywallSheet.show(
-        context,
-        controller: widget.controller,
-        triggerScreen: 'onboarding_finish',
-        headline:
-            '${_chosenSrc.code} Sınavına $_daysPreset Gün Kaldı — İlk Seferde Geç!',
-      );
-    }
   }
 
   @override

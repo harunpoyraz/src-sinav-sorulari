@@ -47,9 +47,9 @@ Google Play Console → Uygulaman → **Para kazanma (Monetize)** altında şu *
 
 1. Firebase Console → **Proje Ayarları → Entegrasyonlar → Google Ads** → Hesap ID **`3994367193`** ile bağla.
 2. Firebase **Analytics → Olaylar** ekranında şu olayları **Önemli Olay (Conversion)** olarak işaretle:
-   - `purchase` *(otomatik `logPurchase` ile `value` + `TRY` gönderilir)*
-   - `ad_impression` *(her gerçek ILRD reklam gösterimi)*
-   - `troas_ad_rev_milestone` *(Taichi kümülatif reklam geliri eşiği — varsayılan \$0.05 USD)*
+   - `purchase` *(otomatik `logPurchase` ile `value` + `TRY` gönderilir — **DİKKAT:** Google Play ↔ Firebase bağlıysa Play'in otomatik `in_app_purchase` olayıyla birlikte ikisini birden Google Ads'te Birincil yapma, çift sayım olur!)*
+   - `ad_impression` *(AdMob ↔ Firebase bağlantısıyla SDK tarafından otomatik toplanır; Dart kodu çift sayımı önlemek için bu olayı manuel göndermez)*
+   - `troas_ad_rev_milestone` *(Taichi kümülatif reklam geliri eşiği — varsayılan \$0.05 USD eşdeğeri; TRY/USD/EUR yerel para birimiyle gönderilir)*
    - `troas_ad_count_milestone` *(Taichi 10 reklam gösterimi eşiği)*
    - `exam_completed` *(Faz 1 sinyal toplama için)*
 3. Google Ads → **Hedefler → Dönüşümler → Yeni Dönüşüm İşlemi → Uygulama → Google Analytics 4 Mülkleri** üzerinden bu dönüşümleri içe aktar ve Google App Campaigns kampanyanı **tROAS** hedefine bağla!
@@ -101,6 +101,7 @@ Uygulama güncellemesi yayınlamadan tüm reklam yoğunluğunu ve 10 dk Geçici 
 | `offer_on_paywall_close` | `true` | Paywall kapatıldığında Exit-Intent Geçici PRO teklifi |
 | `offer_paywall_close_cooldown_h` | `24` | Exit-Intent teklifinin tekrar gösterilme aralığı (saat) |
 | `paywall_show_comparison_matrix` | `true` | Paywall'da `PRO vs Ücretsiz` karşılaştırma tablosu |
+| `paywall_after_onboarding` | `true` | Onboarding bitişinde otomatik Paywall açılışı (D0 ROAS) |
 | `paywall_after_first_exam` | `true` | İlk deneme sınavı sonrası (<70 puan) tek seferlik Paywall |
 | `taichi_revenue_threshold_usd` | `0.05` | `troas_ad_rev_milestone` kümülatif USD eşiği |
 | `taichi_ad_count_threshold` | `10` | `troas_ad_count_milestone` toplam gösterim eşiği |

@@ -7,9 +7,21 @@ import 'package:src_sinav_roas/main.dart';
 import 'package:src_sinav_roas/models/src_models.dart';
 import 'package:src_sinav_roas/screens/paywall_sheet.dart';
 import 'package:src_sinav_roas/screens/profile_tab.dart';
+import 'package:src_sinav_roas/services/growth_services.dart';
 import 'package:src_sinav_roas/services/remote_monetization_config.dart';
 import 'package:src_sinav_roas/services/roas_services.dart';
 import 'package:src_sinav_roas/state/app_controller.dart';
+
+class _FakeReviewPromptService extends ReviewPromptService {
+  _FakeReviewPromptService() : super(enablePlatformReview: false);
+  int calls = 0;
+
+  @override
+  Future<bool> requestInAppReview() async {
+    calls += 1;
+    return true;
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -414,6 +426,8 @@ void main() {
       find.text('Erişim Kodu'),
       200,
     );
+    await tester.ensureVisible(find.text('Erişim Kodu'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Erişim Kodu'));
     await tester.pumpAndSettle();
 
@@ -502,6 +516,81 @@ void main() {
           .where((e) => e.name == 'troas_ad_count_milestone')
           .length,
       equals(1),
+    );
+
+    // Double-counting guard: canonical `ad_impression` must NEVER be manually
+    // dispatched to Firebase (AdMob <-> Firebase SDK auto-collects it).
+    expect(
+      RoasAnalyticsService.shouldDispatchEventToFirebase('ad_impression'),
+      isFalse,
+    );
+    expect(
+      RoasAnalyticsService.shouldDispatchEventToFirebase(
+        'troas_ad_rev_milestone',
+      ),
+      isTrue,
+    );
+    expect(
+      RoasAnalyticsService.shouldDispatchEventToFirebase('ad_impr_home_inline'),
+      isTrue,
+    );
+    expect(
+      RoasAnalyticsService.shouldDispatchEventToFirebase('in_app_purchase'),
+      isTrue,
+    );
+  });
+
+  test('Taichi revenue milestone works natively for TRY & EUR AdMob accounts',
+      () {
+    final config = RemoteMonetizationConfig();
+    final analytics = RoasAnalyticsService();
+    final ads = AdMonetizationService(
+      analytics,
+      config: config,
+      adsEnabled: true,
+      enablePlatformSdk: false,
+    );
+
+    // Simulate a Turkish AdMob account returning ILRD revenue in TRY:
+    // 9 x ₺0.22 = ₺1.98 TRY (~$0.05148 USD >= $0.05 threshold) -> fires TRY milestone
+    for (var i = 0; i < 9; i++) {
+      ads.recordInlinePaidImpression(
+        adFormat: 'rewarded',
+        placement: 'home_temp_pro_strip',
+        value: 0.22,
+        currencyCode: 'TRY',
+      );
+    }
+
+    final tryMilestones = analytics.recentLogs
+        .where((e) => e.name == 'troas_ad_rev_milestone')
+        .toList();
+    expect(tryMilestones.length, equals(1));
+    expect(tryMilestones.first.params['currency'], equals('TRY'));
+    expect(
+      (tryMilestones.first.params['value'] as num).toDouble(),
+      closeTo(1.98, 0.001),
+    );
+    expect(analytics.taichiAccumulatedRevenueNative, equals(0.0));
+    expect(analytics.taichiAccumulatedRevenueUsd, equals(0.0));
+
+    // Also verify EUR accounts trigger cleanly in EUR
+    for (var i = 0; i < 5; i++) {
+      ads.recordInlinePaidImpression(
+        adFormat: 'banner',
+        placement: 'main_shell_bottom',
+        value: 0.01,
+        currencyCode: 'EUR',
+      );
+    }
+    final allMilestones = analytics.recentLogs
+        .where((e) => e.name == 'troas_ad_rev_milestone')
+        .toList();
+    expect(allMilestones.length, equals(2));
+    expect(allMilestones.first.params['currency'], equals('EUR'));
+    expect(
+      (allMilestones.first.params['value'] as num).toDouble(),
+      closeTo(0.05, 0.001),
     );
   });
 
@@ -690,6 +779,191 @@ void main() {
 
     await tester.tap(find.text('Çalışmaya Başla'));
     await tester.pumpAndSettle();
+    controller.dispose();
+  });
+
+  testWidgets(
+      'Post-onboarding auto-Paywall opens once on MainShell via Remote Config',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final config = RemoteMonetizationConfig();
+    expect(config.paywallAfterOnboarding, isTrue);
+
+    final analytics = RoasAnalyticsService();
+    final controller = AppController(
+      repository: QuestionRepository(),
+      analytics: analytics,
+      ads: AdMonetizationService(
+        analytics,
+        config: config,
+        adsEnabled: false,
+        enablePlatformSdk: false,
+      ),
+      subscriptions: SubscriptionService(
+        analytics,
+        allowSimulatorFallback: false,
+        enablePlatformBilling: false,
+      ),
+      remoteConfig: config,
+      reviewService: ReviewPromptService(enablePlatformReview: false),
+      reminderService: StudyReminderService(enablePlatformNotifications: false),
+    );
+    await tester.runAsync(() => controller.initialize());
+
+    await tester.pumpWidget(SrcSinavApp(controller: controller));
+    await tester.pumpAndSettle();
+
+    await tester.runAsync(
+      () => controller.completeOnboarding(
+        srcType: SrcType.src4,
+        examDate: DateTime.now().add(const Duration(days: 10)),
+        diagnosticCorrect: 3,
+        requestPostOnboardingPaywall: true,
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PaywallSheet), findsOneWidget);
+    expect(
+      analytics.recentLogs.any(
+        (e) =>
+            e.name == 'paywall_viewed' &&
+            e.params['trigger_screen'] == 'onboarding_auto_paywall',
+      ),
+      isTrue,
+    );
+    expect(controller.consumePendingOnboardingPaywall(), isFalse);
+    controller.dispose();
+  });
+
+  test(
+      'In-App Review triggers only on passing exam (>=60) and enforces 60-day cooldown',
+      () async {
+    SharedPreferences.setMockInitialValues({'onboarding_done': true});
+    final analytics = RoasAnalyticsService();
+    final fakeReview = _FakeReviewPromptService();
+    final controller = AppController(
+      repository: QuestionRepository(),
+      analytics: analytics,
+      ads: AdMonetizationService(
+        analytics,
+        adsEnabled: false,
+        enablePlatformSdk: false,
+      ),
+      subscriptions: SubscriptionService(
+        analytics,
+        allowSimulatorFallback: false,
+        enablePlatformBilling: false,
+      ),
+      reviewService: fakeReview,
+      reminderService: StudyReminderService(enablePlatformNotifications: false),
+    );
+    await controller.initialize();
+
+    final failedExam = ExamResult(
+      id: 'fail-1',
+      timestampIso: DateTime.now().toIso8601String(),
+      srcTypeKey: SrcType.src4.key,
+      mode: ExamMode.officialSimulation.name,
+      totalQuestions: 40,
+      correctCount: 22,
+      wrongQuestionIds: const ['q1', 'q2'],
+      durationSeconds: 600,
+    );
+    expect(failedExam.passed, isFalse);
+    expect(controller.shouldRequestInAppReview(failedExam), isFalse);
+    expect(await controller.maybeRequestInAppReview(failedExam), isFalse);
+    expect(fakeReview.calls, equals(0));
+
+    final passedExam = ExamResult(
+      id: 'pass-1',
+      timestampIso: DateTime.now().toIso8601String(),
+      srcTypeKey: SrcType.src4.key,
+      mode: ExamMode.officialSimulation.name,
+      totalQuestions: 40,
+      correctCount: 30,
+      wrongQuestionIds: const ['q1'],
+      durationSeconds: 600,
+    );
+    expect(passedExam.passed, isTrue);
+    expect(controller.shouldRequestInAppReview(passedExam), isTrue);
+    expect(await controller.maybeRequestInAppReview(passedExam), isTrue);
+    expect(fakeReview.calls, equals(1));
+    expect(
+      analytics.recentLogs.any((e) => e.name == 'in_app_review_requested'),
+      isTrue,
+    );
+
+    // 60-day cooldown blocks immediate repeat
+    expect(controller.shouldRequestInAppReview(passedExam), isFalse);
+    expect(await controller.maybeRequestInAppReview(passedExam), isFalse);
+    expect(fakeReview.calls, equals(1));
+    controller.dispose();
+  });
+
+  test(
+      'Daily exam-countdown study reminder planner generates accurate 7-day Turkish copy and toggles cleanly',
+      () async {
+    final plan = StudyReminderService.buildSchedulePlan(
+      srcType: SrcType.src4,
+      examDate: DateTime(2027, 1, 5),
+      now: DateTime(2027, 1, 1, 14, 30),
+      days: 7,
+    );
+    expect(plan.length, equals(7));
+    expect(plan.first.scheduledLocalTime, equals(DateTime(2027, 1, 1, 20, 0)));
+    expect(plan.first.daysLeft, equals(4));
+    expect(plan.first.title, equals('SRC 4 Sınavına 4 Gün Kaldı!'));
+    expect(plan[3].daysLeft, equals(1));
+    expect(plan[3].title, equals('Yarın SRC 4 Sınavın Var — Son Tekrar!'));
+    expect(plan[4].daysLeft, equals(0));
+    expect(plan[4].title, equals('SRC 4 e-Sınav Hazırlık Zamanı!'));
+
+    // After 20:00 cutoff, first scheduled reminder rolls to tomorrow at 20:00
+    final latePlan = StudyReminderService.buildSchedulePlan(
+      srcType: SrcType.src5,
+      examDate: DateTime(2027, 1, 5),
+      now: DateTime(2027, 1, 1, 21, 15),
+      days: 3,
+    );
+    expect(
+      latePlan.first.scheduledLocalTime,
+      equals(DateTime(2027, 1, 2, 20, 0)),
+    );
+    expect(latePlan.first.title, equals('SRC 5 Sınavına 3 Gün Kaldı!'));
+
+    // Verify controller toggle persists & logs analytics event
+    SharedPreferences.setMockInitialValues({'onboarding_done': true});
+    final analytics = RoasAnalyticsService();
+    final controller = AppController(
+      repository: QuestionRepository(),
+      analytics: analytics,
+      ads: AdMonetizationService(
+        analytics,
+        adsEnabled: false,
+        enablePlatformSdk: false,
+      ),
+      subscriptions: SubscriptionService(
+        analytics,
+        allowSimulatorFallback: false,
+        enablePlatformBilling: false,
+      ),
+      reviewService: ReviewPromptService(enablePlatformReview: false),
+      reminderService: StudyReminderService(enablePlatformNotifications: false),
+    );
+    await controller.initialize();
+    expect(controller.dailyRemindersEnabled, isTrue);
+    await controller.setDailyRemindersEnabled(false);
+    expect(controller.dailyRemindersEnabled, isFalse);
+    expect(
+      analytics.recentLogs.any(
+        (e) =>
+            e.name == 'study_reminder_toggled' && e.params['enabled'] == false,
+      ),
+      isTrue,
+    );
     controller.dispose();
   });
 }

@@ -36,10 +36,11 @@ val resolvedAdmobAppId = (project.findProperty("admobAppId") as String?)
 
 android {
     namespace = "com.ppoyrazapps.srcsinav"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -80,6 +81,7 @@ android {
 }
 
 dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
     // Override outdated androidx.work:work-runtime:2.7.0 (and room-runtime:2.2.5)
     // pulled transitively by play-services-ads, which crashes on startup under R8 full mode
     // and lacks Android 12-16 WorkManager fixes.

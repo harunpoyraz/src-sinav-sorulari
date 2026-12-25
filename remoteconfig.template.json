@@ -1,0 +1,178 @@
+{
+  "parameterGroups": {
+    "1_Reklam_Yerlesimleri": {
+      "description": "Ana şalter, Banner modu (Adaptive/Collapsible) ve Native reklam yerleşimleri",
+      "parameters": {
+        "ads_master_enabled": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "Acil durum ana şalteri (false yapılırsa tüm reklamlar anında kapanır)",
+          "valueType": "BOOLEAN"
+        },
+        "home_banner_mode": {
+          "defaultValue": {
+            "value": "1"
+          },
+          "description": "0: Kapalı, 1: Anchored Adaptive Banner, 2: Collapsible Banner",
+          "valueType": "NUMBER"
+        },
+        "collapsible_banner_every_n": {
+          "defaultValue": {
+            "value": "2"
+          },
+          "description": "home_banner_mode=2 iken her N banner isteğinde bir Collapsible istenir",
+          "valueType": "NUMBER"
+        },
+        "home_native_enabled": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "Ana sayfa Material 3 Native reklam kartı",
+          "valueType": "BOOLEAN"
+        },
+        "home_top_sticky_native": {
+          "defaultValue": {
+            "value": "false"
+          },
+          "description": "true yapılırsa Ana Sayfa Native kartını Hero kartının üstüne sabitler",
+          "valueType": "BOOLEAN"
+        },
+        "guide_native_enabled": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "Rehber (Özetler) ve Soru Ara liste içi Native reklam",
+          "valueType": "BOOLEAN"
+        },
+        "result_native_enabled": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "Sınav Sonucu ekranı Native reklam kartı",
+          "valueType": "BOOLEAN"
+        }
+      }
+    },
+    "2_Tam_Ekran_Reklam_Kadansi": {
+      "description": "App Open (warm resume) ve Sınav Sonu Interstitial bekleme süreleri",
+      "parameters": {
+        "app_open_enabled": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "Arka plandan dönüşte App Open reklamı (aktif sınavda asla çıkmaz)",
+          "valueType": "BOOLEAN"
+        },
+        "app_open_min_bg_seconds": {
+          "defaultValue": {
+            "value": "45"
+          },
+          "description": "App Open çıkması için minimum arka planda kalma süresi (saniye)",
+          "valueType": "NUMBER"
+        },
+        "app_open_cooldown_seconds": {
+          "defaultValue": {
+            "value": "180"
+          },
+          "description": "İki App Open reklamı arası minimum bekleme süresi (saniye)",
+          "valueType": "NUMBER"
+        },
+        "inter_post_exam_enabled": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "Sınav bitişinde ön yüklemeli Geçiş (Interstitial) reklamı",
+          "valueType": "BOOLEAN"
+        },
+        "inter_post_exam_cooldown_sec": {
+          "defaultValue": {
+            "value": "240"
+          },
+          "description": "İki Geçiş reklamı arası minimum bekleme süresi (saniye)",
+          "valueType": "NUMBER"
+        },
+        "inter_quick_test_every_n": {
+          "defaultValue": {
+            "value": "2"
+          },
+          "description": "Hızlı Test ve Konu Testlerinde her N testte bir Geçiş reklamı",
+          "valueType": "NUMBER"
+        }
+      }
+    },
+    "3_Paywall_ve_10Dk_Gecici_PRO": {
+      "description": "Paywall tetikleyicileri, karşılaştırma tablosu ve 10 dk Ödüllü Geçici PRO döngüsü",
+      "parameters": {
+        "rewarded_temp_pro_enabled": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "1 ödüllü video ile Geçici PRO açma özelliğini aç/kapat",
+          "valueType": "BOOLEAN"
+        },
+        "rewarded_temp_pro_minutes": {
+          "defaultValue": {
+            "value": "10"
+          },
+          "description": "Ödüllü video karşılığı verilen Geçici PRO süresi (dakika)",
+          "valueType": "NUMBER"
+        },
+        "offer_on_paywall_close": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "Paywall kapatıldığında 10 dk Geçici PRO Exit-Intent teklifi göster",
+          "valueType": "BOOLEAN"
+        },
+        "offer_paywall_close_cooldown_h": {
+          "defaultValue": {
+            "value": "24"
+          },
+          "description": "Exit-Intent teklifinin aynı kullanıcıya tekrar gösterilme aralığı (saat)",
+          "valueType": "NUMBER"
+        },
+        "paywall_show_comparison_matrix": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "Paywall içinde PRO vs ÜCRETSİZ karşılaştırma tablosunu göster",
+          "valueType": "BOOLEAN"
+        },
+        "paywall_after_onboarding": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "Onboarding tamamlanınca Ana Sayfa üstünde tek seferlik Paywall aç",
+          "valueType": "BOOLEAN"
+        },
+        "paywall_after_first_exam": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "İlk deneme sınavında <70 puan alındığında tek seferlik Paywall aç",
+          "valueType": "BOOLEAN"
+        }
+      }
+    },
+    "4_Taichi_tROAS_Esikleri": {
+      "description": "Google Ads tROAS for Ad Revenue kümülatif eşik ayarları",
+      "parameters": {
+        "taichi_revenue_threshold_usd": {
+          "defaultValue": {
+            "value": "0.05"
+          },
+          "description": "troas_ad_rev_milestone eşiği (USD eşdeğeri; TRY/EUR/USD yerel para birimiyle gönderilir)",
+          "valueType": "NUMBER"
+        },
+        "taichi_ad_count_threshold": {
+          "defaultValue": {
+            "value": "10"
+          },
+          "description": "troas_ad_count_milestone toplam reklam gösterim eşiği",
+          "valueType": "NUMBER"
+        }
+      }
+    }
+  }
+}

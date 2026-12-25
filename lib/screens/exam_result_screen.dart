@@ -40,6 +40,12 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await widget.controller.triggerPostExamInterstitial(mode: widget.mode);
       if (!mounted) return;
+      if (widget.controller.shouldRequestInAppReview(widget.result)) {
+        await Future<void>.delayed(const Duration(milliseconds: 1000));
+        if (!mounted) return;
+        await widget.controller.maybeRequestInAppReview(widget.result);
+        return;
+      }
       if (widget.controller.shouldTriggerPostFirstExamPaywall(widget.result)) {
         await widget.controller.markFirstExamPaywallShown();
         await Future<void>.delayed(const Duration(milliseconds: 900));

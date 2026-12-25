@@ -5,6 +5,7 @@ import '../widgets/ad_widgets.dart';
 import '../widgets/rewarded_pro_dialogs.dart';
 import 'home_tab.dart';
 import 'mistakes_tab.dart';
+import 'paywall_sheet.dart';
 import 'profile_tab.dart';
 import 'summaries_tab.dart';
 
@@ -26,7 +27,25 @@ class _MainShellState extends State<MainShell> {
   void initState() {
     super.initState();
     widget.controller.addListener(_checkTempProExpired);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _checkTempProExpired());
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await _maybeShowPostOnboardingPaywall();
+      await _checkTempProExpired();
+    });
+  }
+
+  Future<void> _maybeShowPostOnboardingPaywall() async {
+    if (!mounted) return;
+    if (!widget.controller.consumePendingOnboardingPaywall()) return;
+    await Future<void>.delayed(const Duration(milliseconds: 450));
+    if (!mounted || widget.controller.isPro) return;
+    final src = widget.controller.selectedSrcType.code;
+    final days = widget.controller.daysUntilExam;
+    await PaywallSheet.show(
+      context,
+      controller: widget.controller,
+      triggerScreen: 'onboarding_auto_paywall',
+      headline: '$src Sınavına $days Gün Kaldı — İlk Seferde Geç!',
+    );
   }
 
   @override
