@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/src_models.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/ad_widgets.dart';
 import 'exam_screen.dart';
 import 'paywall_sheet.dart';
 
@@ -36,8 +37,21 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
   void initState() {
     super.initState();
     _allExplanationsUnlocked = widget.controller.isPro;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      widget.controller.triggerPostExamInterstitial();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await widget.controller.triggerPostExamInterstitial(mode: widget.mode);
+      if (!mounted) return;
+      if (widget.controller.shouldTriggerPostFirstExamPaywall(widget.result)) {
+        await widget.controller.markFirstExamPaywallShown();
+        await Future<void>.delayed(const Duration(milliseconds: 900));
+        if (!mounted) return;
+        await PaywallSheet.show(
+          context,
+          controller: widget.controller,
+          triggerScreen: 'post_first_exam',
+          headline:
+              'İlk Denemeni Tamamladın — Tüm Çözümleri Açıp 60 Puanı Garantileyelim!',
+        );
+      }
     });
   }
 
@@ -279,7 +293,13 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
                 ),
               ),
             ),
-            const SizedBox(height: 18),
+            InlineNativeAdCard(
+              controller: widget.controller,
+              placement: 'exam_result',
+              size: NativeCardSize.compact,
+              margin: const EdgeInsets.only(top: 14, bottom: 4),
+            ),
+            const SizedBox(height: 14),
             // Filter toggle
             Row(
               children: [

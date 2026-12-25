@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../models/src_models.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/ad_widgets.dart';
+import '../widgets/rewarded_pro_dialogs.dart';
 import 'exam_screen.dart';
 import 'paywall_sheet.dart';
 
@@ -197,8 +199,14 @@ class HomeTab extends StatelessWidget {
     final trapCount = controller.repository.trapQuestionsFor(src).length;
     final totalPool = controller.activeQuestions.length;
     final dark = AppTheme.isDark(context);
+    final useTopStickyNative = controller.remoteConfig.homeTopStickyNative &&
+        !controller.isPro &&
+        controller.ads.canShowNativePlacement('home_top_sticky');
+    final tempProMinutes = controller.remoteConfig.rewardedTempProMinutes;
+    final tempRemMinutes =
+        (controller.tempProRemaining.inSeconds / 60).ceil().clamp(1, 999);
 
-    return ListView(
+    final listContent = ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
         // Top SRC Switcher + Streak + Dark toggle + Pro
@@ -286,7 +294,44 @@ class HomeTab extends StatelessWidget {
                 side: BorderSide(color: AppTheme.borderColor(context)),
               ),
             ),
-            if (!controller.isPro) ...[
+            if (controller.isTempProActive) ...[
+              const SizedBox(width: 6),
+              InkWell(
+                onTap: () => PaywallSheet.show(
+                  context,
+                  controller: controller,
+                  triggerScreen: 'home_temp_pro_badge',
+                ),
+                borderRadius: BorderRadius.circular(12),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 9, vertical: 7),
+                  decoration: BoxDecoration(
+                    color: AppTheme.emerald,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.timer_rounded,
+                        size: 13,
+                        color: Colors.white,
+                      ),
+                      const SizedBox(width: 3),
+                      Text(
+                        '${tempRemMinutes}dk',
+                        style: const TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ] else if (!controller.isPro) ...[
               const SizedBox(width: 6),
               InkWell(
                 onTap: () => PaywallSheet.show(
@@ -418,9 +463,11 @@ class HomeTab extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    controller.isPro
+                    controller.hasPermanentPro
                         ? 'PRO Aktif · Sınırsız & Reklamsız'
-                        : 'Bugün kalan ücretsiz e-Sınav: ${controller.remainingFreeExamsToday}/${AppController.freeDailyExamLimit}',
+                        : controller.isTempProActive
+                            ? 'Geçici PRO Aktif · $tempRemMinutes dk kaldı'
+                            : 'Bugün kalan ücretsiz e-Sınav: ${controller.remainingFreeExamsToday}/${AppController.freeDailyExamLimit}',
                     style: const TextStyle(
                       color: Colors.white70,
                       fontSize: 12,
@@ -440,6 +487,72 @@ class HomeTab extends StatelessWidget {
             ],
           ),
         ),
+        if (!controller.isPro && controller.ads.isTempProRewardFeatureEnabled) ...[
+          const SizedBox(height: 10),
+          InkWell(
+            onTap: () => RewardedProDialogs.runDirectTempProUnlock(
+              context,
+              controller: controller,
+              placement: 'home_reward_banner',
+            ),
+            borderRadius: BorderRadius.circular(14),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
+              decoration: BoxDecoration(
+                color: dark
+                    ? AppTheme.amber.withValues(alpha: 0.16)
+                    : AppTheme.amberSoft,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: AppTheme.amber.withValues(alpha: 0.45),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: AppTheme.amber,
+                      borderRadius: BorderRadius.circular(9),
+                    ),
+                    child: const Icon(
+                      Icons.play_arrow_rounded,
+                      size: 18,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '1 Video İzle → $tempProMinutes Dk Reklamsız PRO',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.textPrimary(context),
+                          ),
+                        ),
+                        Text(
+                          'Tüm reklamları kapat + sınırsız e-Sınav ve çözüm açıklamaları',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: AppTheme.textSecondary(context),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppTheme.amber,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
         const SizedBox(height: 12),
         // Updated MEB Notice Strip
         Container(
@@ -591,7 +704,14 @@ class HomeTab extends StatelessWidget {
             ),
           ),
         ],
-        const SizedBox(height: 20),
+        if (!useTopStickyNative)
+          InlineNativeAdCard(
+            controller: controller,
+            placement: 'home_inline',
+            size: NativeCardSize.compact,
+            margin: const EdgeInsets.only(top: 14, bottom: 2),
+          ),
+        const SizedBox(height: 18),
         // Topic Practice Section
         Text(
           '${src.code} Konu Testleri (${topics.length} Konu)',
@@ -664,6 +784,25 @@ class HomeTab extends StatelessWidget {
             ),
           );
         }),
+      ],
+    );
+
+    if (!useTopStickyNative) {
+      return listContent;
+    }
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+          child: InlineNativeAdCard(
+            controller: controller,
+            placement: 'home_top_sticky',
+            size: NativeCardSize.compact,
+            margin: EdgeInsets.zero,
+          ),
+        ),
+        Expanded(child: listContent),
       ],
     );
   }

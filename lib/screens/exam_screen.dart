@@ -43,6 +43,7 @@ class _ExamScreenState extends State<ExamScreen> {
     super.initState();
     _startedAt = DateTime.now();
     _remainingSeconds = (widget.timeLimitMinutes ?? 0) * 60;
+    widget.controller.ads.setInActiveExam(true);
     widget.controller.recordExamStarted(widget.mode);
 
     if (widget.timeLimitMinutes != null && widget.timeLimitMinutes! > 0) {
@@ -60,6 +61,7 @@ class _ExamScreenState extends State<ExamScreen> {
 
   @override
   void dispose() {
+    widget.controller.ads.setInActiveExam(false);
     _timer?.cancel();
     super.dispose();
   }

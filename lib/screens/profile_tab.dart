@@ -5,6 +5,7 @@ import '../models/src_models.dart';
 import '../services/firebase_bootstrap.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/rewarded_pro_dialogs.dart';
 import 'paywall_sheet.dart';
 
 class ProfileTab extends StatelessWidget {
@@ -53,6 +54,8 @@ class ProfileTab extends StatelessWidget {
     final passedCount = history.where((e) => e.passed).length;
     final logs = controller.analytics.recentLogs;
     final totalQuestionsInArchive = controller.repository.allQuestions.length;
+    final tempRemMinutes =
+        (controller.tempProRemaining.inSeconds / 60).ceil().clamp(1, 999);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
@@ -72,12 +75,18 @@ class ProfileTab extends StatelessWidget {
                 Row(
                   children: [
                     Icon(
-                      Icons.workspace_premium_rounded,
+                      controller.isTempProActive
+                          ? Icons.timer_rounded
+                          : Icons.workspace_premium_rounded,
                       color: controller.isPro ? AppTheme.emerald : AppTheme.amber,
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      controller.isPro ? 'SRC PRO Aktif' : 'SRC PRO\'ya Geç',
+                      controller.hasPermanentPro
+                          ? 'SRC PRO Aktif'
+                          : controller.isTempProActive
+                              ? 'Geçici PRO Aktif ($tempRemMinutes dk kaldı)'
+                              : 'SRC PRO\'ya Geç',
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w800,
@@ -90,9 +99,11 @@ class ProfileTab extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  controller.isPro
+                  controller.hasPermanentPro
                       ? 'Sınırsız 40 soruluk e-Sınav, $totalQuestionsInArchive doğrulanmış soru arşivi ve PRO reklamsız deneyim aktif.'
-                      : 'PRO ile reklamları kaldır; $totalQuestionsInArchive doğrulanmış soru, sınırsız e-Sınav simülasyonu ve tüm çözüm açıklamalarını aç.',
+                      : controller.isTempProActive
+                          ? 'Ödüllü video ile açılan reklamsız & sınırsız deneme süren devam ediyor. Kalıcı PRO\'ya geçerek tüm reklamları kalıcı olarak kapatabilirsin.'
+                          : 'PRO ile reklamları kaldır; $totalQuestionsInArchive doğrulanmış soru, sınırsız e-Sınav simülasyonu ve tüm çözüm açıklamalarını aç.',
                   style: TextStyle(
                     fontSize: 13,
                     color: controller.isPro
@@ -100,7 +111,7 @@ class ProfileTab extends StatelessWidget {
                         : Colors.white70,
                   ),
                 ),
-                if (!controller.isPro) ...[
+                if (!controller.hasPermanentPro) ...[
                   const SizedBox(height: 14),
                   SizedBox(
                     width: double.infinity,
@@ -113,7 +124,11 @@ class ProfileTab extends StatelessWidget {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppTheme.emerald,
                       ),
-                      child: const Text('Paketleri İncele'),
+                      child: Text(
+                        controller.isTempProActive
+                            ? 'Kalıcı SRC PRO\'ya Geç'
+                            : 'Paketleri İncele',
+                      ),
                     ),
                   ),
                 ],
@@ -261,6 +276,31 @@ class ProfileTab extends StatelessWidget {
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => _showReviewerAccessDialog(context),
               ),
+              if (controller.ads.isPrivacyOptionsRequired) ...[
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(
+                    Icons.privacy_tip_outlined,
+                    color: AppTheme.emerald,
+                  ),
+                  title: Text(
+                    'Gizlilik ve Reklam Tercihleri',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: AppTheme.textPrimary(context),
+                    ),
+                  ),
+                  subtitle: Text(
+                    'Google UMP reklam kişiselleştirme ayarlarını yönet',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppTheme.textSecondary(context),
+                    ),
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => controller.ads.showPrivacyOptionsForm(),
+                ),
+              ],
             ],
           ),
         ),
@@ -454,6 +494,37 @@ class ProfileTab extends StatelessWidget {
                               : AppTheme.textSecondary(context),
                         ),
                       ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'AdMob: ${controller.ads.adStatusLabel}',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: controller.ads.adsEnabled
+                              ? AppTheme.emerald
+                              : AppTheme.textSecondary(context),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Remote Config: ${controller.remoteConfig.isRemoteSynced ? "Canlı" : "Varsayılan"} · '
+                        'Banner: ${controller.remoteConfig.bannerModeLabel} · '
+                        'Geçici PRO: ${controller.remoteConfig.rewardedTempProMinutes} dk',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          color: AppTheme.textSecondary(context),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Taichi tROAS: \$${controller.analytics.taichiAccumulatedRevenueUsd.toStringAsFixed(4)} / '
+                        '\$${controller.remoteConfig.taichiRevenueThresholdUsd.toStringAsFixed(2)} · '
+                        '${controller.analytics.taichiAdImpressionCount}/${controller.remoteConfig.taichiAdCountThreshold} reklam',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          color: AppTheme.textSecondary(context),
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -463,9 +534,9 @@ class ProfileTab extends StatelessWidget {
                   children: [
                     OutlinedButton(
                       onPressed: () =>
-                          controller.setDebugPro(!controller.isPro),
+                          controller.setDebugPro(!controller.hasPermanentPro),
                       child: Text(
-                        controller.isPro
+                        controller.hasPermanentPro
                             ? 'Test: Free Moda Dön'
                             : 'Test: Pro Aktif Et',
                       ),
@@ -474,6 +545,26 @@ class ProfileTab extends StatelessWidget {
                       onPressed: () => controller.toggleDebugAbVariant(),
                       child: Text(
                         'Paywall A/B Değiştir (${controller.abPaywallVariant})',
+                      ),
+                    ),
+                    OutlinedButton(
+                      onPressed: () async {
+                        await controller.grantTempProDuration(
+                          Duration(
+                            minutes:
+                                controller.remoteConfig.rewardedTempProMinutes,
+                          ),
+                          sourcePlacement: 'debug_panel',
+                        );
+                        if (!context.mounted) return;
+                        await RewardedProDialogs.showTempProUnlocked(
+                          context,
+                          minutes:
+                              controller.remoteConfig.rewardedTempProMinutes,
+                        );
+                      },
+                      child: Text(
+                        'Test: ${controller.remoteConfig.rewardedTempProMinutes} Dk Geçici PRO',
                       ),
                     ),
                   ],

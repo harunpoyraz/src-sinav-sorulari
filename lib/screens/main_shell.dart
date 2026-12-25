@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../state/app_controller.dart';
+import '../widgets/ad_widgets.dart';
+import '../widgets/rewarded_pro_dialogs.dart';
 import 'home_tab.dart';
 import 'mistakes_tab.dart';
 import 'profile_tab.dart';
@@ -18,6 +20,34 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   int _tabIndex = 0;
   int _summariesInitialSubTab = 0;
+  bool _showingExpiredDialog = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.controller.addListener(_checkTempProExpired);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _checkTempProExpired());
+  }
+
+  @override
+  void dispose() {
+    widget.controller.removeListener(_checkTempProExpired);
+    super.dispose();
+  }
+
+  Future<void> _checkTempProExpired() async {
+    if (!mounted || _showingExpiredDialog) return;
+    if (!widget.controller.shouldShowTempProExpiredPrompt) return;
+    _showingExpiredDialog = true;
+    try {
+      await RewardedProDialogs.showTempProExpired(
+        context,
+        controller: widget.controller,
+      );
+    } finally {
+      _showingExpiredDialog = false;
+    }
+  }
 
   void _openVisualSigns() {
     setState(() {
@@ -48,11 +78,26 @@ class _MainShellState extends State<MainShell> {
       ProfileTab(controller: widget.controller),
     ];
 
+    // Keep ProfileTab clean; display bottom Adaptive/Collapsible banner on study tabs
+    final showBottomBanner = _tabIndex != 3;
+
     return Scaffold(
       appBar: AppBar(
         title: Text(titles[_tabIndex]),
       ),
-      body: SafeArea(child: pages[_tabIndex]),
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            Expanded(child: pages[_tabIndex]),
+            if (showBottomBanner)
+              AdaptiveBannerAdSlot(
+                controller: widget.controller,
+                placement: 'main_shell_bottom',
+              ),
+          ],
+        ),
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tabIndex,
         onDestinationSelected: (idx) => setState(() {

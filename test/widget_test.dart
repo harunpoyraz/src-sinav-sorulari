@@ -7,6 +7,7 @@ import 'package:src_sinav_roas/main.dart';
 import 'package:src_sinav_roas/models/src_models.dart';
 import 'package:src_sinav_roas/screens/paywall_sheet.dart';
 import 'package:src_sinav_roas/screens/profile_tab.dart';
+import 'package:src_sinav_roas/services/remote_monetization_config.dart';
 import 'package:src_sinav_roas/services/roas_services.dart';
 import 'package:src_sinav_roas/state/app_controller.dart';
 
@@ -78,7 +79,7 @@ void main() {
     final controller = AppController(
       repository: QuestionRepository(),
       analytics: analytics,
-      ads: AdMonetizationService(analytics),
+      ads: AdMonetizationService(analytics, adsEnabled: false),
       subscriptions: SubscriptionService(
         analytics,
         enablePlatformBilling: false,
@@ -175,7 +176,7 @@ void main() {
     final controller = AppController(
       repository: QuestionRepository(),
       analytics: analytics,
-      ads: AdMonetizationService(analytics),
+      ads: AdMonetizationService(analytics, adsEnabled: false),
       subscriptions: subscriptions,
       allowDebugOverrides: false,
     );
@@ -222,7 +223,7 @@ void main() {
     final controller = AppController(
       repository: QuestionRepository(),
       analytics: analytics,
-      ads: AdMonetizationService(analytics),
+      ads: AdMonetizationService(analytics, adsEnabled: false),
       subscriptions: subscriptions,
       allowDebugOverrides: false,
     );
@@ -298,7 +299,7 @@ void main() {
     final controller1 = AppController(
       repository: QuestionRepository(),
       analytics: analytics1,
-      ads: AdMonetizationService(analytics1),
+      ads: AdMonetizationService(analytics1, adsEnabled: false, enablePlatformSdk: false),
       subscriptions: SubscriptionService(
         analytics1,
         allowSimulatorFallback: false,
@@ -317,7 +318,7 @@ void main() {
     final controller2 = AppController(
       repository: QuestionRepository(),
       analytics: analytics2,
-      ads: AdMonetizationService(analytics2),
+      ads: AdMonetizationService(analytics2, adsEnabled: false, enablePlatformSdk: false),
       subscriptions: SubscriptionService(
         analytics2,
         allowSimulatorFallback: false,
@@ -341,7 +342,7 @@ void main() {
     final controller3 = AppController(
       repository: QuestionRepository(),
       analytics: analytics3,
-      ads: AdMonetizationService(analytics3),
+      ads: AdMonetizationService(analytics3, adsEnabled: false, enablePlatformSdk: false),
       subscriptions: SubscriptionService(
         analytics3,
         allowSimulatorFallback: false,
@@ -366,7 +367,7 @@ void main() {
     final controller4 = AppController(
       repository: QuestionRepository(),
       analytics: analytics4,
-      ads: AdMonetizationService(analytics4),
+      ads: AdMonetizationService(analytics4, adsEnabled: false, enablePlatformSdk: false),
       subscriptions: SubscriptionService(
         analytics4,
         allowSimulatorFallback: false,
@@ -388,7 +389,7 @@ void main() {
     final controller = AppController(
       repository: QuestionRepository(),
       analytics: analytics,
-      ads: AdMonetizationService(analytics),
+      ads: AdMonetizationService(analytics, adsEnabled: false, enablePlatformSdk: false),
       subscriptions: SubscriptionService(
         analytics,
         allowSimulatorFallback: false,
@@ -444,5 +445,251 @@ void main() {
     await tester.pumpAndSettle();
     expect(controller.isPro, isFalse);
     expect(controller.isReviewerProSession, isFalse);
+  });
+
+  test('RemoteMonetizationConfig defaults and Taichi cumulative tROAS milestones',
+      () {
+    final config = RemoteMonetizationConfig();
+    expect(config.rewardedTempProMinutes, equals(10));
+    expect(config.homeBannerMode, equals(1));
+    expect(config.taichiRevenueThresholdUsd, equals(0.05));
+    expect(config.taichiAdCountThreshold, equals(10));
+
+    final analytics = RoasAnalyticsService();
+    var taichiCallbacks = 0;
+    final ads = AdMonetizationService(
+      analytics,
+      config: config,
+      adsEnabled: true,
+      enablePlatformSdk: false,
+      onTaichiStateChanged: () => taichiCallbacks += 1,
+    );
+
+    // Fire 10 impressions of $0.006 USD each:
+    // #9 crosses $0.05 USD threshold ($0.054) -> troas_ad_rev_milestone + bucket reset
+    // #10 crosses 10-ad count threshold -> troas_ad_count_milestone
+    for (var i = 0; i < 10; i++) {
+      ads.recordInlinePaidImpression(
+        adFormat: 'native_compact',
+        placement: 'home_inline',
+        value: 0.006,
+        currencyCode: 'USD',
+      );
+    }
+
+    expect(taichiCallbacks, equals(10));
+    expect(analytics.taichiAdImpressionCount, equals(10));
+    expect(analytics.taichiAccumulatedRevenueUsd, closeTo(0.006, 0.0001));
+    expect(
+      analytics.recentLogs.where((e) => e.name == 'ad_impression').length,
+      equals(10),
+    );
+    expect(
+      analytics.recentLogs.where((e) => e.name == 'ad_impr_home_inline').length,
+      equals(10),
+    );
+    final revMilestones = analytics.recentLogs
+        .where((e) => e.name == 'troas_ad_rev_milestone')
+        .toList();
+    expect(revMilestones.length, equals(1));
+    expect(revMilestones.first.params['currency'], equals('USD'));
+    expect(
+      (revMilestones.first.params['value'] as num).toDouble(),
+      closeTo(0.054, 0.0001),
+    );
+    expect(
+      analytics.recentLogs
+          .where((e) => e.name == 'troas_ad_count_milestone')
+          .length,
+      equals(1),
+    );
+  });
+
+  test(
+      '10-minute Temporary Rewarded PRO unlocks unlimited access, pushes interstitial cooldown, and handles expiry',
+      () async {
+    SharedPreferences.setMockInitialValues({'onboarding_done': true});
+    final config = RemoteMonetizationConfig();
+    final analytics = RoasAnalyticsService();
+    final ads = AdMonetizationService(
+      analytics,
+      config: config,
+      adsEnabled: true,
+      enablePlatformSdk: false,
+      debugRewardedOverride: (_) async => true,
+    );
+    final controller = AppController(
+      repository: QuestionRepository(),
+      analytics: analytics,
+      ads: ads,
+      subscriptions: SubscriptionService(
+        analytics,
+        allowSimulatorFallback: false,
+        enablePlatformBilling: false,
+      ),
+      remoteConfig: config,
+    );
+    await controller.initialize();
+
+    expect(controller.isPro, isFalse);
+    expect(controller.hasPermanentPro, isFalse);
+    expect(controller.isTempProActive, isFalse);
+    expect(controller.remainingFreeExamsToday, equals(2));
+    expect(controller.ads.isTempProRewardFeatureEnabled, isTrue);
+
+    final unlocked = await controller.activateTempProViaRewardedAd(
+      placement: 'home_temp_pro_strip',
+    );
+    expect(unlocked, isTrue);
+    expect(controller.isPro, isTrue);
+    expect(controller.isTempProActive, isTrue);
+    expect(controller.hasPermanentPro, isFalse);
+    expect(controller.remainingFreeExamsToday, equals(999));
+    expect(
+      controller.tempProRemaining.inSeconds,
+      inInclusiveRange(9 * 60 + 50, 10 * 60),
+    );
+    expect(
+      analytics.recentLogs.any(
+        (e) =>
+            e.name == 'temp_pro_unlocked' &&
+            e.params['duration_minutes'] == 10,
+      ),
+      isTrue,
+    );
+
+    // Anti-collision: interstitial must stay blocked for 90s even if isPro=false
+    expect(
+      ads.canShowPostExamInterstitial(isPro: false),
+      isFalse,
+    );
+
+    // Verify expiration schedules the "Time's Up" prompt cleanly
+    await controller.grantTempProDuration(
+      const Duration(milliseconds: 50),
+      sourcePlacement: 'test_expiry',
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 90));
+    expect(controller.isTempProActive, isFalse);
+    expect(controller.isPro, isFalse);
+    expect(controller.shouldShowTempProExpiredPrompt, isTrue);
+    await controller.markTempProExpiredNotified();
+    expect(controller.shouldShowTempProExpiredPrompt, isFalse);
+    controller.dispose();
+  });
+
+  test('Active exam blocks App Open ad and collapsible cadence respects config',
+      () async {
+    final config = RemoteMonetizationConfig();
+    final analytics = RoasAnalyticsService();
+    final ads = AdMonetizationService(
+      analytics,
+      config: config,
+      adsEnabled: true,
+      enablePlatformSdk: false,
+    );
+
+    // Banner mode 1 = standard adaptive (never collapsible)
+    expect(ads.shouldUseCollapsibleBanner(), isFalse);
+    expect(ads.shouldUseCollapsibleBanner(), isFalse);
+
+    // Banner mode 2 = collapsible every N requests
+    config.homeBannerMode = 2;
+    config.collapsibleBannerEveryN = 2;
+    expect(ads.shouldUseCollapsibleBanner(), isTrue);
+    expect(ads.shouldUseCollapsibleBanner(), isFalse);
+    expect(ads.shouldUseCollapsibleBanner(), isTrue);
+    expect(ads.shouldUseCollapsibleBanner(), isFalse);
+
+    // Active exam strictly blocks App Open Ad on warm resume
+    ads.setInActiveExam(true);
+    ads.onAppBackgrounded();
+    final shownDuringExam = await ads.onAppResumed(isPro: false);
+    expect(shownDuringExam, isFalse);
+    ads.setInActiveExam(false);
+
+    // No-fill review safety: without a loaded RewardedAd, rewarded CTAs stay hidden
+    expect(ads.isRewardedAdReady, isFalse);
+    expect(ads.isRewardedAdFeatureEnabled, isFalse);
+    expect(ads.isTempProRewardFeatureEnabled, isFalse);
+  });
+
+  testWidgets(
+      'Paywall comparison matrix and 10-min Exit-Intent Rewarded PRO downsell work end-to-end',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({'onboarding_done': true});
+    final config = RemoteMonetizationConfig();
+    final analytics = RoasAnalyticsService();
+    final ads = AdMonetizationService(
+      analytics,
+      config: config,
+      adsEnabled: true,
+      enablePlatformSdk: false,
+      debugRewardedOverride: (_) async => true,
+    );
+    final controller = AppController(
+      repository: QuestionRepository(),
+      analytics: analytics,
+      ads: ads,
+      subscriptions: SubscriptionService(
+        analytics,
+        allowSimulatorFallback: false,
+        enablePlatformBilling: false,
+      ),
+      remoteConfig: config,
+    );
+    await tester.runAsync(() => controller.initialize());
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (ctx) => Center(
+              child: ElevatedButton(
+                onPressed: () => PaywallSheet.show(
+                  ctx,
+                  controller: controller,
+                  triggerScreen: 'test_exit_offer',
+                ),
+                child: const Text('Open Paywall'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Open Paywall'));
+    await tester.pumpAndSettle();
+
+    // Comparison matrix renders PRO vs ÜCRETSİZ columns
+    expect(find.byType(PaywallSheet), findsOneWidget);
+    expect(find.text('ÖZELLİKLER'), findsOneWidget);
+    expect(find.text('PRO'), findsOneWidget);
+    expect(find.text('ÜCRETSİZ'), findsOneWidget);
+    expect(find.text('Tamamen Reklamsız Deneyim'), findsOneWidget);
+
+    // Closing paywall triggers the 10-min Exit-Intent Rewarded PRO dialog
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.pumpAndSettle();
+
+    expect(find.text('10 Dakika Reklamsız PRO Dene!'), findsOneWidget);
+    expect(find.text('1 Video İzle → 10 Dk PRO Aç'), findsOneWidget);
+
+    // Accepting the offer grants 10-min Temp PRO & shows celebration dialog
+    await tester.tap(find.text('1 Video İzle → 10 Dk PRO Aç'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tebrikler! 10 Dk PRO Aktif'), findsOneWidget);
+    expect(controller.isPro, isTrue);
+    expect(controller.isTempProActive, isTrue);
+    expect(controller.hasPermanentPro, isFalse);
+    // 24h cooldown prevents spamming exit-intent offer again
+    expect(controller.canShowPaywallExitOffer, isFalse);
+
+    await tester.tap(find.text('Çalışmaya Başla'));
+    await tester.pumpAndSettle();
+    controller.dispose();
   });
 }

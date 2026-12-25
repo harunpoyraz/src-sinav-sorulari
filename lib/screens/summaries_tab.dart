@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/ad_widgets.dart';
 import '../widgets/visual_signs_cards.dart';
 
 class SummariesTab extends StatefulWidget {
@@ -108,18 +109,25 @@ class _SummariesTabState extends State<SummariesTab> {
         ],
       ),
       const SizedBox(height: 10),
-      ...summaries.map((sheet) {
-        return Padding(
+      for (var i = 0; i < summaries.length; i++) ...[
+        if (i == 2)
+          InlineNativeAdCard(
+            controller: widget.controller,
+            placement: 'guide_summaries',
+            size: NativeCardSize.compact,
+            margin: const EdgeInsets.only(bottom: 12),
+          ),
+        Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: Card(
             child: ExpansionTile(
-              initiallyExpanded: sheet.id == summaries.first.id,
+              initiallyExpanded: summaries[i].id == summaries.first.id,
               leading: CircleAvatar(
                 backgroundColor: AppTheme.emerald.withValues(alpha: 0.14),
-                child: Icon(sheet.icon, color: AppTheme.emerald, size: 20),
+                child: Icon(summaries[i].icon, color: AppTheme.emerald, size: 20),
               ),
               title: Text(
-                sheet.title,
+                summaries[i].title,
                 style: TextStyle(
                   fontSize: 14.5,
                   fontWeight: FontWeight.w800,
@@ -127,14 +135,14 @@ class _SummariesTabState extends State<SummariesTab> {
                 ),
               ),
               subtitle: Text(
-                sheet.subtitle,
+                summaries[i].subtitle,
                 style: TextStyle(
                   fontSize: 12,
                   color: AppTheme.textSecondary(context),
                 ),
               ),
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              children: sheet.sections.map((section) {
+              children: summaries[i].sections.map((section) {
                 return Padding(
                   padding: const EdgeInsets.only(top: 10),
                   child: Column(
@@ -186,8 +194,8 @@ class _SummariesTabState extends State<SummariesTab> {
               }).toList(),
             ),
           ),
-        );
-      }),
+        ),
+      ],
     ];
   }
 
@@ -244,8 +252,15 @@ class _SummariesTabState extends State<SummariesTab> {
         ],
       ),
       const SizedBox(height: 10),
-      ...results.take(40).map((q) {
-        return Padding(
+      for (var i = 0; i < (results.length > 40 ? 40 : results.length); i++) ...[
+        if (i == 2)
+          InlineNativeAdCard(
+            controller: widget.controller,
+            placement: 'guide_search',
+            size: NativeCardSize.compact,
+            margin: const EdgeInsets.only(bottom: 10),
+          ),
+        Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: Card(
             child: ExpansionTile(
@@ -253,7 +268,7 @@ class _SummariesTabState extends State<SummariesTab> {
                   const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
               childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
               title: Text(
-                q.question,
+                results[i].question,
                 style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w700,
@@ -263,7 +278,7 @@ class _SummariesTabState extends State<SummariesTab> {
               subtitle: Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
-                  '${q.topic} · ${q.srcTypes.join(", ")}',
+                  '${results[i].topic} · ${results[i].srcTypes.join(", ")}',
                   style: TextStyle(
                     fontSize: 11.5,
                     color: AppTheme.textSecondary(context),
@@ -274,7 +289,7 @@ class _SummariesTabState extends State<SummariesTab> {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Doğru Cevap: ${String.fromCharCode(65 + q.correctIndex)}) ${q.options[q.correctIndex]}',
+                    'Doğru Cevap: ${String.fromCharCode(65 + results[i].correctIndex)}) ${results[i].options[results[i].correctIndex]}',
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
@@ -291,7 +306,7 @@ class _SummariesTabState extends State<SummariesTab> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
-                    q.explanation,
+                    results[i].explanation,
                     style: TextStyle(
                       fontSize: 12.5,
                       color: AppTheme.textPrimary(context),
@@ -302,8 +317,8 @@ class _SummariesTabState extends State<SummariesTab> {
               ],
             ),
           ),
-        );
-      }),
+        ),
+      ],
     ];
   }
 }

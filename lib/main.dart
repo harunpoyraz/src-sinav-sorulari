@@ -4,6 +4,7 @@ import 'data/question_repository.dart';
 import 'screens/main_shell.dart';
 import 'screens/onboarding_screen.dart';
 import 'services/firebase_bootstrap.dart';
+import 'services/remote_monetization_config.dart';
 import 'services/roas_services.dart';
 import 'state/app_controller.dart';
 import 'theme/app_theme.dart';
@@ -11,11 +12,13 @@ import 'theme/app_theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await FirebaseBootstrap.initialize();
+  final remoteConfig = RemoteMonetizationConfig();
   final analytics = RoasAnalyticsService();
   final controller = AppController(
     repository: QuestionRepository(),
     analytics: analytics,
-    ads: AdMonetizationService(analytics),
+    remoteConfig: remoteConfig,
+    ads: AdMonetizationService(analytics, config: remoteConfig),
     subscriptions: SubscriptionService(analytics),
   );
   runApp(SrcSinavApp(controller: controller));
@@ -30,11 +33,31 @@ class SrcSinavApp extends StatefulWidget {
   State<SrcSinavApp> createState() => _SrcSinavAppState();
 }
 
-class _SrcSinavAppState extends State<SrcSinavApp> {
+class _SrcSinavAppState extends State<SrcSinavApp>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     widget.controller.initialize();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      widget.controller.ads.onAppBackgrounded();
+    } else if (state == AppLifecycleState.resumed) {
+      if (widget.controller.isInitialized &&
+          widget.controller.hasCompletedOnboarding) {
+        widget.controller.ads.onAppResumed(isPro: widget.controller.isPro);
+      }
+    }
   }
 
   @override

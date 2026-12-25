@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
@@ -6,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/question_repository.dart';
 import '../models/src_models.dart';
+import '../services/remote_monetization_config.dart';
 import '../services/roas_services.dart';
 
 class AppController extends ChangeNotifier {
@@ -14,13 +16,16 @@ class AppController extends ChangeNotifier {
     required this.analytics,
     required this.ads,
     required this.subscriptions,
+    RemoteMonetizationConfig? remoteConfig,
     bool? allowDebugOverrides,
-  }) : _allowDebugOverrides = allowDebugOverrides ?? kDebugMode;
+  })  : remoteConfig = remoteConfig ?? ads.config,
+        _allowDebugOverrides = allowDebugOverrides ?? kDebugMode;
 
   final QuestionRepository repository;
   final RoasAnalyticsService analytics;
   final AdMonetizationService ads;
   final SubscriptionService subscriptions;
+  final RemoteMonetizationConfig remoteConfig;
   final bool _allowDebugOverrides;
 
   bool get isDebugOverridesEnabled => kDebugMode && _allowDebugOverrides;
@@ -54,6 +59,12 @@ class AppController extends ChangeNotifier {
   static const _kFontScale = 'font_scale';
   static const _kStreakCount = 'streak_count';
   static const _kLastStudyDate = 'last_study_date';
+  static const _kTempProUntilMs = 'temp_pro_until_ms';
+  static const _kTempProExpiredNotified = 'temp_pro_expired_notified';
+  static const _kLastPaywallExitOfferMs = 'last_paywall_exit_offer_ms';
+  static const _kFirstExamPaywallShown = 'first_exam_paywall_shown';
+  static const _kTaichiRevUsd = 'taichi_accumulated_rev_usd';
+  static const _kTaichiAdCount = 'taichi_ad_count';
 
   SharedPreferences? _prefs;
   bool _initialized = false;
@@ -62,6 +73,12 @@ class AppController extends ChangeNotifier {
   DateTime _examDate = DateTime.now().add(const Duration(days: 14));
   bool _isPro = false;
   String? _proPackageId;
+  DateTime? _tempProUntil;
+  bool _tempProExpiredNotified = true;
+  DateTime? _lastPaywallExitOfferAt;
+  bool _firstExamPaywallShown = false;
+  Timer? _tempProExpiryTimer;
+
   String _dailyDateKey = '';
   int _dailyExamsUsed = 0;
   int _extraUnlockedExams = 0;
@@ -81,7 +98,45 @@ class AppController extends ChangeNotifier {
   bool get hasCompletedOnboarding => _hasCompletedOnboarding;
   SrcType get selectedSrcType => _selectedSrcType;
   DateTime get examDate => _examDate;
-  bool get isPro => _isPro;
+
+  /// Permanent (purchased, restored, or reviewer) PRO entitlement.
+  bool get hasPermanentPro => _isPro;
+
+  /// Temporary ad-free & unlimited PRO unlocked via Rewarded Video (default 10 min).
+  bool get isTempProActive =>
+      !_isPro &&
+      _tempProUntil != null &&
+      DateTime.now().isBefore(_tempProUntil!);
+
+  /// Effective PRO state across the entire app (permanent OR active temporary PRO).
+  bool get isPro => _isPro || isTempProActive;
+
+  Duration get tempProRemaining {
+    if (!isTempProActive || _tempProUntil == null) return Duration.zero;
+    final diff = _tempProUntil!.difference(DateTime.now());
+    return diff.isNegative ? Duration.zero : diff;
+  }
+
+  /// True once a rewarded Temp PRO pass has elapsed and the user hasn't yet seen
+  /// the "Ücretsiz PRO Süren Doldu!" prompt (never interrupts an active exam).
+  bool get shouldShowTempProExpiredPrompt =>
+      !_isPro &&
+      !ads.isInActiveExam &&
+      _tempProUntil != null &&
+      !DateTime.now().isBefore(_tempProUntil!) &&
+      !_tempProExpiredNotified;
+
+  /// Whether closing `PaywallSheet` should trigger the exit-intent Rewarded Temp PRO offer.
+  bool get canShowPaywallExitOffer {
+    if (isPro) return false;
+    if (!ads.isTempProRewardFeatureEnabled) return false;
+    if (!remoteConfig.offerOnPaywallClose) return false;
+    if (_lastPaywallExitOfferAt == null) return true;
+    final cooldown =
+        Duration(hours: remoteConfig.offerOnPaywallCloseCooldownHours);
+    return DateTime.now().difference(_lastPaywallExitOfferAt!) >= cooldown;
+  }
+
   bool get isReviewerProSession => _proPackageId == reviewerAccessPackageId;
   String? get proPackageId => _proPackageId;
   String get abPaywallVariant => _abPaywallVariant;
@@ -105,23 +160,21 @@ class AppController extends ChangeNotifier {
 
   int get remainingFreeExamsToday {
     _syncDailyCounterIfNeeded();
-    if (_isPro) return 999;
+    if (isPro) return 999;
     final totalAllowed = freeDailyExamLimit + _extraUnlockedExams;
     return max(0, totalAllowed - _dailyExamsUsed);
   }
 
-  bool get canStartOfficialExam => _isPro || remainingFreeExamsToday > 0;
+  bool get canStartOfficialExam => isPro || remainingFreeExamsToday > 0;
 
   List<Question> get activeQuestions =>
       repository.questionsFor(_selectedSrcType);
 
-  List<Question> get activeMistakeQuestions => activeQuestions
-      .where((q) => _mistakeIds.contains(q.id))
-      .toList();
+  List<Question> get activeMistakeQuestions =>
+      activeQuestions.where((q) => _mistakeIds.contains(q.id)).toList();
 
-  List<Question> get activeFavoriteQuestions => activeQuestions
-      .where((q) => _favoriteIds.contains(q.id))
-      .toList();
+  List<Question> get activeFavoriteQuestions =>
+      activeQuestions.where((q) => _favoriteIds.contains(q.id)).toList();
 
   /// Readiness score (0-100%) combining question-bank mastery and recent exam accuracy.
   int get readinessPercent {
@@ -155,6 +208,8 @@ class AppController extends ChangeNotifier {
     await repository.loadAll();
     _prefs = await SharedPreferences.getInstance();
 
+    await remoteConfig.initialize();
+
     _hasCompletedOnboarding = _prefs!.getBool(_kOnboardingDone) ?? false;
     _selectedSrcType =
         SrcType.fromKey(_prefs!.getString(_kSelectedSrc) ?? SrcType.src4.key);
@@ -167,6 +222,22 @@ class AppController extends ChangeNotifier {
 
     _isPro = _prefs!.getBool(_kIsPro) ?? false;
     _proPackageId = _prefs!.getString(_kProPackageId);
+
+    final tempUntilMs = _prefs!.getInt(_kTempProUntilMs);
+    if (tempUntilMs != null && tempUntilMs > 0) {
+      _tempProUntil = DateTime.fromMillisecondsSinceEpoch(tempUntilMs);
+    }
+    _tempProExpiredNotified =
+        _prefs!.getBool(_kTempProExpiredNotified) ?? true;
+
+    final lastExitOfferMs = _prefs!.getInt(_kLastPaywallExitOfferMs);
+    if (lastExitOfferMs != null && lastExitOfferMs > 0) {
+      _lastPaywallExitOfferAt =
+          DateTime.fromMillisecondsSinceEpoch(lastExitOfferMs);
+    }
+    _firstExamPaywallShown =
+        _prefs!.getBool(_kFirstExamPaywallShown) ?? false;
+
     _isDarkMode = _prefs!.getBool(_kDarkMode) ?? false;
     _fontScale = (_prefs!.getDouble(_kFontScale) ?? 1.0).clamp(0.9, 1.3);
     _studyStreakDays = _prefs!.getInt(_kStreakCount) ?? 1;
@@ -213,6 +284,13 @@ class AppController extends ChangeNotifier {
           .toList(),
     );
 
+    analytics.hydrateTaichiState(
+      accumulatedRevenueUsd: _prefs!.getDouble(_kTaichiRevUsd) ?? 0.0,
+      totalAdCount: _prefs!.getInt(_kTaichiAdCount) ?? 0,
+    );
+    ads.attachTaichiChangeListener(_persistTaichiAndLogs);
+    ads.attachAvailabilityListener(notifyListeners);
+
     await subscriptions.initialize(
       onEntitlementGranted: _handleEntitlementGranted,
       onEntitlementRevoked: _handleEntitlementRevoked,
@@ -221,14 +299,33 @@ class AppController extends ChangeNotifier {
     );
     await ads.initialize();
 
+    _scheduleTempProExpiryTimer();
+
     await analytics.setUserProperties(
       srcType: _selectedSrcType,
-      isPro: _isPro,
+      isPro: isPro,
       abVariant: _abPaywallVariant,
     );
 
     _initialized = true;
     notifyListeners();
+  }
+
+  void _persistTaichiAndLogs() {
+    _prefs?.setDouble(_kTaichiRevUsd, analytics.taichiAccumulatedRevenueUsd);
+    _prefs?.setInt(_kTaichiAdCount, analytics.taichiAdImpressionCount);
+    unawaited(_persistLogs());
+  }
+
+  void _scheduleTempProExpiryTimer() {
+    _tempProExpiryTimer?.cancel();
+    _tempProExpiryTimer = null;
+    if (!isTempProActive || _tempProUntil == null) return;
+    final remaining = _tempProUntil!.difference(DateTime.now());
+    if (remaining <= Duration.zero) return;
+    _tempProExpiryTimer = Timer(remaining + const Duration(milliseconds: 250), () {
+      notifyListeners();
+    });
   }
 
   Future<void> _handleEntitlementGranted(
@@ -237,8 +334,12 @@ class AppController extends ChangeNotifier {
   ) async {
     _isPro = true;
     _proPackageId = productId;
+    _tempProExpiryTimer?.cancel();
+    _tempProExpiryTimer = null;
+    _tempProExpiredNotified = true;
     await _prefs?.setBool(_kIsPro, true);
     await _prefs?.setString(_kProPackageId, productId);
+    await _prefs?.setBool(_kTempProExpiredNotified, true);
     await analytics.setUserProperties(
       srcType: _selectedSrcType,
       isPro: true,
@@ -256,14 +357,73 @@ class AppController extends ChangeNotifier {
     await _prefs?.remove(_kProPackageId);
     await analytics.setUserProperties(
       srcType: _selectedSrcType,
-      isPro: false,
+      isPro: isPro,
       abVariant: _abPaywallVariant,
     );
     notifyListeners();
   }
 
+  /// Grants temporary ad-free & unlimited PRO (default 10 minutes) upon watching
+  /// a Rewarded Video — mirrors Prank Sounds' high-ROAS rewarded PRO loop.
+  Future<bool> activateTempProViaRewardedAd({required String placement}) async {
+    final watched = await ads.showRewardedVideo(placement: placement);
+    if (!watched) return false;
+    await grantTempProDuration(
+      Duration(minutes: remoteConfig.rewardedTempProMinutes),
+      sourcePlacement: placement,
+    );
+    return true;
+  }
+
+  /// Activates a Temporary PRO window directly (called after rewarded completion
+  /// or by debug/unit tests). Never logs fake `in_app_purchase` revenue.
+  Future<void> grantTempProDuration(
+    Duration duration, {
+    required String sourcePlacement,
+  }) async {
+    _tempProUntil = DateTime.now().add(duration);
+    _tempProExpiredNotified = false;
+    await _prefs?.setInt(_kTempProUntilMs, _tempProUntil!.millisecondsSinceEpoch);
+    await _prefs?.setBool(_kTempProExpiredNotified, false);
+    _scheduleTempProExpiryTimer();
+
+    analytics.logEvent('temp_pro_unlocked', {
+      'duration_minutes': duration.inMinutes,
+      'placement': sourcePlacement,
+      'src_type': _selectedSrcType.key,
+    });
+    await _persistLogs();
+    notifyListeners();
+  }
+
+  Future<void> markTempProExpiredNotified() async {
+    _tempProExpiredNotified = true;
+    await _prefs?.setBool(_kTempProExpiredNotified, true);
+    notifyListeners();
+  }
+
+  Future<void> markPaywallExitOfferShown() async {
+    _lastPaywallExitOfferAt = DateTime.now();
+    await _prefs?.setInt(
+      _kLastPaywallExitOfferMs,
+      _lastPaywallExitOfferAt!.millisecondsSinceEpoch,
+    );
+  }
+
+  bool shouldTriggerPostFirstExamPaywall(ExamResult result) {
+    if (isPro || _firstExamPaywallShown) return false;
+    if (!remoteConfig.paywallAfterFirstExam) return false;
+    return _examHistory.length == 1 && result.score < 70;
+  }
+
+  Future<void> markFirstExamPaywallShown() async {
+    _firstExamPaywallShown = true;
+    await _prefs?.setBool(_kFirstExamPaywallShown, true);
+  }
+
   @override
   void dispose() {
+    _tempProExpiryTimer?.cancel();
     subscriptions.dispose();
     ads.dispose();
     super.dispose();
@@ -324,7 +484,7 @@ class AppController extends ChangeNotifier {
     await _prefs?.setString(_kSelectedSrc, type.key);
     await analytics.setUserProperties(
       srcType: _selectedSrcType,
-      isPro: _isPro,
+      isPro: isPro,
       abVariant: _abPaywallVariant,
     );
     notifyListeners();
@@ -360,7 +520,7 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> recordExamStarted(ExamMode mode) async {
-    if (mode == ExamMode.officialSimulation && !_isPro) {
+    if (mode == ExamMode.officialSimulation && !isPro) {
       _syncDailyCounterIfNeeded();
       _dailyExamsUsed += 1;
       await _prefs?.setInt(_kDailyUsed, _dailyExamsUsed);
@@ -368,7 +528,7 @@ class AppController extends ChangeNotifier {
     analytics.logEvent('exam_started', {
       'src_type': _selectedSrcType.key,
       'mode': mode.name,
-      'is_pro': _isPro,
+      'is_pro': isPro,
     });
     await _persistLogs();
     notifyListeners();
@@ -506,10 +666,13 @@ class AppController extends ChangeNotifier {
     return watched;
   }
 
-  Future<void> triggerPostExamInterstitial() async {
+  Future<void> triggerPostExamInterstitial({
+    ExamMode mode = ExamMode.officialSimulation,
+  }) async {
     await ads.showPostExamInterstitial(
-      isPro: _isPro,
+      isPro: isPro,
       placement: 'post_exam_result',
+      mode: mode,
     );
     await _persistLogs();
     notifyListeners();
@@ -517,7 +680,6 @@ class AppController extends ChangeNotifier {
 
   /// Unlocks PRO features for Google Play Store reviewers using the private
   /// code provided exclusively in Play Console -> Sign-in credentials.
-  /// Intentionally emits ZERO `in_app_purchase` revenue events so tROAS stays clean.
   Future<bool> activateReviewerPro(String inputCode) async {
     final normalized = inputCode.trim().toUpperCase();
     if (normalized.isEmpty ||

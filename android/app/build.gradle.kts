@@ -71,8 +71,19 @@ android {
             } else {
                 signingConfigs.getByName("debug")
             }
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
+}
+
+dependencies {
+    // Override outdated androidx.work:work-runtime:2.7.0 (and room-runtime:2.2.5)
+    // pulled transitively by play-services-ads, which crashes on startup under R8 full mode
+    // and lacks Android 12-16 WorkManager fixes.
+    implementation("androidx.work:work-runtime:2.12.0")
 }
 
 kotlin {

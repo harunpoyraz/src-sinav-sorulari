@@ -9,23 +9,40 @@ import '../models/src_models.dart';
 import 'admob_driver_stub.dart'
     if (dart.library.io) 'admob_driver_mobile.dart';
 import 'firebase_bootstrap.dart';
+import 'remote_monetization_config.dart';
 
 /// Production ROAS & tROAS Analytics Gateway powered by Firebase Analytics (GA4).
 ///
 /// Automatically dispatches:
 /// - Custom funnel events (`onboarding_complete`, `exam_started`, `exam_completed`, `paywall_viewed`)
 /// - Canonical GA4 `purchase` event (`logPurchase`) for Google Ads tROAS bidding
-/// - `ad_impression` (ILRD value in TRY) for Google Ads tROAS for Ad Revenue
-/// - User properties (`src_type`, `is_pro`, `ab_variant`) for GA4 cohort breakdown
+/// - `ad_impression` + placement-specific `ad_impr_<placement>` events (ILRD revenue)
+/// - **Taichi Cumulative Ad-Revenue Milestones** (`troas_ad_rev_milestone` &
+///   `troas_ad_count_milestone`) for Google Ads tROAS for Ad Revenue optimization
+/// - User properties (`src_type`, `is_pro`, `ab_paywall_variant`) for GA4 cohort breakdown
 class RoasAnalyticsService {
   final List<RoasEventLog> _logs = [];
 
+  double _taichiAccumulatedRevenueUsd = 0.0;
+  int _taichiAdImpressionCount = 0;
+
   List<RoasEventLog> get recentLogs => List.unmodifiable(_logs.reversed);
+  double get taichiAccumulatedRevenueUsd => _taichiAccumulatedRevenueUsd;
+  int get taichiAdImpressionCount => _taichiAdImpressionCount;
 
   void hydrateLogs(List<RoasEventLog> persisted) {
     _logs
       ..clear()
       ..addAll(persisted);
+  }
+
+  void hydrateTaichiState({
+    required double accumulatedRevenueUsd,
+    required int totalAdCount,
+  }) {
+    _taichiAccumulatedRevenueUsd =
+        accumulatedRevenueUsd < 0 ? 0.0 : accumulatedRevenueUsd;
+    _taichiAdImpressionCount = totalAdCount < 0 ? 0 : totalAdCount;
   }
 
   RoasEventLog logEvent(String name, Map<String, Object> params) {
@@ -35,11 +52,69 @@ class RoasAnalyticsService {
       params: params,
     );
     _logs.add(entry);
-    if (_logs.length > 80) {
+    if (_logs.length > 100) {
       _logs.removeAt(0);
     }
     unawaited(_dispatchToFirebase(entry));
     return entry;
+  }
+
+  /// Records a genuine ILRD ad impression and updates Taichi cumulative tROAS buckets.
+  /// Returns true if a milestone threshold was crossed.
+  bool recordTaichiAdRevenue({
+    required String adFormat,
+    required String placement,
+    required double value,
+    required String currencyCode,
+    required RemoteMonetizationConfig config,
+  }) {
+    final cleanValue = double.parse(value.toStringAsFixed(6));
+    logEvent('ad_impression', {
+      'ad_platform': 'AdMob',
+      'ad_format': adFormat,
+      'placement': placement,
+      'value': cleanValue,
+      'currency': currencyCode,
+    });
+
+    final sanitizedPlacement = placement.replaceAll(RegExp(r'[^a-zA-Z0-9_]'), '_');
+    logEvent('ad_impr_$sanitizedPlacement', {
+      'ad_format': adFormat,
+      'value': cleanValue,
+      'currency': currencyCode,
+    });
+
+    _taichiAdImpressionCount += 1;
+    var milestoneTriggered = false;
+
+    if (config.taichiAdCountThreshold > 0 &&
+        _taichiAdImpressionCount == config.taichiAdCountThreshold) {
+      milestoneTriggered = true;
+      logEvent('troas_ad_count_milestone', {
+        'ad_count': _taichiAdImpressionCount,
+        'currency': currencyCode,
+        'value': double.parse(_taichiAccumulatedRevenueUsd.toStringAsFixed(6)),
+      });
+    }
+
+    // Approximate USD bucket when currency is USD (default AdMob ILRD currency)
+    if (currencyCode.toUpperCase() == 'USD' && value > 0) {
+      _taichiAccumulatedRevenueUsd += value;
+      final threshold = config.taichiRevenueThresholdUsd;
+      if (threshold > 0 && _taichiAccumulatedRevenueUsd >= threshold) {
+        final reported = _taichiAccumulatedRevenueUsd;
+        _taichiAccumulatedRevenueUsd = 0.0;
+        milestoneTriggered = true;
+        logEvent('troas_ad_rev_milestone', {
+          'value': double.parse(reported.toStringAsFixed(6)),
+          'currency': 'USD',
+          'ad_count': _taichiAdImpressionCount,
+          'threshold': threshold,
+        });
+      }
+    }
+
+    return milestoneTriggered;
   }
 
   Future<void> setUserProperties({
@@ -117,90 +192,244 @@ class RoasAnalyticsService {
   }
 }
 
-/// Google Mobile Ads (AdMob) Monetization controller with master kill-switch.
+/// Multi-Format Google Mobile Ads (AdMob) Monetization Engine controlled via
+/// [RemoteMonetizationConfig] with 6 dedicated placement units:
+/// 1. `appOpenUnitId` — Warm-resume App Open Ad (preloaded, anti-collision)
+/// 2. `bannerUnitId` — Main shell Anchored Adaptive or Collapsible Banner
+/// 3. `homeNativeUnitId` — Home tab inline/sticky Material 3 Native Ad
+/// 4. `guideNativeUnitId` — Guide & Exam Result inline Native Ad
+/// 5. `interstitialUnitId` — Preloaded post-exam Interstitial Ad
+/// 6. `rewardedUnitId` — Rewarded Video (10-min Temp PRO, +1 Exam, Explanations)
 ///
-/// Current release state (`defaultAdsEnabled = false`):
-/// - `google_mobile_ads` SDK is installed and fully wired for Android/iOS.
-/// - No ads are requested, loaded, or shown while `adsEnabled == false`.
-/// - Zero fabricated `ad_impression` events are sent to Firebase / Google Ads.
-/// - Rewarded-video UI buttons automatically stay hidden until ads are enabled.
-///
-/// To activate ads later:
-/// 1. Set your real AdMob Android App ID in `android/admob.properties` (or `AndroidManifest.xml`).
-/// 2. Add your real Interstitial & Rewarded Ad Unit IDs below (or via `--dart-define`).
-/// 3. Flip `defaultAdsEnabled = true`.
+/// Safety guarantees:
+/// - In Debug builds (`kDebugMode`), resolves Google's official Android Test Ad Unit IDs
+///   automatically so every placement can be verified live on an emulator/device.
+/// - In Release builds (`!kDebugMode`), NEVER uses test IDs; each placement activates
+///   only when its live AdMob Ad Unit ID is supplied via `--dart-define` (or constants).
+/// - Zero ads are requested, shown, or logged while `isPro` (permanent OR Temp PRO)
+///   or while `isInActiveExam == true`.
 class AdMonetizationService {
   AdMonetizationService(
     this._analytics, {
-    this.adsEnabled = defaultAdsEnabled,
+    RemoteMonetizationConfig? config,
+    bool? adsEnabled,
+    this.enablePlatformSdk = true,
+    String? appOpenUnitId,
+    String? bannerUnitId,
+    String? homeNativeUnitId,
+    String? guideNativeUnitId,
     String? interstitialUnitId,
     String? rewardedUnitId,
-  })  : _interstitialUnitId =
-            interstitialUnitId ?? _resolveInterstitialUnitId(),
-        _rewardedUnitId = rewardedUnitId ?? _resolveRewardedUnitId() {
+    this._debugRewardedOverride,
+    this._onTaichiStateChanged,
+  })  : _config = config ?? RemoteMonetizationConfig(),
+        _explicitAdsEnabled = adsEnabled,
+        _appOpenUnitId =
+            appOpenUnitId ?? _resolveUnitId(_liveAppOpenId, _testAppOpenId),
+        _bannerUnitId =
+            bannerUnitId ?? _resolveUnitId(_liveBannerId, _testBannerId),
+        _homeNativeUnitId =
+            homeNativeUnitId ?? _resolveUnitId(_liveHomeNativeId, _testNativeId),
+        _guideNativeUnitId =
+            guideNativeUnitId ?? _resolveUnitId(_liveGuideNativeId, _testNativeId),
+        _interstitialUnitId = interstitialUnitId ??
+            _resolveUnitId(_liveInterstitialId, _testInterstitialId),
+        _rewardedUnitId =
+            rewardedUnitId ?? _resolveUnitId(_liveRewardedId, _testRewardedId) {
     _driver = PlatformAdMobDriver(
+      appOpenUnitId: _appOpenUnitId,
       interstitialUnitId: _interstitialUnitId,
       rewardedUnitId: _rewardedUnitId,
       onPaidImpression: _handlePaidImpression,
     );
   }
 
-  /// Master switch: Keep `false` until live AdMob IDs are configured.
-  static const bool defaultAdsEnabled = false;
+  // Live Android AdMob Ad Unit IDs (can be overridden via --dart-define).
+  // Verified formats in AdMob Console for ca-app-pub-8579841777334675~8398775163:
+  // - App Open:     /1150840532 (Uygulama açıkken)
+  // - Banner:       /9272873130 (Banner)
+  // - Home Native:  /4567341363 (Yerel gelişmiş — ANASAYFA)
+  // - Guide Native: /8207203479 (Yerel gelişmiş — Rehber & Sınav Sonucu)
+  // - Interstitial: /6590869475 (Geçiş)
+  // - Rewarded:     /3828974765 (Ödüllü)
+  static const String _liveAppOpenId = String.fromEnvironment(
+    'ADMOB_ANDROID_APP_OPEN_ID',
+    defaultValue: 'ca-app-pub-8579841777334675/1150840532',
+  );
+  static const String _liveBannerId = String.fromEnvironment(
+    'ADMOB_ANDROID_BANNER_ID',
+    defaultValue: 'ca-app-pub-8579841777334675/9272873130',
+  );
+  static const String _liveHomeNativeId = String.fromEnvironment(
+    'ADMOB_ANDROID_HOME_NATIVE_ID',
+    defaultValue: 'ca-app-pub-8579841777334675/4567341363',
+  );
+  static const String _liveGuideNativeId = String.fromEnvironment(
+    'ADMOB_ANDROID_GUIDE_NATIVE_ID',
+    defaultValue: 'ca-app-pub-8579841777334675/8207203479',
+  );
+  static const String _liveInterstitialId = String.fromEnvironment(
+    'ADMOB_ANDROID_INTERSTITIAL_ID',
+    defaultValue: 'ca-app-pub-8579841777334675/6590869475',
+  );
+  static const String _liveRewardedId = String.fromEnvironment(
+    'ADMOB_ANDROID_REWARDED_ID',
+    defaultValue: 'ca-app-pub-8579841777334675/3828974765',
+  );
 
-  // Replace with live AdMob Android Ad Unit IDs when ready to enable ads:
-  static const String _liveAndroidInterstitialId =
-      String.fromEnvironment('ADMOB_ANDROID_INTERSTITIAL_ID', defaultValue: '');
-  static const String _liveAndroidRewardedId =
-      String.fromEnvironment('ADMOB_ANDROID_REWARDED_ID', defaultValue: '');
-
-  // Official Google AdMob Android Test Ad Unit IDs (used ONLY in debug builds):
-  static const String _debugAndroidInterstitialId =
+  // Official Google AdMob Android Test Ad Unit IDs (used ALWAYS in kDebugMode
+  // so local development never generates live impressions or ban risk):
+  static const String _testAppOpenId =
+      'ca-app-pub-3940256099942544/9257395921';
+  static const String _testBannerId =
+      'ca-app-pub-3940256099942544/9214589741';
+  static const String _testNativeId =
+      'ca-app-pub-3940256099942544/2247696110';
+  static const String _testInterstitialId =
       'ca-app-pub-3940256099942544/1033173712';
-  static const String _debugAndroidRewardedId =
+  static const String _testRewardedId =
       'ca-app-pub-3940256099942544/5224354917';
 
-  static String _resolveInterstitialUnitId() {
-    if (_liveAndroidInterstitialId.isNotEmpty) {
-      return _liveAndroidInterstitialId;
-    }
-    return kDebugMode ? _debugAndroidInterstitialId : '';
-  }
-
-  static String _resolveRewardedUnitId() {
-    if (_liveAndroidRewardedId.isNotEmpty) {
-      return _liveAndroidRewardedId;
-    }
-    return kDebugMode ? _debugAndroidRewardedId : '';
+  static String _resolveUnitId(String liveId, String debugTestId) {
+    if (kDebugMode) return debugTestId;
+    return liveId;
   }
 
   final RoasAnalyticsService _analytics;
-  final bool adsEnabled;
+  final RemoteMonetizationConfig _config;
+  final bool? _explicitAdsEnabled;
+  final bool enablePlatformSdk;
+  final String _appOpenUnitId;
+  final String _bannerUnitId;
+  final String _homeNativeUnitId;
+  final String _guideNativeUnitId;
   final String _interstitialUnitId;
   final String _rewardedUnitId;
-  late final PlatformAdMobDriver _driver;
-  DateTime? _lastInterstitialAt;
+  final Future<bool> Function(String placement)? _debugRewardedOverride;
+  VoidCallback? _onTaichiStateChanged;
 
-  static const Duration interstitialCooldown = Duration(minutes: 15);
+  late final PlatformAdMobDriver _driver;
+
+  DateTime? _lastInterstitialAt;
+  DateTime? _lastAppOpenAt;
+  DateTime? _backgroundedAt;
+  bool _isInActiveExam = false;
+  int _completedQuickTestsCount = 0;
+  int _bannerRequestCounter = 0;
+
+  RemoteMonetizationConfig get config => _config;
+  String get bannerUnitId => _bannerUnitId;
+  bool get isInActiveExam => _isInActiveExam;
+  bool get isPrivacyOptionsRequired => _driver.isPrivacyOptionsRequired;
+
+  bool get _hasAnyConfiguredUnit =>
+      _appOpenUnitId.isNotEmpty ||
+      _bannerUnitId.isNotEmpty ||
+      _homeNativeUnitId.isNotEmpty ||
+      _guideNativeUnitId.isNotEmpty ||
+      _interstitialUnitId.isNotEmpty ||
+      _rewardedUnitId.isNotEmpty;
+
+  /// Effective master switch combining explicit override, Remote Config, and unit availability.
+  bool get adsEnabled {
+    if (_explicitAdsEnabled != null) {
+      return _explicitAdsEnabled && _config.adsMasterEnabled;
+    }
+    return _config.adsMasterEnabled && _hasAnyConfiguredUnit;
+  }
+
+  bool get canShowMainBanner =>
+      adsEnabled && _config.homeBannerMode > 0 && _bannerUnitId.isNotEmpty;
+
+  bool canShowNativePlacement(String placement) {
+    if (!adsEnabled) return false;
+    final unitId = nativeUnitIdFor(placement);
+    if (unitId.isEmpty) return false;
+    return switch (placement) {
+      'home_inline' || 'home_top_sticky' => _config.homeNativeEnabled,
+      'guide_summaries' || 'guide_search' => _config.guideNativeEnabled,
+      'exam_result' => _config.resultNativeEnabled,
+      _ => _config.homeNativeEnabled,
+    };
+  }
+
+  String nativeUnitIdFor(String placement) {
+    return switch (placement) {
+      'home_inline' || 'home_top_sticky' => _homeNativeUnitId,
+      _ => _guideNativeUnitId.isNotEmpty ? _guideNativeUnitId : _homeNativeUnitId,
+    };
+  }
+
+  /// True only when a preloaded RewardedAd is actually ready to play (or debug
+  /// test override is wired). Prevents broken/no-fill rewarded buttons during
+  /// Google Play review or low-fill periods.
+  bool get isRewardedAdReady =>
+      (kDebugMode && _debugRewardedOverride != null) ||
+      _driver.hasLoadedRewarded;
 
   /// Whether rewarded-video UI CTAs should be shown to non-PRO users.
   bool get isRewardedAdFeatureEnabled =>
-      adsEnabled && _rewardedUnitId.isNotEmpty;
+      adsEnabled && _rewardedUnitId.isNotEmpty && isRewardedAdReady;
+
+  /// Whether the Temporary Rewarded PRO feature is active for non-PRO users.
+  bool get isTempProRewardFeatureEnabled =>
+      isRewardedAdFeatureEnabled && _config.rewardedTempProEnabled;
 
   String get adStatusLabel {
     if (!adsEnabled) {
-      return 'AdMob SDK kurulu — Reklam gösterimi şimdilik kapalı';
+      return 'AdMob SDK kurulu — Reklamlar devre dışı';
     }
-    return 'AdMob Aktif (Interstitial: ${_driver.hasLoadedInterstitial ? "Hazır" : "Yükleniyor"})';
+    final mode = kDebugMode ? 'Test ID (Debug)' : 'Canlı';
+    return 'AdMob $mode · AppOpen:${_driver.hasLoadedAppOpen ? "✓" : "…"} '
+        'Inter:${_driver.hasLoadedInterstitial ? "✓" : "…"} '
+        'Rew:${_driver.hasLoadedRewarded ? "✓" : "…"}';
+  }
+
+  void attachTaichiChangeListener(VoidCallback listener) {
+    _onTaichiStateChanged = listener;
+  }
+
+  void attachAvailabilityListener(VoidCallback listener) {
+    _driver.onAvailabilityChanged = listener;
+  }
+
+  void setInActiveExam(bool inExam) {
+    _isInActiveExam = inExam;
   }
 
   Future<void> initialize() async {
-    if (!adsEnabled) return;
-    await _driver.initialize();
+    if (!adsEnabled || !enablePlatformSdk) return;
+    await _driver.initialize(preloadAppOpen: _config.appOpenEnabled);
   }
+
+  Future<void> showPrivacyOptionsForm() => _driver.showPrivacyOptionsForm();
 
   void dispose() {
     _driver.dispose();
+  }
+
+  /// Determines whether the next banner load should request a Collapsible Banner
+  /// (mode 2) respecting Remote Config `collapsible_banner_every_n`.
+  bool shouldUseCollapsibleBanner() {
+    if (_config.homeBannerMode != 2) return false;
+    _bannerRequestCounter += 1;
+    final everyN = _config.collapsibleBannerEveryN;
+    return _bannerRequestCounter == 1 ||
+        (_bannerRequestCounter - 1) % everyN == 0;
+  }
+
+  void recordInlinePaidImpression({
+    required String adFormat,
+    required String placement,
+    required double value,
+    required String currencyCode,
+  }) {
+    _handlePaidImpression(
+      adFormat: adFormat,
+      placement: placement,
+      value: value,
+      currencyCode: currencyCode,
+    );
   }
 
   void _handlePaidImpression({
@@ -209,27 +438,102 @@ class AdMonetizationService {
     required double value,
     required String currencyCode,
   }) {
-    _analytics.logEvent('ad_impression', {
-      'ad_platform': 'AdMob',
-      'ad_format': adFormat,
-      'placement': placement,
-      'value': double.parse(value.toStringAsFixed(6)),
-      'currency': currencyCode,
-    });
+    _analytics.recordTaichiAdRevenue(
+      adFormat: adFormat,
+      placement: placement,
+      value: value,
+      currencyCode: currencyCode,
+      config: _config,
+    );
+    _onTaichiStateChanged?.call();
   }
 
-  bool canShowPostExamInterstitial({required bool isPro}) {
-    if (!adsEnabled || isPro || _interstitialUnitId.isEmpty) return false;
+  // ---- App Open Ad (Warm Resume Only + Anti-Collision) ----
+
+  void onAppBackgrounded() {
+    _backgroundedAt = DateTime.now();
+  }
+
+  Future<bool> onAppResumed({required bool isPro}) async {
+    final bgAt = _backgroundedAt;
+    _backgroundedAt = null;
+    if (adsEnabled && enablePlatformSdk && !isPro) {
+      _driver.ensurePreloaded(preloadAppOpen: _config.appOpenEnabled);
+    }
+    if (!adsEnabled ||
+        isPro ||
+        _isInActiveExam ||
+        !_config.appOpenEnabled ||
+        _appOpenUnitId.isEmpty ||
+        bgAt == null) {
+      return false;
+    }
+
+    final bgSeconds = DateTime.now().difference(bgAt).inSeconds;
+    if (bgSeconds < _config.appOpenMinBgSeconds) return false;
+
+    if (_lastAppOpenAt != null &&
+        DateTime.now().difference(_lastAppOpenAt!).inSeconds <
+            _config.appOpenCooldownSeconds) {
+      return false;
+    }
+
+    if (!enablePlatformSdk) return false;
+    final shown = await _driver.showAppOpen();
+    if (shown) {
+      final now = DateTime.now();
+      _lastAppOpenAt = now;
+      // Anti-collision: prevent interstitial from firing right after an App Open ad
+      _pushInterstitialCooldown(const Duration(seconds: 60));
+    }
+    return shown;
+  }
+
+  // ---- Interstitial Ad (Preloaded-Only + Cadence + Cooldown) ----
+
+  void _pushInterstitialCooldown(Duration minimumRemaining) {
+    final desiredFloor = DateTime.now()
+        .subtract(Duration(seconds: _config.interPostExamCooldownSeconds))
+        .add(minimumRemaining);
+    if (_lastInterstitialAt == null ||
+        _lastInterstitialAt!.isBefore(desiredFloor)) {
+      _lastInterstitialAt = desiredFloor;
+    }
+  }
+
+  bool canShowPostExamInterstitial({
+    required bool isPro,
+    ExamMode mode = ExamMode.officialSimulation,
+  }) {
+    if (!adsEnabled ||
+        isPro ||
+        !_config.interPostExamEnabled ||
+        _interstitialUnitId.isEmpty) {
+      return false;
+    }
+
+    if (mode != ExamMode.officialSimulation) {
+      final everyN = _config.interQuickTestEveryN;
+      if (everyN > 1 && _completedQuickTestsCount % everyN != 0) {
+        return false;
+      }
+    }
+
     if (_lastInterstitialAt == null) return true;
-    return DateTime.now().difference(_lastInterstitialAt!) >=
-        interstitialCooldown;
+    return DateTime.now().difference(_lastInterstitialAt!).inSeconds >=
+        _config.interPostExamCooldownSeconds;
   }
 
   Future<bool> showPostExamInterstitial({
     required bool isPro,
     required String placement,
+    ExamMode mode = ExamMode.officialSimulation,
   }) async {
-    if (!canShowPostExamInterstitial(isPro: isPro)) return false;
+    if (mode != ExamMode.officialSimulation) {
+      _completedQuickTestsCount += 1;
+    }
+    if (!canShowPostExamInterstitial(isPro: isPro, mode: mode)) return false;
+    if (!enablePlatformSdk) return false;
     final shown = await _driver.showInterstitial(placement: placement);
     if (shown) {
       _lastInterstitialAt = DateTime.now();
@@ -237,9 +541,24 @@ class AdMonetizationService {
     return shown;
   }
 
+  // ---- Rewarded Video ----
+
   Future<bool> showRewardedVideo({required String placement}) async {
     if (!isRewardedAdFeatureEnabled) return false;
-    return _driver.showRewarded(placement: placement);
+    if (kDebugMode && _debugRewardedOverride != null) {
+      final earned = await _debugRewardedOverride(placement);
+      if (earned) {
+        _pushInterstitialCooldown(const Duration(seconds: 90));
+      }
+      return earned;
+    }
+    if (!enablePlatformSdk) return false;
+    final earned = await _driver.showRewarded(placement: placement);
+    if (earned) {
+      // Anti-collision: never hit user with an interstitial right after watching a Rewarded ad
+      _pushInterstitialCooldown(const Duration(seconds: 90));
+    }
+    return earned;
   }
 }
 
@@ -261,19 +580,12 @@ class PurchaseOutcome {
   final String? transactionId;
 }
 
-/// Real Google Play Billing & Apple StoreKit 2 In-App Purchase service
-/// powered by the official `in_app_purchase` package.
-///
-/// - Automatically queries live localized prices from Google Play Console.
-/// - Listens to `purchaseStream` for completed, pending, restored, and failed purchases.
-/// - Calls mandatory `completePurchase()` acknowledgement (prevents 3-day auto-refund).
-/// - Supports `restorePurchases()` required for store review compliance.
-/// - Cleanly falls back to local Simulator Test Mode on Web or when Play Console
-///   SKUs are not yet created so QA testing works seamlessly everywhere.
 /// Returns currently active/owned product IDs from the store, or `null` if
 /// the store could not be queried (e.g. offline, non-Android, or transient error).
 typedef ActiveEntitlementFetcher = Future<Set<String>?> Function();
 
+/// Real Google Play Billing & Apple StoreKit 2 In-App Purchase service
+/// powered by the official `in_app_purchase` package.
 class SubscriptionService {
   SubscriptionService(
     this._analytics, {
@@ -382,8 +694,6 @@ class SubscriptionService {
         debugPrint('[IAP] Play Console missing SKUs: ${response.notFoundIDs}');
       }
 
-      // Verify active subscriptions (e.g. src_weekly_pro expiry/cancellation)
-      // and auto-restore owned one-time packs on startup.
       await syncEntitlementsWithStore(
         currentlyHasPro: currentlyHasPro,
         preserveReviewerSession: preserveReviewerSession,
@@ -396,17 +706,12 @@ class SubscriptionService {
     }
   }
 
-  /// Queries Google Play for currently active subscriptions and owned non-consumables.
-  /// - Grants/restores PRO if any known SKU is active.
-  /// - Revokes stale cached PRO if Google Play authoritatively returns zero active SKUs
-  ///   (handles canceled/expired `src_weekly_pro` subscriptions and refunded packs).
-  /// - Leaves cached PRO untouched when offline or when Google Play returns a query error.
   Future<void> syncEntitlementsWithStore({
     required bool currentlyHasPro,
     bool preserveReviewerSession = false,
   }) async {
     final activeIds = await _fetchActiveProductIds();
-    if (activeIds == null) return; // Offline or transient error -> keep cache safe
+    if (activeIds == null) return;
 
     final owned = activeIds.where(allProductIds.contains).toSet();
     if (owned.isNotEmpty) {
@@ -480,7 +785,7 @@ class SubscriptionService {
     final flagshipId = variant == 'B' ? skuPassPack149 : skuPassPack179;
     final flagshipFallbackPrice = variant == 'B' ? 149.99 : 179.99;
 
-    final rawList = [
+    return [
       PaywallPackage(
         id: skuWeeklyPro,
         title: 'Haftalık Acil Paket',
@@ -512,7 +817,6 @@ class SubscriptionService {
         isRecommended: false,
       ),
     ];
-    return rawList;
   }
 
   double _resolveNumericPrice(String productId, double fallback) {
@@ -584,7 +888,6 @@ class SubscriptionService {
       }
     }
 
-    // Release / Profile builds NEVER unlock PRO without a live store purchase.
     if (!isSimulatorFallbackEnabled) {
       return PurchaseOutcome(
         success: false,
@@ -596,7 +899,6 @@ class SubscriptionService {
       );
     }
 
-    // Debug-only Simulator Fallback (tree-shaken in Release builds via kDebugMode)
     await Future<void>.delayed(const Duration(milliseconds: 500));
     final simulatedTx = 'sim_${DateTime.now().millisecondsSinceEpoch}';
     _analytics.logEvent('in_app_purchase', {

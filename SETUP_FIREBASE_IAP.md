@@ -43,28 +43,67 @@ Google Play Console → Uygulaman → **Para kazanma (Monetize)** altında şu *
 
 ---
 
-## 3. Google Ads (`3994367193`) tROAS Bağlantısı
+## 3. Google Ads (`3994367193`) tROAS & Taichi Bağlantısı
 
 1. Firebase Console → **Proje Ayarları → Entegrasyonlar → Google Ads** → Hesap ID **`3994367193`** ile bağla.
 2. Firebase **Analytics → Olaylar** ekranında şu olayları **Önemli Olay (Conversion)** olarak işaretle:
    - `purchase` *(otomatik `logPurchase` ile `value` + `TRY` gönderilir)*
-   - `ad_impression` *(ödüllü ve geçiş reklamı gelir değeri)*
+   - `ad_impression` *(her gerçek ILRD reklam gösterimi)*
+   - `troas_ad_rev_milestone` *(Taichi kümülatif reklam geliri eşiği — varsayılan \$0.05 USD)*
+   - `troas_ad_count_milestone` *(Taichi 10 reklam gösterimi eşiği)*
    - `exam_completed` *(Faz 1 sinyal toplama için)*
-3. Google Ads → **Hedefler → Dönüşümler → Yeni Dönüşüm İşlemi → Uygulama → Google Analytics 4 Mülkleri** üzerinden bu 3 dönüşümü içe aktar ve Google App Campaigns kampanyanı **tROAS** hedefine bağla!
+3. Google Ads → **Hedefler → Dönüşümler → Yeni Dönüşüm İşlemi → Uygulama → Google Analytics 4 Mülkleri** üzerinden bu dönüşümleri içe aktar ve Google App Campaigns kampanyanı **tROAS** hedefine bağla!
 
 ---
 
-## 4. AdMob SDK'sını İleride Aktif Etme (Şu An Kapalı)
+## 4. AdMob Çok Formatlı Reklamlar + Firebase Remote Config (10 Dk Geçici PRO)
 
-`google_mobile_ads` paketi projeye kurulu ve `AdMonetizationService` içine tam entegredir; ancak **`AdMonetizationService.defaultAdsEnabled = false`** olduğu için şu an hiçbir reklam gösterilmez ve sahte `ad_impression` olayı gönderilmez.
+`google_mobile_ads` ve `firebase_remote_config` SDK'ları tam entegredir:
+- **Debug derlemelerinde (`kDebugMode`):** Google'ın resmi Android **Test Ad Unit ID**'leri otomatik çözülür; tüm yerleşimler (App Open, Adaptive/Collapsible Banner, Home/Guide/Result Native, Post-Exam Interstitial, Rewarded 10 Dk Geçici PRO) emülatörde canlı test edilebilir.
+- **Release derlemelerinde (`!kDebugMode`):** Test ID'leri **asla kullanılmaz**. Canlı AdMob ID'leri verilmeden release derlendiğinde reklamlar otomatik kapalı (`adsEnabled = false`) kalır.
 
-Reklamları açmaya hazır olduğunuzda yalnızca şu **3 adımı** yapmanız yeterli:
+### Adım 4.1 — AdMob Uygulama Kimliği & 6 Reklam Birimi ID'si
 1. `android/admob.properties` dosyası oluşturup gerçek AdMob Uygulama Kimliğinizi yazın (`.gitignore`'a eklidir):
    ```properties
    admobAppId=ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
    ```
-2. `lib/services/roas_services.dart` içinde `_liveAndroidInterstitialId` ve `_liveAndroidRewardedId` varsayılanlarına gerçek reklam birimi ID'lerinizi yazın (veya derlerken `--dart-define=ADMOB_ANDROID_INTERSTITIAL_ID=... --dart-define=ADMOB_ANDROID_REWARDED_ID=...` verin).
-3. `lib/services/roas_services.dart` içinde `defaultAdsEnabled = true;` yapın. *"1 Kısa Video İzle"* butonları, sınav sonu geçiş reklamları ve gerçek ILRD (`onPaidEvent`) ciro loglaması otomatik devreye girer.
+2. AdMob Console'da şu **6 reklam birimini** oluşturun ve derlerken `--dart-define` ile verin (veya `lib/services/roas_services.dart` içindeki `_live*` sabitlerine yazın):
+   ```bash
+   flutter build appbundle --release \
+     --dart-define=ADMOB_ANDROID_APP_OPEN_ID=ca-app-pub-XXXX/1111111111 \
+     --dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-XXXX/2222222222 \
+     --dart-define=ADMOB_ANDROID_HOME_NATIVE_ID=ca-app-pub-XXXX/3333333333 \
+     --dart-define=ADMOB_ANDROID_GUIDE_NATIVE_ID=ca-app-pub-XXXX/4444444444 \
+     --dart-define=ADMOB_ANDROID_INTERSTITIAL_ID=ca-app-pub-XXXX/5555555555 \
+     --dart-define=ADMOB_ANDROID_REWARDED_ID=ca-app-pub-XXXX/6666666666
+   ```
+
+### Adım 4.2 — Firebase Remote Config Parametreleri (İsteğe Bağlı Uzaktan Yönetim)
+Uygulama güncellemesi yayınlamadan tüm reklam yoğunluğunu ve 10 dk Geçici PRO döngüsünü Firebase Console → **Remote Config** üzerinden yönetebilirsiniz (varsayılan değerler kodda tanımlıdır):
+
+| Remote Config Anahtarı | Varsayılan | Açıklama |
+|---|---|---|
+| `ads_master_enabled` | `true` | Acil durum ana şalteri (`false` tüm reklamları anında kapatır) |
+| `home_banner_mode` | `1` | `0`: kapalı, `1`: Anchored Adaptive, `2`: Collapsible Banner |
+| `collapsible_banner_every_n` | `2` | Mod 2'de kaç banner yüklemesinde bir collapsible isteneceği |
+| `home_native_enabled` | `true` | Ana sayfa Native kartı aç/kapat |
+| `home_top_sticky_native` | `false` | `true` yapılırsa Ana Sayfa Native kartını Hero üstüne sabitler |
+| `guide_native_enabled` | `true` | Rehber & Soru Ara liste içi Native reklam |
+| `result_native_enabled` | `true` | Sınav Sonucu ekranı Native reklam |
+| `app_open_enabled` | `true` | Arka plandan dönüşte (warm resume) App Open reklam |
+| `app_open_min_bg_seconds` | `45` | App Open için minimum arka plan süresi (sn) |
+| `app_open_cooldown_seconds` | `180` | İki App Open arası minimum bekleme (sn) |
+| `inter_post_exam_enabled` | `true` | Sınav bitişi Geçiş (Interstitial) reklamı |
+| `inter_post_exam_cooldown_sec` | `240` | İki geçiş reklamı arası minimum süre (sn) |
+| `inter_quick_test_every_n` | `2` | Hızlı Test / Konu Testi'nde her N testte bir geçiş |
+| `rewarded_temp_pro_enabled` | `true` | Ödüllü video ile Geçici PRO döngüsü |
+| `rewarded_temp_pro_minutes` | `10` | **Geçici PRO süresi (dk)** — varsayılan **10 dk** |
+| `offer_on_paywall_close` | `true` | Paywall kapatıldığında Exit-Intent Geçici PRO teklifi |
+| `offer_paywall_close_cooldown_h` | `24` | Exit-Intent teklifinin tekrar gösterilme aralığı (saat) |
+| `paywall_show_comparison_matrix` | `true` | Paywall'da `PRO vs Ücretsiz` karşılaştırma tablosu |
+| `paywall_after_first_exam` | `true` | İlk deneme sınavı sonrası (<70 puan) tek seferlik Paywall |
+| `taichi_revenue_threshold_usd` | `0.05` | `troas_ad_rev_milestone` kümülatif USD eşiği |
+| `taichi_ad_count_threshold` | `10` | `troas_ad_count_milestone` toplam gösterim eşiği |
 
 ---
 

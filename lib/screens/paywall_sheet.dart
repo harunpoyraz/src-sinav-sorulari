@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/src_models.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/rewarded_pro_dialogs.dart';
 
 class PaywallSheet extends StatefulWidget {
   const PaywallSheet({
@@ -27,6 +28,7 @@ class PaywallSheet extends StatefulWidget {
     String? headline,
     String? rewardedFallbackLabel,
     Future<bool> Function()? onRewardedFallback,
+    bool allowExitOffer = true,
   }) async {
     await controller.logPaywallViewed(triggerScreen);
     if (!context.mounted) return false;
@@ -42,7 +44,18 @@ class PaywallSheet extends StatefulWidget {
         onRewardedFallback: onRewardedFallback,
       ),
     );
-    return result ?? false;
+    final unlocked = result ?? false;
+    if (!unlocked &&
+        allowExitOffer &&
+        context.mounted &&
+        controller.canShowPaywallExitOffer) {
+      final unlockedViaOffer = await RewardedProDialogs.showPaywallExitOffer(
+        context,
+        controller: controller,
+      );
+      return unlockedViaOffer;
+    }
+    return unlocked;
   }
 
   @override
@@ -99,7 +112,7 @@ class _PaywallSheetState extends State<PaywallSheet> {
         backgroundColor: outcome.success ? AppTheme.emerald : AppTheme.navy,
       ),
     );
-    if (outcome.success && widget.controller.isPro) {
+    if (outcome.success && widget.controller.hasPermanentPro) {
       Navigator.of(context).pop(true);
     }
   }
@@ -108,6 +121,8 @@ class _PaywallSheetState extends State<PaywallSheet> {
   Widget build(BuildContext context) {
     final days = widget.controller.daysUntilExam;
     final srcCode = widget.controller.selectedSrcType.code;
+    final showMatrix =
+        widget.controller.remoteConfig.paywallShowComparisonMatrix;
 
     return Container(
       constraints: BoxConstraints(
@@ -196,30 +211,39 @@ class _PaywallSheetState extends State<PaywallSheet> {
                     Text(
                       'SRC PRO ile doğrulanmış ${widget.controller.repository.allQuestions.length} soru arşivi, sıfır hatalı çözüm açıklamaları, görsel ADR/trafik levhaları ve reklamsız çalışma deneyimi ile 60 puan barajını güvenle aş.',
                       style: const TextStyle(
-                        fontSize: 14,
+                        fontSize: 13.5,
                         color: AppTheme.muted,
                         height: 1.4,
                       ),
                     ),
+                    const SizedBox(height: 14),
+                    if (showMatrix)
+                      _ComparisonMatrix(
+                        totalQuestions:
+                            widget.controller.repository.allQuestions.length,
+                      )
+                    else ...[
+                      const _FeatureRow(
+                        icon: Icons.all_inclusive_rounded,
+                        text: 'Sınırsız 40 soruluk MEB e-Sınav simülasyonu',
+                      ),
+                      const _FeatureRow(
+                        icon: Icons.fact_check_rounded,
+                        text:
+                            'Tüm soruların adım adım doğrulanmış çözüm açıklamaları',
+                      ),
+                      _FeatureRow(
+                        icon: Icons.replay_circle_filled_rounded,
+                        text:
+                            '"Sadece Yanlışlarım" akıllı tekrar ve ${widget.controller.repository.allQuestions.where((q) => q.isTrap).length} Tuzak Soru modu',
+                      ),
+                      const _FeatureRow(
+                        icon: Icons.block_rounded,
+                        text:
+                            'PRO ile reklamları tamamen kaldır · SRC 1-5 (ADR) & Kurye',
+                      ),
+                    ],
                     const SizedBox(height: 16),
-                    _FeatureRow(
-                      icon: Icons.all_inclusive_rounded,
-                      text: 'Sınırsız 40 soruluk MEB e-Sınav simülasyonu',
-                    ),
-                    _FeatureRow(
-                      icon: Icons.fact_check_rounded,
-                      text: 'Tüm soruların adım adım doğrulanmış çözüm açıklamaları',
-                    ),
-                    _FeatureRow(
-                      icon: Icons.replay_circle_filled_rounded,
-                      text:
-                          '"Sadece Yanlışlarım" akıllı tekrar ve ${widget.controller.repository.allQuestions.where((q) => q.isTrap).length} Tuzak Soru modu',
-                    ),
-                    _FeatureRow(
-                      icon: Icons.block_rounded,
-                      text: 'PRO ile reklamları tamamen kaldır · SRC 1-5 (ADR) & Kurye',
-                    ),
-                    const SizedBox(height: 18),
                     ..._packages.map((pkg) {
                       final selected = pkg.id == _selectedPackageId;
                       return Padding(
@@ -227,7 +251,8 @@ class _PaywallSheetState extends State<PaywallSheet> {
                         child: InkWell(
                           onTap: _processing
                               ? null
-                              : () => setState(() => _selectedPackageId = pkg.id),
+                              : () =>
+                                  setState(() => _selectedPackageId = pkg.id),
                           borderRadius: BorderRadius.circular(16),
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 180),
@@ -238,7 +263,8 @@ class _PaywallSheetState extends State<PaywallSheet> {
                                   : Colors.white,
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(
-                                color: selected ? AppTheme.navy : AppTheme.border,
+                                color:
+                                    selected ? AppTheme.navy : AppTheme.border,
                                 width: selected ? 2.2 : 1.2,
                               ),
                             ),
@@ -305,7 +331,8 @@ class _PaywallSheetState extends State<PaywallSheet> {
                                     ),
                                     const SizedBox(width: 8),
                                     Column(
-                                      crossAxisAlignment: CrossAxisAlignment.end,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.end,
                                       children: [
                                         Text(
                                           pkg.formattedPrice,
@@ -417,6 +444,162 @@ class _PaywallSheetState extends State<PaywallSheet> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// High-converting PRO vs Ücretsiz comparison matrix inspired by Lite Media's
+/// `activity_subscription.xml` paywall layout.
+class _ComparisonMatrix extends StatelessWidget {
+  const _ComparisonMatrix({required this.totalQuestions});
+
+  final int totalQuestions;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = [
+      (
+        icon: Icons.library_books_rounded,
+        label: '$totalQuestions+ SRC 1-5 & Kurye Sorusu',
+        proText: null,
+        freeIncluded: true,
+        freeText: null,
+      ),
+      (
+        icon: Icons.all_inclusive_rounded,
+        label: '40 Soruluk MEB e-Sınav',
+        proText: 'Sınırsız',
+        freeIncluded: false,
+        freeText: '2 / gün',
+      ),
+      (
+        icon: Icons.fact_check_rounded,
+        label: 'Tüm Çözüm Açıklamaları',
+        proText: null,
+        freeIncluded: false,
+        freeText: 'İlk 3',
+      ),
+      (
+        icon: Icons.block_rounded,
+        label: 'Tamamen Reklamsız Deneyim',
+        proText: null,
+        freeIncluded: false,
+        freeText: null,
+      ),
+    ];
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+      decoration: BoxDecoration(
+        color: AppTheme.canvas,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppTheme.border),
+      ),
+      child: Column(
+        children: [
+          const Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'ÖZELLİKLER',
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w800,
+                    color: AppTheme.muted,
+                    letterSpacing: 0.4,
+                  ),
+                ),
+              ),
+              SizedBox(
+                width: 66,
+                child: Text(
+                  'PRO',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w900,
+                    color: AppTheme.emerald,
+                  ),
+                ),
+              ),
+              SizedBox(
+                width: 66,
+                child: Text(
+                  'ÜCRETSİZ',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w800,
+                    color: AppTheme.muted,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const Divider(height: 14, color: AppTheme.border),
+          ...rows.map((row) {
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 9),
+              child: Row(
+                children: [
+                  Icon(row.icon, size: 17, color: AppTheme.navy),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      row.label,
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.ink,
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 66,
+                    child: row.proText != null
+                        ? Text(
+                            row.proText!,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w900,
+                              color: AppTheme.emerald,
+                            ),
+                          )
+                        : const Icon(
+                            Icons.check_circle_rounded,
+                            size: 19,
+                            color: AppTheme.emerald,
+                          ),
+                  ),
+                  SizedBox(
+                    width: 66,
+                    child: row.freeText != null
+                        ? Text(
+                            row.freeText!,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: AppTheme.muted,
+                            ),
+                          )
+                        : Icon(
+                            row.freeIncluded
+                                ? Icons.check_circle_rounded
+                                : Icons.remove_rounded,
+                            size: 19,
+                            color: row.freeIncluded
+                                ? AppTheme.emerald
+                                : AppTheme.muted,
+                          ),
+                  ),
+                ],
+              ),
+            );
+          }),
+        ],
       ),
     );
   }
