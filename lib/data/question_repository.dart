@@ -20,6 +20,8 @@ class QuestionRepository {
     'assets/data/questions/src_advanced_laws_cases.json',
     'assets/data/questions/kurye_passenger_cargo_extra.json',
     'assets/data/questions/meb_curriculum_complete.json',
+    'assets/data/questions/src_law_customs_passenger_expansion.json',
+    'assets/data/questions/kurye_adr_specialist_expansion.json',
   ];
 
   static const String _summaryAssetPath = 'assets/data/summaries.json';
@@ -113,7 +115,7 @@ class QuestionRepository {
     final pool = questionsFor(srcType);
     if (pool.length <= count) {
       final copy = List<Question>.from(pool)..shuffle(rng);
-      return copy;
+      return copy.map((q) => q.withShuffledOptions(rng)).toList();
     }
 
     final mistakes = pool.where((q) => mistakeIds.contains(q.id)).toList()
@@ -145,7 +147,7 @@ class QuestionRepository {
     }
 
     selected.shuffle(rng);
-    return selected;
+    return selected.map((q) => q.withShuffledOptions(rng)).toList();
   }
 
   /// Builds a quick 10-question mini test (ideal for short breaks).
@@ -153,20 +155,29 @@ class QuestionRepository {
     required SrcType srcType,
     required Set<String> solvedIds,
     int count = 10,
+    int? seed,
   }) {
-    final rng = Random();
+    final rng = Random(seed);
     final pool = questionsFor(srcType);
     final unseen = pool.where((q) => !solvedIds.contains(q.id)).toList()
       ..shuffle(rng);
     final seen = pool.where((q) => solvedIds.contains(q.id)).toList()
       ..shuffle(rng);
     final combined = [...unseen, ...seen];
-    return combined.take(min(count, combined.length)).toList();
+    return combined
+        .take(min(count, combined.length))
+        .map((q) => q.withShuffledOptions(rng))
+        .toList();
   }
 
   /// Builds a punchy 5-question diagnostic onboarding quiz highlighting
   /// high-signal trap questions specific to the chosen SRC type.
-  List<Question> buildDiagnosticQuiz(SrcType srcType, {int count = 5}) {
+  List<Question> buildDiagnosticQuiz(
+    SrcType srcType, {
+    int count = 5,
+    int? seed,
+  }) {
+    final rng = Random(seed);
     final pool = questionsFor(srcType);
     final specialized = pool
         .where((q) => q.srcTypes.length <= 2 && q.isTrap)
@@ -182,6 +193,6 @@ class QuestionRepository {
         }
       }
     }
-    return picked;
+    return picked.map((q) => q.withShuffledOptions(rng)).toList();
   }
 }

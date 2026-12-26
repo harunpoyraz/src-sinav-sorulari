@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -5,6 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:src_sinav_roas/data/question_repository.dart';
 import 'package:src_sinav_roas/main.dart';
 import 'package:src_sinav_roas/models/src_models.dart';
+import 'package:src_sinav_roas/screens/exam_result_screen.dart';
+import 'package:src_sinav_roas/screens/exam_screen.dart';
 import 'package:src_sinav_roas/screens/paywall_sheet.dart';
 import 'package:src_sinav_roas/screens/profile_tab.dart';
 import 'package:src_sinav_roas/services/growth_services.dart';
@@ -26,12 +30,12 @@ class _FakeReviewPromptService extends ReviewPromptService {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('Verified 620+ SRC 1-5 and Kurye question archive integrity and search',
+  test('Verified 700+ SRC 1-5 and Kurye question archive integrity and search',
       () async {
     final repo = QuestionRepository();
     await repo.loadAll();
 
-    expect(repo.allQuestions.length, greaterThanOrEqualTo(620));
+    expect(repo.allQuestions.length, greaterThanOrEqualTo(700));
     expect(repo.allSummaries.length, equals(12));
 
     final seenIds = <String>{};
@@ -81,6 +85,11 @@ void main() {
     expect(guvenceSearch, isNotEmpty);
     final transitSearch = repo.searchQuestions('144');
     expect(transitSearch, isNotEmpty);
+    expect(repo.searchQuestions('yüksek hakem'), isNotEmpty);
+    expect(repo.searchQuestions('6475'), isNotEmpty);
+    expect(repo.searchQuestions('3000'), isNotEmpty);
+    expect(repo.searchQuestions('26 rl'), isNotEmpty);
+    expect(repo.searchQuestions('ambulift'), isNotEmpty);
   });
 
   testWidgets(
@@ -968,6 +977,92 @@ void main() {
       ),
       isTrue,
     );
+    controller.dispose();
+  });
+
+  test('Question option shuffling preserves exact answer and balances A/B/C/D',
+      () async {
+    final repo = QuestionRepository();
+    await repo.loadAll();
+
+    final rng = Random(2026);
+    final counts = [0, 0, 0, 0];
+    for (final q in repo.allQuestions) {
+      final originalCorrectText = q.options[q.correctIndex];
+      final shuffled = q.withShuffledOptions(rng);
+
+      expect(shuffled.id, equals(q.id));
+      expect(shuffled.options.length, equals(4));
+      expect(shuffled.options.toSet(), equals(q.options.toSet()));
+      expect(shuffled.options[shuffled.correctIndex], equals(originalCorrectText));
+      counts[shuffled.correctIndex] += 1;
+    }
+
+    // Across 700 questions, each of A/B/C/D should fall roughly around 25% (175)
+    for (final c in counts) {
+      expect(c, inInclusiveRange(130, 225));
+    }
+  });
+
+  testWidgets(
+      'ExamScreen shuffles options and grades exact answer text into ExamResultScreen',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({'onboarding_done': true});
+    final analytics = RoasAnalyticsService();
+    final repo = QuestionRepository();
+    final controller = AppController(
+      repository: repo,
+      analytics: analytics,
+      ads: AdMonetizationService(
+        analytics,
+        adsEnabled: false,
+        enablePlatformSdk: false,
+      ),
+      subscriptions: SubscriptionService(
+        analytics,
+        allowSimulatorFallback: false,
+        enablePlatformBilling: false,
+      ),
+      reviewService: ReviewPromptService(enablePlatformReview: false),
+      reminderService: StudyReminderService(enablePlatformNotifications: false),
+    );
+    await tester.runAsync(() => controller.initialize());
+
+    final sampleQuestion = repo.allQuestions.first;
+    final expectedCorrectText = sampleQuestion.options[sampleQuestion.correctIndex];
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ExamScreen(
+          controller: controller,
+          title: 'Karışık Şık Testi',
+          mode: ExamMode.topicPractice,
+          questions: [sampleQuestion],
+          instantFeedback: true,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Tap the exact correct answer text regardless of which A/B/C/D slot it moved to
+    await tester.scrollUntilVisible(find.text(expectedCorrectText), 200);
+    await tester.tap(find.text(expectedCorrectText));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Doğru! Çözüm Açıklaması'), findsOneWidget);
+
+    // Finish exam and verify 100/100 score carries into ExamResultScreen
+    await tester.tap(find.text('Sınavı Bitir ve Puanı Gör'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Sınavı Bitir'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ExamResultScreen), findsOneWidget);
+    expect(find.text('100,0'), findsOneWidget);
+
+    // Let ExamResultScreen's post-frame 1s in-app review timer settle cleanly
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
     controller.dispose();
   });
 }

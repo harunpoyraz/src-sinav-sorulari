@@ -48,6 +48,15 @@ class PlatformAdMobDriver {
 
   static const Duration _appOpenMaxCacheAge = Duration(hours: 4);
 
+  // Debug-only UMP EEA geography testing switches (NEVER active in Release):
+  // Run with: --dart-define=UMP_DEBUG_EEA=true --dart-define=UMP_DEBUG_RESET=true
+  static const bool _umpDebugEea =
+      bool.fromEnvironment('UMP_DEBUG_EEA', defaultValue: false);
+  static const bool _umpDebugReset =
+      bool.fromEnvironment('UMP_DEBUG_RESET', defaultValue: false);
+  static const String _umpTestDeviceIdsRaw =
+      String.fromEnvironment('UMP_TEST_DEVICE_IDS', defaultValue: '');
+
   bool get isSupportedPlatform =>
       defaultTargetPlatform == TargetPlatform.android ||
       defaultTargetPlatform == TargetPlatform.iOS;
@@ -84,46 +93,96 @@ class PlatformAdMobDriver {
 
   /// Runs Google User Messaging Platform (UMP) consent check before ad requests
   /// (required for EEA/UK/Switzerland compliance and matches top IAA apps).
-  Future<void> _requestUmpConsentIfRequired() async {
-    final completer = Completer<void>();
+  Future<void> _requestUmpConsentIfRequired({
+    bool forceDebugEea = false,
+    bool forceReset = false,
+  }) async {
+    final useEeaDebug = kDebugMode && (_umpDebugEea || forceDebugEea);
+    final shouldReset = kDebugMode && (_umpDebugReset || forceReset);
+
     try {
+      if (shouldReset) {
+        await ConsentInformation.instance.reset();
+        if (kDebugMode) {
+          debugPrint('[UMP] Consent state reset for debug testing.');
+        }
+      }
+
+      ConsentRequestParameters params = ConsentRequestParameters();
+      if (useEeaDebug) {
+        final testIds = _umpTestDeviceIdsRaw
+            .split(',')
+            .map((e) => e.trim())
+            .where((e) => e.isNotEmpty)
+            .toList();
+        params = ConsentRequestParameters(
+          consentDebugSettings: ConsentDebugSettings(
+            debugGeography: DebugGeography.debugGeographyEea,
+            testIdentifiers: testIds.isEmpty ? null : testIds,
+          ),
+        );
+        if (kDebugMode) {
+          debugPrint(
+            '[UMP] Requesting consent with DebugGeography.debugGeographyEea '
+            '(testIds=${testIds.isEmpty ? "emulator-auto" : testIds})',
+          );
+        }
+      }
+
+      final infoReady = Completer<bool>();
       ConsentInformation.instance.requestConsentInfoUpdate(
-        ConsentRequestParameters(),
-        () async {
-          try {
-            await ConsentForm.loadAndShowConsentFormIfRequired((formError) {
-              if (kDebugMode && formError != null) {
-                debugPrint('[UMP] Form notice: ${formError.message}');
-              }
-            });
-            final privacyStatus = await ConsentInformation.instance
-                .getPrivacyOptionsRequirementStatus();
-            _privacyOptionsRequired =
-                privacyStatus == PrivacyOptionsRequirementStatus.required;
-          } catch (e) {
-            if (kDebugMode) {
-              debugPrint('[UMP] Consent form skipped: $e');
-            }
-          } finally {
-            if (!completer.isCompleted) completer.complete();
-          }
+        params,
+        () {
+          if (!infoReady.isCompleted) infoReady.complete(true);
         },
         (error) {
           if (kDebugMode) {
             debugPrint('[UMP] Consent info update failed: ${error.message}');
           }
-          if (!completer.isCompleted) completer.complete();
+          if (!infoReady.isCompleted) infoReady.complete(false);
         },
       );
-      await completer.future.timeout(
-        const Duration(seconds: 6),
-        onTimeout: () {},
+
+      // Timeout ONLY the network fetch, never while user is reading the form!
+      final updated = await infoReady.future.timeout(
+        const Duration(seconds: 8),
+        onTimeout: () => false,
       );
+      if (!updated) return;
+
+      final formDone = Completer<void>();
+      await ConsentForm.loadAndShowConsentFormIfRequired((formError) {
+        if (kDebugMode && formError != null) {
+          debugPrint('[UMP] Form notice: ${formError.message}');
+        }
+        if (!formDone.isCompleted) formDone.complete();
+      });
+      await formDone.future;
+
+      final status = await ConsentInformation.instance.getConsentStatus();
+      final canRequest = await ConsentInformation.instance.canRequestAds();
+      final privacyStatus = await ConsentInformation.instance
+          .getPrivacyOptionsRequirementStatus();
+      _privacyOptionsRequired =
+          privacyStatus == PrivacyOptionsRequirementStatus.required;
+      if (kDebugMode) {
+        debugPrint(
+          '[UMP] Completed: status=$status, canRequestAds=$canRequest, '
+          'privacyOptionsRequired=$_privacyOptionsRequired',
+        );
+      }
+      _notifyAvailability();
     } catch (e) {
       if (kDebugMode) {
         debugPrint('[UMP] Consent flow skipped: $e');
       }
     }
+  }
+
+  /// Debug-only helper to reset UMP consent and re-show the EEA GDPR message live.
+  Future<void> debugTestEeaConsentForm() async {
+    if (!kDebugMode || !isSupportedPlatform) return;
+    await _requestUmpConsentIfRequired(forceDebugEea: true, forceReset: true);
   }
 
   Future<void> showPrivacyOptionsForm() async {

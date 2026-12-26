@@ -134,7 +134,7 @@ class _MistakesTabState extends State<MistakesTab> {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      'Doğru Cevap: ${String.fromCharCode(65 + q.correctIndex)}) ${q.options[q.correctIndex]}',
+                      'Doğru Cevap: ${q.options[q.correctIndex]}',
                       style: const TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w800,

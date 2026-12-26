@@ -1,0 +1,810 @@
+[
+  {
+    "id": "sre_001",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "T.C. Anayasası'na göre grev ve lokavtın yasaklandığı veya ertelendiği hallerde, uyuşmazlığı kesin olarak karara bağlamakla görevli anayasal kurul hangisidir?",
+    "options": [
+      "Yüksek Hakem Kurulu",
+      "Devlet Denetleme Kurulu",
+      "Ekonomik ve Sosyal Konsey",
+      "Rekabet Kurulu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Anayasa'nın 54. maddesine göre grev ve lokavtın yasaklandığı veya ertelendiği durumlarda ertelemenin sonunda anlaşma sağlanamazsa uyuşmazlık Yüksek Hakem Kurulunca çözülür; kurulun kararları kesindir ve toplu iş sözleşmesi hükmündedir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "sre_002",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "T.C. Anayasası'nın çalışma hayatına ilişkin hükümleri uyarınca aşağıdakilerden hangisi yanlıştır?",
+    "options": [
+      "Çalışma, herkesin hem hakkı hem de ödevidir",
+      "Dinlenmek çalışanların hakkıdır; ücretli hafta ve bayram tatili ile ücretli yıllık izin kanunla düzenlenir",
+      "Yüksek Hakem Kurulu kararları yalnızca işveren kabul ederse bağlayıcı olur",
+      "Hiç kimse zorla çalıştırılamaz; angarya yasaktır"
+    ],
+    "correctIndex": 2,
+    "explanation": "Anayasa m. 54 uyarınca Yüksek Hakem Kurulu kararları taraflar için kesindir ve toplu iş sözleşmesi hükmünde bağlayıcıdır; işverenin onayına bağlı değildir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "sre_003",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "T.C. Anayasası'nın 35. maddesine göre mülkiyet hakkı hangi amaçla ve nasıl sınırlandırılabilir?",
+    "options": [
+      "Sadece özel sözleşme yapılmadığı hallerde yönetmelikle",
+      "Belediye encümeni kararıyla, kanun gerekmeksizin",
+      "Yalnızca kamu yararı amacıyla ve kanunla",
+      "Hiçbir koşulda sınırlandırılamaz"
+    ],
+    "correctIndex": 2,
+    "explanation": "Anayasa m. 35 gereğince herkes mülkiyet ve miras haklarına sahiptir; bu haklar ancak kamu yararı amacıyla ve kanunla sınırlandırılabilir, mülkiyet hakkının kullanımı toplum yararına aykırı olamaz.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "sre_004",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "4857 sayılı İş Kanunu kapsamında bir taşımacılık firmasında çalışan şoför ile işveren arasında yapılan iş sözleşmesinde aşağıdakilerden hangisi temel unsurdur?",
+    "options": [
+      "Şoförün işverene bağımlı olarak iş görmeyi, işverenin ise ücret ödemeyi üstlenmesi",
+      "Şoförün aracın yakıt ve sigorta giderlerini her zaman kendisinin karşılaması",
+      "Sözleşmenin geçerli olması için mutlaka noter huzurunda onaylanması",
+      "İşverenin ücret yerine sadece bahşiş ödemesi"
+    ],
+    "correctIndex": 0,
+    "explanation": "4857 sayılı İş Kanunu m. 8'e göre iş sözleşmesi; bir tarafın (işçi) bağımlı olarak iş görmeyi, diğer tarafın (işveren) da ücret ödemeyi üstlenmesinden oluşan sözleşmedir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "sre_005",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "6102 sayılı Türk Ticaret Kanunu'na göre aşağıdakilerden hangisi bir 'sermaye şirketi' DEĞİLDİR?",
+    "options": [
+      "Anonim şirket",
+      "Limited şirket",
+      "Sermayesi paylara bölünmüş komandit şirket",
+      "Kollektif şirket"
+    ],
+    "correctIndex": 3,
+    "explanation": "TTK m. 124'e göre kollektif ve adi komandit şirketler şahıs şirketi; anonim, limited ve sermayesi paylara bölünmüş komandit şirketler ise sermaye şirketidir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "sre_006",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "İki nakliyecinin Türk Borçlar Kanunu hükümlerine göre aralarında kurduğu 'adi ortaklık' ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "options": [
+      "Ortaklar yalnızca koydukları sermaye kadar sorumludur",
+      "Sermaye şirketi sayılır ve ticaret siciline tescille tüzel kişilik kazanır",
+      "Tüzel kişiliği yoktur; ortaklar borçlardan şahsen ve müteselsilen sorumludur",
+      "Yalnızca uluslararası taşımacılıkta kurulabilir"
+    ],
+    "correctIndex": 2,
+    "explanation": "Adi ortaklık Türk Borçlar Kanunu'nda düzenlenir, tüzel kişiliği bulunmaz ve aksine düzenleme olmadıkça ortaklar ortaklık borçlarından kişisel malvarlıklarıyla müteselsilen sorumludur.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "sre_007",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "6102 sayılı Türk Ticaret Kanunu'na göre ticari bir uyuşmazlıkta hakkında kanuni hüküm bulunmayan hallerde mahkeme genel hükümlerden önce neyi uygular?",
+    "options": [
+      "Ticari örf ve âdeti",
+      "İdari yönetmelik taslaklarını",
+      "Yalnızca davacının talebini",
+      "Yabancı ülke mahkeme kararlarını"
+    ],
+    "correctIndex": 0,
+    "explanation": "TTK m. 1/2'ye göre hakkında ticari bir hüküm bulunmayan ticari işlerde mahkeme önce ticari örf ve âdete, bu da yoksa genel hükümlere (Türk Medeni Kanunu / TBK) göre karar verir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "sre_008",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Ayrı bir Asliye Ticaret Mahkemesi bulunmayan bir ilçede ticari taşıma sözleşmesinden doğan davaya hangi mahkeme bakar?",
+    "options": [
+      "Sulh Ceza Hâkimliği",
+      "Asliye Hukuk Mahkemesi (ticaret mahkemesi sıfatıyla)",
+      "İdare Mahkemesi",
+      "Ağır Ceza Mahkemesi"
+    ],
+    "correctIndex": 1,
+    "explanation": "TTK m. 5 uyarınca asliye ticaret mahkemesi bulunmayan yerlerde ticari davalara o yerdeki Asliye Hukuk Mahkemesi bakar.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "sre_009",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Bir lojistik firmasında yalnızca şoför olarak çalışan personelin, yazılı yetkisi olmadan şirket adına yüksek tutarlı yeni bir taşıma sözleşmesi imzalaması TTK açısından nasıl değerlendirilir?",
+    "options": [
+      "Şoför çalışansa şirket adına her sözleşmeyi otomatik olarak imzalayabilir",
+      "Temsil ve imza yetkisi olmayan çalışanın işlemi, şirket yetkili organları onaylamadıkça şirketi bağlamaz",
+      "Sözleşme sadece 1 yıl süreyle geçerli sayılır",
+      "İmza yetkisi yalnızca SRC belgesine sahip olmakla kendiliğinden kazanılır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Türk Ticaret Kanunu'na göre şirketler yetkili temsil organları veya ticari mümessil/vekil aracılığıyla borç altına girer; temsil yetkisi bulunmayan bir çalışanın imzası onay (icazet) olmadan şirketi bağlamaz.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "sre_010",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "Bir taşıma firmasının çalışanı, işini görürken rakip firmayı kötüleyen gerçeğe aykırı beyanlarla haksız rekabet oluşturursa TTK'ya göre zarar gören kişi kime karşı dava açabilir?",
+    "options": [
+      "Yalnızca çalışana karşı; işverenin hiçbir sorumluluğu doğmaz",
+      "Hem fiili işleyen çalışana hem de çalıştıran işverene karşı",
+      "Yalnızca ticaret odasına karşı",
+      "Yalnızca trafik polisine başvurabilir, tazminat davası açılamaz"
+    ],
+    "correctIndex": 1,
+    "explanation": "TTK m. 56 ve m. 57 uyarınca haksız rekabet çalışanlar tarafından işlerinin görülmesi sırasında işlenmişse, önleme/düzeltme ve kusur şartıyla tazminat davaları çalıştıran işverene karşı da açılabilir.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "sre_011",
+    "srcTypes": [
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Yük, İstifleme & Lojistik",
+    "question": "Türk Ticaret Kanunu'na göre eşya taşıma sözleşmesinde teslim süresi açıkça kararlaştırılmamışsa taşıyıcı yükü ne zaman teslim etmekle yükümlüdür?",
+    "options": [
+      "Hal ve şartlar dikkate alınarak özenli bir taşıyıcıdan beklenebilecek makul süre içinde",
+      "İstediği zaman; süre belirlenmediyse gecikme sorumluluğu doğmaz",
+      "En geç 60 gün içinde",
+      "Yalnızca alıcı yazılı ihtar çektikten sonra"
+    ],
+    "correctIndex": 0,
+    "explanation": "TTK m. 873'e göre taşıyıcı eşyayı kararlaştırılan sürede, süre kararlaştırılmamışsa hal ve şartlar göz önünde tutularak özenli bir taşıyıcıya tanınabilecek makul bir süre içinde teslim etmekle yükümlüdür.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "sre_012",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "2918 sayılı Karayolları Trafik Kanunu'na göre bir taşıtı uzun süreli kiralayarak kendi hesabına ve tehlikesi kendisine ait olmak üzere çalıştıran kişi hukuken ne sıfatla sorumlu tutulur?",
+    "options": [
+      "Yalnızca vekil",
+      "Acente",
+      "İşleten",
+      "Gönderilen"
+    ],
+    "correctIndex": 2,
+    "explanation": "2918 sayılı KTK m. 3 uyarınca aracı uzun süreli kiralayan, ariyet veya rehin alan ve fiili tasarruf altında kendi hesabına çalıştıran kişi de 'işleten' sayılır ve motorlu aracın sebep olduğu zararlardan sorumlu olur.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "sre_013",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "213 sayılı Vergi Usul Kanunu (VUK) m. 240 uyarınca ücret karşılığında eşya taşıyan gerçek veya tüzel kişilerin düzenleyip araçta bulundurması gereken belge hangisidir?",
+    "options": [
+      "Sürücü psikoteknik raporu",
+      "Taşıma irsaliyesi",
+      "Araç muayene makbuzu",
+      "Yalnızca kasko poliçesi"
+    ],
+    "correctIndex": 1,
+    "explanation": "VUK m. 240/A gereğince ücret karşılığında eşya nakleden bütün gerçek ve tüzel kişiler naklettikleri eşya için seri ve sıra numaralı taşıma irsaliyesi düzenlemek ve bir nüshasını araçta bulundurmak zorundadır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "sre_014",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "213 sayılı Vergi Usul Kanunu (VUK) m. 10 uyarınca tasfiye edilerek ticaret sicilinden silinmiş bir limited veya anonim şirketin tasfiye öncesi dönemine ait ödenmemiş vergi borçlarından kimler sorumlu tutulabilir?",
+    "options": [
+      "Şirket silindiği için kimse sorumlu tutulamaz",
+      "Tasfiye öncesi dönem için kanuni temsilciler, tasfiye dönemi için tasfiye memurları",
+      "Yalnızca araç şoförleri",
+      "Yalnızca şirketin müşterileri"
+    ],
+    "correctIndex": 1,
+    "explanation": "VUK m. 10 gereğince tasfiye edilerek tüzel kişiliği sona ermiş kurumların tasfiye öncesi dönemlere ilişkin tarh edilecek vergi ve cezalarından kanuni temsilciler (yönetim kurulu / müdürler), tasfiye döneminden ise tasfiye memurları sorumludur.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "sre_015",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Ulaştırma Mevzuatı & Yetki Belgeleri",
+    "question": "213 sayılı Vergi Usul Kanunu (VUK) m. 8'e göre vergi kimlik numarasının (VKN) kamu ve özel kurum işlemlerinde kullanımını zorunlu kılmaya yetkili bakanlık hangisidir?",
+    "options": [
+      "Çalışma ve Sosyal Güvenlik Bakanlığı",
+      "Ulaştırma ve Altyapı Bakanlığı",
+      "İçişleri Bakanlığı",
+      "Hazine ve Maliye Bakanlığı"
+    ],
+    "correctIndex": 3,
+    "explanation": "VUK m. 8 uyarınca Türkiye Cumhuriyeti tabiiyetinde bulunan her gerçek kişi ile tüzel kişilere vergi numarası verilir; vergi kimlik numarasının işlem ve belgelerde kullanılmasına ilişkin usul ve esasları Hazine ve Maliye Bakanlığı belirler.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "sre_016",
+    "srcTypes": [
+      "SRC1",
+      "SRC2"
+    ],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Şehirlerarası yolcu otobüslerinde görev yapan 'otobüs hostu / hostesi'nin temel görevleri arasında aşağıdakilerden hangisi yer alır?",
+    "options": [
+      "Şoför yorulduğunda direksiyona geçip otobüsü kullanmak",
+      "Motor yağı ve fren balatası değişimi yapmak",
+      "Yalnızca yol vergisi ve trafik cezası kesmek",
+      "Yolcuların bilet-koltuk uyumunu kontrol etmek, bagaj ve ikram hizmetini yürütmek ve acil durumlarda yolcuları yönlendirmek"
+    ],
+    "correctIndex": 3,
+    "explanation": "Otobüs hostu/hostesi yolcu biniş-iniş düzeni, koltuk/manifesto eşleştirmesi, emniyet kemeri hatırlatması, ikram hizmeti ve acil durum tahliyesinde yolculara rehberlik etmekle görevlidir; sürücülük yapamaz.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "sre_017",
+    "srcTypes": [
+      "SRC1",
+      "SRC2"
+    ],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Havalimanlarında ve yolcu transfer operasyonlarında tekerlekli sandalye kullanan veya hareket kısıtlılığı bulunan yolcuların uçağa güvenli şekilde bindirilip indirilmesinde kullanılan özel yükseltici araca ne ad verilir?",
+    "options": [
+      "Ambulift",
+      "Transpalet",
+      "Forklift",
+      "Römorkör"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ambulift (medical lift), hareket kısıtlılığı olan veya sedye/tekerlekli sandalye kullanan yolcuların uçak kabin kapısı seviyesine güvenle yükseltilmesini sağlayan özel yer hizmetleri aracıdır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "sre_018",
+    "srcTypes": [
+      "SRC1",
+      "SRC2"
+    ],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Okul Servis Araçları Yönetmeliği'ne göre okul öncesi ve ilköğretim öğrencilerini taşıyan servis araçlarında sürücü dışında öğrencilerin araca güvenli biniş-inişini ve emniyet kemeri kontrolünü sağlamak üzere kimin bulundurulması zorunludur?",
+    "options": [
+      "Rehber personel",
+      "Trafik zabıtası",
+      "Gümrük müşaviri",
+      "Sigorta eksperi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Okul servis araçlarında özellikle okul öncesi ve ilkokul/ortaokul öğrencilerinin inme-binme güvenliği, yol geçişi ve emniyet kemeri takibi için eğitimli rehber personel bulundurulması zorunludur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "sre_019",
+    "srcTypes": [
+      "SRC1",
+      "SRC2"
+    ],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "1618 sayılı Seyahat Acentaları Kanunu'na göre tüm seyahat acentalığı hizmetlerini (yurt içi/yurt dışı tur, transfer, bilet) yerine getirmeye yetkili en geniş kapsamlı acenta grubu hangisidir?",
+    "options": [
+      "D Grubu seyahat acentası",
+      "B Grubu seyahat acentası",
+      "C Grubu seyahat acentası",
+      "A Grubu seyahat acentası"
+    ],
+    "correctIndex": 3,
+    "explanation": "1618 sayılı Kanun'a göre A Grubu tüm seyahat acentalığı hizmetlerini yürütür; B Grubu bilet satışı ve A grubu turların biletlerini satar; C Grubu ise yalnızca Türk vatandaşları için yurt içi turlar düzenler.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "sre_020",
+    "srcTypes": [
+      "SRC1",
+      "SRC2"
+    ],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "1618 sayılı Seyahat Acentaları Kanunu'na göre yalnızca Türk vatandaşları için yurt içi turlar düzenleyebilen seyahat acentası grubu hangisidir?",
+    "options": [
+      "A Grubu",
+      "B Grubu",
+      "C Grubu",
+      "T Grubu"
+    ],
+    "correctIndex": 2,
+    "explanation": "C Grubu seyahat acentaları yalnızca Türk vatandaşları için yurt içi turlar düzenleyebilir; uluslararası paket tur organize etme yetkisi A Grubu acentalara aittir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "sre_021",
+    "srcTypes": [
+      "SRC1",
+      "SRC2"
+    ],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "1618 sayılı Seyahat Acentaları Yönetmeliği kapsamında kendisi tura katılmasa dahi ailesi veya üçüncü kişiler adına paket tur veya transfer hizmeti satın alan kişi nasıl tanımlanır?",
+    "options": [
+      "Acente temsilcisi",
+      "Taşıma işleri organizatörü",
+      "Rehber personel",
+      "Müşteri (tüketici)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mevzuata göre bizzat hizmetten yararlanacak olmasa dahi bir paket turu veya seyahat hizmetini başkaları (örneğin ailesi) adına satın alan veya satın almayı taahhüt eden kişi de 'müşteri' kabul edilir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "sre_022",
+    "srcTypes": [
+      "SRC1"
+    ],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "INTERBUS Anlaşması hangi tür uluslararası karayolu taşımalarını düzenlemektedir?",
+    "options": [
+      "Uluslararası tehlikeli madde tanker taşımalarını",
+      "Otobüslerle yapılan uluslararası arızi (düzenli olmayan / turistik) yolcu taşımalarını",
+      "Uluslararası demiryolu konteyner taşımalarını",
+      "Sadece yurt içi şehir içi dolmuş hatlarını"
+    ],
+    "correctIndex": 1,
+    "explanation": "INTERBUS Anlaşması, taraf ülkeler arasında otobüslerle yapılan uluslararası arızi (arızi/kapalı kapı/tur) yolcu taşımalarının serbestleştirilmesini ve standart kontrol belgesi kurallarını düzenler.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "sre_023",
+    "srcTypes": [
+      "SRC1"
+    ],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "INTERBUS Anlaşması kapsamında uluslararası arızi yolcu seferi yapan bir otobüste sefer boyunca araçta bulundurulması zorunlu belge hangisidir?",
+    "options": [
+      "CMR hamule senedi",
+      "INTERBUS kontrol belgesi (yolcu isim listesiyle birlikte)",
+      "TIR Karnesi",
+      "ADR yazılı talimatı"
+    ],
+    "correctIndex": 1,
+    "explanation": "INTERBUS kapsamında serbestleştirilmiş arızi yolcu seferlerinde, sefere çıkmadan önce eksiksiz doldurulmuş INTERBUS kontrol belgesi ve yolcu listesi araçta bulundurulmalı ve denetimde ibraz edilmelidir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "sre_024",
+    "srcTypes": [
+      "SRC1",
+      "SRC3"
+    ],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "4458 sayılı Gümrük Kanunu uyarınca Türkiye Gümrük Bölgesine giren veya çıkan taşıtların gümrük idaresince denetlenmesi ve kontrol edilmesi hangi zaman diliminde yapılabilir?",
+    "options": [
+      "Yalnızca hafta içi 08:30–17:30 mesai saatlerinde",
+      "Sadece cumartesi günleri",
+      "Günün 24 saati kesintisiz olarak (mesai dışı saatlerde kontrol reddedilemez)",
+      "Yalnızca taşıyıcı yazılı randevu alırsa"
+    ],
+    "correctIndex": 2,
+    "explanation": "4458 sayılı Gümrük Kanunu gereğince gümrük sınır kapılarında taşıt ve eşya denetimleri 24 saat esaslı yapılır; sürücü veya taşıyıcı mesai dışı saat gerekçesiyle gümrük kontrolüne itiraz edemez.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "sre_025",
+    "srcTypes": [
+      "SRC1",
+      "SRC3"
+    ],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "4458 sayılı Gümrük Kanunu'na göre tescil edilmiş bir gümrük beyannamesinin sonradan iptal edilmesi, beyannamedeki mevzuat ihlalinden doğan cezai yaptırımları nasıl etkiler?",
+    "options": [
+      "Beyanname iptal edilince bütün gümrük cezaları otomatik olarak silinir",
+      "Beyannamenin iptali, yürürlükteki cezai hükümlerin uygulanmasına engel olmaz",
+      "Ceza tutarı her zaman onda bire düşer",
+      "Yalnızca sürücü ehliyetine el konulur"
+    ],
+    "correctIndex": 1,
+    "explanation": "4458 sayılı Gümrük Kanunu m. 64 uyarınca bir beyannamenin iptal edilmesi, o beyannameyle ilgili cezai hükümlerin uygulanmasına engel teşkil etmez.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "sre_026",
+    "srcTypes": [
+      "SRC3"
+    ],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "CMR Konvansiyonu'nun 1978 Protokolü ile güncellenen hükmüne göre, uluslararası karayolu eşya taşımacılığında eksik veya kayıp eşya için taşıyıcının standart tazminat üst sınırı brüt kilogram başına kaç SDR'dir?",
+    "options": [
+      "2,00 SDR / kg",
+      "8,33 SDR / kg",
+      "25,00 SDR / kg",
+      "50,00 SDR / kg"
+    ],
+    "correctIndex": 1,
+    "explanation": "CMR Konvansiyonu m. 23/3 (1978 Protokolü) gereğince taşıyıcının kayıp/eksik eşya tazminatı eksik brüt ağırlığın her kilogramı için 8,33 SDR (Özel Çekme Hakkı) ile sınırlıdır (örneğin 200 kg kayıpta tavan 1.666 SDR olur).",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "sre_027",
+    "srcTypes": [
+      "SRC3"
+    ],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "CMR Konvansiyonu Madde 1/4 uyarınca aşağıdaki taşımalardan hangisi CMR kapsamı DIŞINDADIR?",
+    "options": [
+      "Ücret karşılığında iki ülke arasında ticari makine parçası taşınması",
+      "Tekstil ürünlerinin paletli karayolu taşımacılığı",
+      "Soğutuculu (frigo) yarı römorkla sebze-meyve ihracatı",
+      "Uluslararası posta anlaşmaları kapsamında yapılan taşımalar, cenaze taşımaları ve ev eşyası taşımaları"
+    ],
+    "correctIndex": 3,
+    "explanation": "CMR m. 1/4 gereğince uluslararası posta sözleşmelerine tabi taşımalar, cenaze taşımaları ve ev eşyası taşımaları CMR Konvansiyonu kapsamı dışındadır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "sre_028",
+    "srcTypes": [
+      "SRC3"
+    ],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "CMR Konvansiyonu Madde 11'e göre uluslararası yük taşımacılığında gümrük işlemlerinin tamamlanması için gerekli belgelerin eksik veya hatalı verilmesinden doğan zarardan kural olarak kim sorumludur?",
+    "options": [
+      "Yalnızca yol kenarındaki akaryakıt istasyonu",
+      "Yalnızca gümrük kapısındaki güvenlik görevlisi",
+      "Gönderici (belgeleri tam ve doğru olarak taşıyıcının emrine vermekle yükümlüdür)",
+      "Alıcının bankası"
+    ],
+    "correctIndex": 2,
+    "explanation": "CMR m. 11 uyarınca gönderici, gümrük ve diğer resmi işlemlerin yerine getirilmesi için gerekli belgeleri sevk mektubuna eklemek veya taşıyıcının emrine vermek zorundadır; belgelerin yokluğu, yetersizliği veya usulsüzlüğünden doğan zararlardan gönderici sorumludur.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "sre_029",
+    "srcTypes": [
+      "SRC3"
+    ],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "CMR Konvansiyonu Madde 8/3'e göre gönderici, taşıyıcıdan eşyanın brüt ağırlığının veya kapların içeriğinin kontrol edilmesini talep ederse bu kontrolün masrafını kim karşılar?",
+    "options": [
+      "Her zaman ücretsizdir, masraf talep edilemez",
+      "Masrafı yalnızca sigorta şirketi öder",
+      "Masrafı gümrük müdürlüğü öder",
+      "Taşıyıcı kontrol giderlerini göndericiden talep edebilir; sonuçlar sevk mektubuna yazılır"
+    ],
+    "correctIndex": 3,
+    "explanation": "CMR m. 8/3 uyarınca gönderici eşyanın brüt ağırlığının veya miktarının ve kap içeriğinin kontrolünü isteyebilir; taşıyıcı bu kontrol için yapılan masrafların ödenmesini isteyebilir ve sonuçlar CMR sevk mektubuna kaydedilir.",
+    "difficulty": "hard",
+    "isTrap": false
+  },
+  {
+    "id": "sre_030",
+    "srcTypes": [
+      "SRC1",
+      "SRC3"
+    ],
+    "topic": "Uluslararası Taşımacılık (AETR / CMR / TIR)",
+    "question": "CMR Konvansiyonu kapsamında uluslararası karayolu taşımacılığı yapan bir taşıyıcı, taşıma sırasında kiraladığı aracın teknik arızasını gerekçe göstererek eşya hasarı sorumluluğundan kurtulabilir mi?",
+    "options": [
+      "Hayır; taşıyıcı kullandığı aracın kusurlu olmasını veya aracı kiraladığı kişinin kusurunu ileri sürerek sorumluluktan kurtulamaz",
+      "Evet, araç kiralık olduğu için tüm sorumluluk araç sahibine geçer",
+      "Evet, sürücünün yazılı beyanı yeterlidir",
+      "Sadece yurt dışı plakalı araçlarda sorumluluk kalkar"
+    ],
+    "correctIndex": 0,
+    "explanation": "CMR m. 17/3 kesin hüküm koymuştur: Taşıyıcı, taşımayı yapmak için kullandığı taşıtın arızalı olmasını veya taşıtı kiraladığı kimsenin ya da adamlarının kusurunu ileri sürerek sorumluluktan kurtulamaz.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "sre_031",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4",
+      "SRC_KURYE"
+    ],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "2918 sayılı KTK'ya göre 4.000 TL tutarındaki bir trafik idari para cezası tebliğ tarihinden itibaren 1 ay içinde peşin ödenirse (%25 indirimle) ödenecek tutar kaç TL olur?",
+    "options": [
+      "3.600 TL",
+      "3.500 TL",
+      "2.000 TL",
+      "3.000 TL"
+    ],
+    "correctIndex": 3,
+    "explanation": "Trafik idari para cezalarında tebliğ tarihinden itibaren 1 ay içinde yapılan ödemelerde %25 peşin ödeme indirimi uygulanır: 4.000 TL - (4.000 × 0,25) = 3.000 TL. Süresinde ödenmezse her ay %5 faiz işler.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "sre_032",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4",
+      "SRC_KURYE"
+    ],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Sürücü belgesini yeni almış olan 2 yıllık 'aday sürücü', trafik denetiminde 0,30 promil alkollü olarak yakalanırsa hangi yaptırım uygulanır?",
+    "options": [
+      "Aday sürücü alkol sınırı olan 0,20 promili aştığı için sürücü belgesi daimî olarak iptal edilir",
+      "Sadece yazılı uyarı verilir",
+      "0,50 promilin altında olduğu için hiçbir işlem yapılmaz",
+      "Yalnızca 15 gün trafikten men edilir"
+    ],
+    "correctIndex": 0,
+    "explanation": "Aday sürücüler için alkol sınırı 0,20 promildir. 0,20 promilin üzerinde (örneğin 0,30 promil) alkollü araç kullanan aday sürücünün belgesi daimî olarak iptal edilir; yeniden kurs ve sınav gerekir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "sre_033",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Karayolları Trafik Yönetmeliği'ne göre tepe üstü veya görüşün kapalı olduğu bir dönemeçte arızalanan kamyonun sürücüsü, ECE R27 onaylı kırmızı reflektörleri nasıl yerleştirmelidir?",
+    "options": [
+      "Yalnızca aracın hemen 2 metre arkasına tek reflektör koymalıdır",
+      "Reflektörü sadece aracın ön camının içine koymalıdır",
+      "Yalnızca dörtlü flaşör yakmak yeterlidir, reflektör gerekmez",
+      "Aracın ön ve arkasına en az 30 metre mesafeye ve diğer sürücülerin en az 150 metreden görebileceği şekilde yerleştirmelidir"
+    ],
+    "correctIndex": 3,
+    "explanation": "KTK Yönetmeliği'ne göre arızalanan araçlarda en az 2 adet ECE R27 onaylı üçgen reflektör, aracın ön ve arkasına en az 30 metre mesafeye ve yaklaşan sürücülerin 150 metreden net görebileceği (tepe üstü/viraj gerisinde) noktaya konulmalıdır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "sre_034",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Araç Tekniği & Güvenli Sürüş",
+    "question": "Karayolları Trafik Yönetmeliği'ne göre hız sınırlayıcı (speed limiter) cihazı bulunması zorunlu N3 sınıfı ağır kamyon ve M3 sınıfı otobüslerde standart hız sınırlayıcı ayar değerleri (azami hız) sırasıyla hangisidir?",
+    "options": [
+      "Her iki sınıfta da 70 km/saat",
+      "N3 kamyonlarda 120 km/saat, M3 otobüslerde 130 km/saat",
+      "N3 kamyonlarda 90 km/saat, M3 otobüslerde 100 km/saat",
+      "N3 kamyonlarda 110 km/saat, M3 otobüslerde 80 km/saat"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mevzuat gereği hız sınırlayıcı cihazı N3 sınıfı yük araçlarında azami 90 km/saat, M3 sınıfı yolcu otobüslerinde ise azami 100 km/saat hızı geçmeyecek şekilde ayarlanır (kamu güvenliği/itfaiye/askeri vb. özel muafiyetler hariç).",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "sre_035",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4",
+      "SRC_KURYE"
+    ],
+    "topic": "İlk Yardım",
+    "question": "Bilinçsiz bir kazazedenin solunumunu değerlendirirken düzensiz, seyrek ve iç çekme tarzında 'agonal solunum' (can çekişme solunumu) görülüyorsa ilk yardımcı ne yapmalıdır?",
+    "options": [
+      "Normal solunum sayıp sadece yan yatırmalıdır",
+      "Su içirip kendine gelmesini beklemelidir",
+      "Agonal solunumu normal solunum kabul etmemeli, derhal 112'yi aratıp temel yaşam desteğine (30:2 KPR) başlamalıdır",
+      "Solunumun düzelmesi için 10 dakika hiç dokunmadan beklemelidir"
+    ],
+    "correctIndex": 2,
+    "explanation": "Agonal solunum (seyrek, gürültülü iç çekme) kalp durmasının erken belirtisidir ve normal solunum DEĞİLDİR. İlk yardımcı derhal 112'yi harekete geçirip göğüs basısına (30 kalp masajı : 2 suni solunum) başlamalıdır.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "sre_036",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4",
+      "SRC_KURYE"
+    ],
+    "topic": "İlk Yardım",
+    "question": "Bilinci açık bir kazazedede burun kanaması meydana geldiğinde doğru ilk yardım uygulaması hangisidir?",
+    "options": [
+      "Başı geriye yatırıp burna pamuk tıkamak",
+      "Sırtüstü yatırıp ayaklarını 30 cm yukarı kaldırmak",
+      "Kazazedeyi oturtup başını hafifçe öne eğmek ve burun kanatlarına 5 dakika boyunca parmakla baskı uygulamak",
+      "Burnunu sıcak suyla yıkayıp hızla sümkürtmesini istemek"
+    ],
+    "correctIndex": 2,
+    "explanation": "Burun kanamasında baş geriye yatırılırsa kan genze/soluk borusuna kaçabilir. Doğru yöntem kazazedeyi oturtmak, başı hafifçe öne eğmek ve burun kanatlarını 5 dakika sıkıştırmaktır.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "sre_037",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4",
+      "SRC_KURYE"
+    ],
+    "topic": "İlk Yardım",
+    "question": "Erişkin bir kazazedede Temel Yaşam Desteği (KPR) uygulanırken kalp masajı bası hızı, göğüs çökme derinliği ve kalp masajı / suni solunum oranı hangisidir?",
+    "options": [
+      "Dakikada 60 bası · 2 cm derinlik · 15:2",
+      "Dakikada 100–120 bası · 5–6 cm derinlik · 30:2",
+      "Dakikada 150 bası · 10 cm derinlik · 50:1",
+      "Dakikada 80 bası · 3 cm derinlik · 10:2"
+    ],
+    "correctIndex": 1,
+    "explanation": "Güncel ilk yardım rehberine göre erişkinde temel yaşam desteği dakikada 100–120 bası hızıyla, göğüs kafesi 5 cm (5–6 cm) çökecek şekilde ve 30 kalp masajı + 2 kurtarıcı nefes (30:2) döngüsüyle uygulanır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "sre_038",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "1/200.000 ölçekli bir karayolu haritasında iki ilçe arasındaki mesafe 5 cm olarak ölçüldüğüne göre bu iki nokta arasındaki gerçek kuş uçuşu uzaklık kaç kilometredir?",
+    "options": [
+      "10 km",
+      "5 km",
+      "2 km",
+      "20 km"
+    ],
+    "correctIndex": 0,
+    "explanation": "1/200.000 ölçekte haritadaki 1 cm gerçekte 200.000 cm = 2 km'ye karşılık gelir. Dolayısıyla 5 cm × 2 km = 10 km gerçek uzaklık bulunur.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "sre_039",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Harita okuma bilgisinde 1/25.000 ölçekli harita ile 1/250.000 ölçekli harita karşılaştırıldığında aşağıdakilerden hangisi doğrudur?",
+    "options": [
+      "1/25.000 ölçekli harita daha büyük ölçeklidir; daha dar bir alanı çok daha ayrıntılı gösterir",
+      "1/250.000 ölçekli harita daha büyük ölçeklidir ve sokak ayrıntılarını daha net gösterir",
+      "İki ölçek arasında ayrıntı farkı yoktur",
+      "Fiziki haritalarda kahverengi tonlar deniz derinliğini, mavi tonlar yüksek dağları gösterir"
+    ],
+    "correctIndex": 0,
+    "explanation": "Paydası küçük olan kesir daha büyüktür: 1/25.000 büyük ölçekli haritadır, küçültme oranı az olduğu için dar alanı çok ayrıntılı gösterir. Fiziki haritalarda mavi su/derinliği, yeşil ova/alçak rakımı, kahverengi yüksek rakımı gösterir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "sre_040",
+    "srcTypes": [
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4",
+      "SRC_KURYE"
+    ],
+    "topic": "Yolcu Taşımacılığı & İletişim",
+    "question": "Trafik psikolojisinde yüksek hız, yoğun öfke veya aşırı zaman baskısı yaşayan bir sürücünün çevresel görüş alanının daralıp yalnızca tam önündeki dar noktaya kilitlenmesi durumuna ne ad verilir?",
+    "options": [
+      "Gece uyumu",
+      "Refleks genişlemesi",
+      "Derinlik dengesi",
+      "Tünel görüşü"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hız arttıkça ve öfke/stres yükseldikçe sürücünün yan tarafları (yayalar, kavşak araçları, levhalar) algılaması belirgin biçimde daralır; buna 'tünel görüşü' denir ve kaza riskini ciddi biçimde artırır.",
+    "difficulty": "easy",
+    "isTrap": false
+  }
+]

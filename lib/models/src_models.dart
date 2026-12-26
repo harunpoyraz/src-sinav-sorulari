@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 enum SrcType {
@@ -100,6 +102,28 @@ class Question {
   final bool isTrap;
 
   bool appliesTo(SrcType type) => srcTypes.contains(type.key);
+
+  /// Returns a copy of this question with its answer options randomly shuffled
+  /// while updating [correctIndex] to track the exact correct answer text.
+  Question withShuffledOptions([Random? rng]) {
+    if (options.length <= 1) return this;
+    final random = rng ?? Random();
+    final indices = List<int>.generate(options.length, (i) => i)
+      ..shuffle(random);
+    final shuffledOptions = [for (final idx in indices) options[idx]];
+    final newCorrectIndex = indices.indexOf(correctIndex);
+    return Question(
+      id: id,
+      srcTypes: srcTypes,
+      topic: topic,
+      question: question,
+      options: shuffledOptions,
+      correctIndex: newCorrectIndex >= 0 ? newCorrectIndex : correctIndex,
+      explanation: explanation,
+      difficulty: difficulty,
+      isTrap: isTrap,
+    );
+  }
 
   factory Question.fromJson(Map<String, dynamic> json) {
     return Question(

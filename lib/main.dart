@@ -90,7 +90,7 @@ class _SrcSinavAppState extends State<SrcSinavApp>
                         CircularProgressIndicator(),
                         SizedBox(height: 14),
                         Text(
-                          '620+ SRC 1-5 & Kurye soru arşivi yükleniyor...',
+                          '700+ SRC 1-5 & Kurye soru arşivi yükleniyor...',
                           style: TextStyle(fontWeight: FontWeight.w600),
                         ),
                       ],

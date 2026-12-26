@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
@@ -16,6 +17,7 @@ class ExamScreen extends StatefulWidget {
     required this.questions,
     this.timeLimitMinutes,
     this.instantFeedback = false,
+    this.shuffleOptions = true,
   });
 
   final AppController controller;
@@ -24,12 +26,14 @@ class ExamScreen extends StatefulWidget {
   final List<Question> questions;
   final int? timeLimitMinutes;
   final bool instantFeedback;
+  final bool shuffleOptions;
 
   @override
   State<ExamScreen> createState() => _ExamScreenState();
 }
 
 class _ExamScreenState extends State<ExamScreen> {
+  late final List<Question> _questions;
   int _currentIndex = 0;
   final Map<String, int> _answers = {};
   final Set<String> _flaggedIds = {};
@@ -41,6 +45,12 @@ class _ExamScreenState extends State<ExamScreen> {
   @override
   void initState() {
     super.initState();
+    final rng = Random();
+    _questions = widget.shuffleOptions
+        ? widget.questions
+            .map((q) => q.withShuffledOptions(rng))
+            .toList(growable: false)
+        : List<Question>.unmodifiable(widget.questions);
     _startedAt = DateTime.now();
     _remainingSeconds = (widget.timeLimitMinutes ?? 0) * 60;
     widget.controller.ads.setInActiveExam(true);
@@ -66,7 +76,7 @@ class _ExamScreenState extends State<ExamScreen> {
     super.dispose();
   }
 
-  Question get _currentQuestion => widget.questions[_currentIndex];
+  Question get _currentQuestion => _questions[_currentIndex];
 
   String _formatTime(int seconds) {
     final m = seconds ~/ 60;
@@ -75,7 +85,7 @@ class _ExamScreenState extends State<ExamScreen> {
   }
 
   Future<void> _confirmAndFinish() async {
-    final unanswered = widget.questions.length - _answers.length;
+    final unanswered = _questions.length - _answers.length;
     final shouldFinish = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -111,7 +121,7 @@ class _ExamScreenState extends State<ExamScreen> {
     final elapsed = DateTime.now().difference(_startedAt).inSeconds;
     final result = await widget.controller.recordExamCompleted(
       mode: widget.mode,
-      questions: widget.questions,
+      questions: _questions,
       answers: _answers,
       durationSeconds: elapsed,
     );
@@ -129,7 +139,7 @@ class _ExamScreenState extends State<ExamScreen> {
           controller: widget.controller,
           title: widget.title,
           mode: widget.mode,
-          questions: widget.questions,
+          questions: _questions,
           answers: Map<String, int>.from(_answers),
           result: result,
         ),
@@ -155,7 +165,7 @@ class _ExamScreenState extends State<ExamScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Soru Paleti (${_answers.length}/${widget.questions.length} Cevaplı)',
+                    'Soru Paleti (${_answers.length}/${_questions.length} Cevaplı)',
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
@@ -172,14 +182,14 @@ class _ExamScreenState extends State<ExamScreen> {
               Flexible(
                 child: GridView.builder(
                   shrinkWrap: true,
-                  itemCount: widget.questions.length,
+                  itemCount: _questions.length,
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 6,
                     mainAxisSpacing: 8,
                     crossAxisSpacing: 8,
                   ),
                   itemBuilder: (_, idx) {
-                    final q = widget.questions[idx];
+                    final q = _questions[idx];
                     final answered = _answers.containsKey(q.id);
                     final flagged = _flaggedIds.contains(q.id);
                     final isCurrent = idx == _currentIndex;
@@ -277,7 +287,7 @@ class _ExamScreenState extends State<ExamScreen> {
     final chosen = _answers[q.id];
     final isFav = widget.controller.favoriteIds.contains(q.id);
     final isFlagged = _flaggedIds.contains(q.id);
-    final progress = (_currentIndex + 1) / widget.questions.length;
+    final progress = (_currentIndex + 1) / _questions.length;
 
     return PopScope(
       canPop: false,
@@ -319,7 +329,7 @@ class _ExamScreenState extends State<ExamScreen> {
                 style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
               ),
               Text(
-                'Soru ${_currentIndex + 1} / ${widget.questions.length}',
+                'Soru ${_currentIndex + 1} / ${_questions.length}',
                 style: const TextStyle(fontSize: 12, color: AppTheme.muted),
               ),
             ],
@@ -745,17 +755,17 @@ class _ExamScreenState extends State<ExamScreen> {
                     Expanded(
                       flex: 2,
                       child: ElevatedButton(
-                        onPressed: _currentIndex < widget.questions.length - 1
+                        onPressed: _currentIndex < _questions.length - 1
                             ? () => setState(() => _currentIndex += 1)
                             : _confirmAndFinish,
                         style: ElevatedButton.styleFrom(
                           backgroundColor:
-                              _currentIndex < widget.questions.length - 1
+                              _currentIndex < _questions.length - 1
                                   ? AppTheme.navy
                                   : AppTheme.emerald,
                         ),
                         child: Text(
-                          _currentIndex < widget.questions.length - 1
+                          _currentIndex < _questions.length - 1
                               ? 'Sonraki Soru'
                               : 'Sınavı Bitir ve Puanı Gör',
                         ),

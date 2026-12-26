@@ -595,6 +595,11 @@ class ProfileTab extends StatelessWidget {
                         'Test: ${controller.remoteConfig.rewardedTempProMinutes} Dk Geçici PRO',
                       ),
                     ),
+                    OutlinedButton(
+                      onPressed: () =>
+                          controller.ads.debugTestEeaConsentForm(),
+                      child: const Text('Test: GDPR (UMP) Formu'),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 12),

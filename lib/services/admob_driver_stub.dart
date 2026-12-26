@@ -35,6 +35,8 @@ class PlatformAdMobDriver {
 
   Future<void> showPrivacyOptionsForm() async {}
 
+  Future<void> debugTestEeaConsentForm() async {}
+
   void preloadAppOpen() {}
 
   void ensurePreloaded({bool preloadAppOpen = true}) {}

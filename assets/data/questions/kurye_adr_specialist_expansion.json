@@ -1,0 +1,732 @@
+[
+  {
+    "id": "kas_001",
+    "srcTypes": [
+      "SRC_KURYE"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "6475 sayılı Posta Hizmetleri Kanunu'na göre aşağıdakilerden hangisi PTT'nin posta tekeli kapsamındadır ve özel kurye şirketlerince taşınamaz?",
+    "options": [
+      "Restoran sıcak yemek paketleri",
+      "5 kg ağırlığındaki ticari yedek parça kolileri",
+      "E-ticaret elektronik aksesuar kolileri",
+      "Resmi tebligatlar ve temel ağırlık/ücret sınırları içindeki haberleşme mektupları"
+    ],
+    "correctIndex": 3,
+    "explanation": "6475 sayılı Posta Hizmetleri Kanunu m. 6 uyarınca temel ağırlık/ücret sınırındaki haberleşme mektupları, kartpostallar ve 7201 sayılı Kanun kapsamındaki resmi tebligatlar PTT'nin posta tekeli altındadır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kas_002",
+    "srcTypes": [
+      "SRC_KURYE"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "6475 sayılı Posta Hizmetleri Kanunu Madde 14'te düzenlenen 'evrensel posta hizmeti' neyi güvence altına alır?",
+    "options": [
+      "Ülke sınırları içinde coğrafi konum gözetilmeksizin tüm vatandaşlara belirli kalite ve makul ücretle temel posta hizmetlerinin kesintisiz sunulmasını",
+      "Yalnızca büyükşehir merkezlerinde lüks kurye dağıtımını",
+      "Yalnızca yurt dışından gelen ticari kargoların ücretsiz dağıtımını",
+      "Motosikletli kuryelerin otoyol geçişlerinden muaf olmasını"
+    ],
+    "correctIndex": 0,
+    "explanation": "6475 sayılı Kanun m. 14 gereğince evrensel posta hizmeti, Türkiye'nin her köşesinde tüm kullanıcıların temel posta hizmetlerinden ayrım gözetilmeksizin, sürekli ve karşılanabilir ücretle yararlanmasını güvence altına alır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "kas_003",
+    "srcTypes": [
+      "SRC_KURYE"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Posta Hizmetlerinin Sunulmasına İlişkin Yönetmelik Madde 18/4'e göre göndericinin paket içeriğini gerçeğe aykırı veya yasaklı maddeyi gizleyerek beyan etmesi sonucu doğan zararlardan kim sorumludur?",
+    "options": [
+      "Yalnızca paketi teslim eden kurye",
+      "Yalnızca paketi teslim alan alıcı",
+      "Yanlış veya eksik beyanda bulunan gönderici",
+      "Trafik tescil birimi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Posta Hizmetlerinin Sunulmasına İlişkin Yönetmelik m. 18/4 uyarınca gönderici, gönderi içeriğini doğru beyan etmek zorundadır; gerçeğe aykırı beyan nedeniyle hizmet sağlayıcıya, diğer gönderilere veya üçüncü kişilere verilen zararlardan gönderici sorumludur.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kas_004",
+    "srcTypes": [
+      "SRC_KURYE"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Alıcısına ulaşılamayan ve göndericisine de iade edilemeyen (teslim edilemeyen) bir kurye gönderisi hakkında kurye veya dağıtım personeli nasıl davranmalıdır?",
+    "options": [
+      "Gönderiyi açmadan/sahiplenmeden tutanakla şubeye teslim edip mevzuata uygun iade/saklama sürecini başlatmalıdır",
+      "Çöpe atıp sistemden 'teslim edildi' işaretleyebilir",
+      "Gönderiyi kendi kullanabilir veya satarak kargo ücretini tahsil edebilir",
+      "Komşu apartmanın kapısına habersiz bırakıp ayrılmalıdır"
+    ],
+    "correctIndex": 0,
+    "explanation": "Teslim edilemeyen gönderiler üzerinde kurye veya işletmeci mülkiyet hakkı kullanamaz, açamaz, satamaz veya keyfi imha edemez; kayıt altına alınıp şubeye geri teslim edilmesi zorunludur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kas_005",
+    "srcTypes": [
+      "SRC_KURYE"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Karayolu Taşıma Yönetmeliği'ne göre yalnızca bir il sınırları içinde (il içi) ticari dağıtım / kurye işletmeciliği yapacak firmanın alması gereken yetki belgesi hangisidir?",
+    "options": [
+      "C2 yetki belgesi",
+      "P2 yetki belgesi",
+      "B1 yetki belgesi",
+      "P1 yetki belgesi"
+    ],
+    "correctIndex": 3,
+    "explanation": "KTY'ye göre dağıtım/kurye işletmeciliğinde P1 yetki belgesi il içi, P2 yetki belgesi ise yurt içi (iller arası) dağıtım faaliyetleri için düzenlenir.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "kas_006",
+    "srcTypes": [
+      "SRC_KURYE"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Karayolu Taşıma Yönetmeliği'ndeki güncel kurye düzenlemelerine göre P1 veya P2 yetki belgesi eki taşıt belgesine kaydedilecek motosiklet ve mopedlerin azami yaş sınırı kaçtır?",
+    "options": [
+      "En fazla 3 yaşında",
+      "En fazla 5 yaşında",
+      "En fazla 11 yaşında",
+      "Yaş sınırı yoktur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Karayolu Taşıma Yönetmeliği kurye düzenlemeleri gereğince P1/P2 belgelerine kaydedilecek kurye motosiklet ve mopedleri 11 yaşından büyük olamaz.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kas_007",
+    "srcTypes": [
+      "SRC_KURYE"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Yoğun kar yağışı, buzlanma veya şiddetli fırtına durumunda il genelinde motosikletli kuryelerin trafiğe çıkışını geçici olarak kısıtlama veya yasaklama yetkisi hangi makama aittir?",
+    "options": [
+      "Yalnızca kurye şirketinin şube müdürüne",
+      "Sadece sipariş veren müşteriye",
+      "İl Valiliği / UKOME ve yetkili mülki idare amirliğine",
+      "Motosiklet servis ustasına"
+    ],
+    "correctIndex": 2,
+    "explanation": "Olumsuz hava ve yol koşullarında can güvenliğini korumak amacıyla motosikletli kuryelerin trafiğe çıkışını geçici olarak durdurma kararı İl Valiliği / UKOME tarafından alınır ve uyulması zorunludur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kas_008",
+    "srcTypes": [
+      "SRC_KURYE",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Kargo ve kurye taşımacılığında boyutları 30 cm × 20 cm × 40 cm olan bir kolinin hacimsel ağırlığı (desi değeri) kaçtır? (Formül: En × Boy × Yükseklik ÷ 3000)",
+    "options": [
+      "4 desi",
+      "6 desi",
+      "8 desi",
+      "12 desi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Desi = (En × Boy × Yükseklik) ÷ 3000 formülüyle hesaplanır: (30 × 20 × 40) ÷ 3000 = 24.000 ÷ 3000 = 8 desi. Ücretlendirmede gerçek kilogram ile desi değerinden büyük olanı esas alınır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kas_009",
+    "srcTypes": [
+      "SRC_KURYE",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Gerçek tartım ağırlığı 6 kg olan bir kolinin ölçüleri 60 cm × 30 cm × 25 cm olarak ölçülmüştür. Kargo ücretlendirmesinde hangi değer esas alınır?",
+    "options": [
+      "6 kg (gerçek ağırlık her zaman önceliklidir)",
+      "15 desi (hacimsel ağırlık gerçek ağırlıktan büyük olduğu için 15 desi esas alınır)",
+      "10,5 (ikisinin ortalaması alınır)",
+      "Sadece paketin en uzun kenarı ölçülür"
+    ],
+    "correctIndex": 1,
+    "explanation": "Desi = (60 × 30 × 25) ÷ 3000 = 45.000 ÷ 3000 = 15 desi. 15 desi > 6 kg olduğundan kargo/kurye ücretlendirmesinde büyük olan değer (15 desi) esas alınır.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kas_010",
+    "srcTypes": [
+      "SRC_KURYE"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "'Ödeme şartlı' (kapıda ödemeli / COD) bir kurye gönderisinin teslimatında kurye hangi kurala uymak zorundadır?",
+    "options": [
+      "Paketi önce teslim edip ücreti ertesi gün tahsil etmelidir",
+      "Kapıda ödemeli paketlerde imza/teslim kaydı alınmasına gerek yoktur",
+      "Alıcı 'sonra IBAN'a atarım' derse kurye kendi hesabını verebilir",
+      "Belirtilen tutarı nakit veya POS ile tahsil etmeden gönderiyi alıcıya teslim etmemeli ve tahsilatı sisteme kaydetmelidir"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ödeme şartlı (COD) gönderilerde belirlenen bedel tahsil edilmeden paket teslim edilmez; tahsilat resmi şirket kanalıyla yapılıp kurye uygulamasında/teslimat fişinde eksiksiz kaydedilir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kas_011",
+    "srcTypes": [
+      "SRC_KURYE"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Şubede veya taşıma sırasında dış ambalajı hasar görmüş ve yeniden bantlanarak güçlendirilmiş bir gönderi alıcıya teslim edilirken kurye nasıl hareket etmelidir?",
+    "options": [
+      "Hasarlı yüzü gizleyip hemen uzaklaşmalıdır",
+      "Paketi kendi inisiyatifiyle açıp içindeki ürünü değiştirmelidir",
+      "Alıcıyı şeffaf biçimde bilgilendirmeli, talep edilirse hasar/durum tespit tutanağı düzenlenmesini sağlamalıdır",
+      "Barkodu sökerek teslim etmelidir"
+    ],
+    "correctIndex": 2,
+    "explanation": "Teslimat zincirinde şeffaflık ve kayıt bütünlüğü esastır; dış ambalajı hasarlı veya yeniden paketlenmiş gönderide alıcı bilgilendirilmeli ve gerekiyorsa tutanakla kayıt altına alınmalıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kas_012",
+    "srcTypes": [
+      "SRC_KURYE"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Görev öncesi kask kontrolünde çene kayışı tokasının (kilidinin) tam kilitlenmediğini fark eden motosikletli kurye ne yapmalıdır?",
+    "options": [
+      "Kısa mesafe olduğu için kaskı bağlamadan yola çıkmalıdır",
+      "Tokayı bantla tutturup gün boyu kullanmalıdır",
+      "Kilidi arızalı kask kaza anında baştan çıkacağı için kesinlikle o kaskla sefere çıkmamalı, sağlam ECE onaylı kask temin etmelidir",
+      "Sadece 30 km/saat altında sürerse sorun olmaz"
+    ],
+    "correctIndex": 2,
+    "explanation": "Çene kayışı kilidi sağlam çalışmayan bir kask darbe anında başı terk ederek koruma işlevini tamamen kaybeder; bu durum kesin sürüşe çıkış engelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kas_013",
+    "srcTypes": [
+      "SRC_KURYE"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet kask vizörünün iç yüzeyine takılan 'Pinlock' buğu önleyici camın temel amacı ve kullanımı ile ilgili hangisi doğrudur?",
+    "options": [
+      "Yalnızca yazın güneş gözlüğü yerine kullanılır, kışın sökülür",
+      "Soğuk ve yağışlı havalarda vizör içinde buğu oluşmasını önleyerek net görüş sağlar; şeffaf modeli gece ve gündüz güvenle kullanılabilir",
+      "Sadece kaskın ağırlığını artırmak için takılır",
+      "Yağmurda vizörü tamamen açarak sürmeyi gerektirir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pinlock, vizörün iç kısmında yalıtımlı hava katmanı oluşturarak nefes kaynaklı buğulanmayı önler; şeffaf Pinlock hem gündüz hem gece görüş güvenliğini korur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kas_014",
+    "srcTypes": [
+      "SRC_KURYE"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosiklet gösterge panelinde yanan yeşil renkli 'N' (Neutral) ikaz ışığı sürücüye neyi bildirir?",
+    "options": [
+      "Motor yağ basıncının tehlikeli biçimde düştüğünü",
+      "Uzun farların açık olduğunu",
+      "Motosikletin vitesinin boşta olduğunu",
+      "Yakıt deposunun tamamen boşaldığını"
+    ],
+    "correctIndex": 2,
+    "explanation": "Gösterge panelindeki yeşil 'N' (Neutral) sembolü şanzımanın boş viteste olduğunu gösterir; çalıştırma öncesi ve duraklamalarda güvenli kontrol sağlar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kas_015",
+    "srcTypes": [
+      "SRC_KURYE"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Görev öncesi motosiklet kontrolünde hem ön fren manetine hem de arka fren pedalına/manetine ayrı ayrı basıldığında neyin çalışıp çalışmadığı kontrol edilmelidir?",
+    "options": [
+      "Sadece kornanın çalıp çalmadığı",
+      "Her iki fren kumandasının da arka fren (stop) lambasını ayrı ayrı yaktığı",
+      "Sadece dörtlü flaşörlerin yandığı",
+      "Kilometre sayacının sıfırlandığı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ön ve arka fren müşürleri ayrıdır; her iki fren kumandası da arka kırmızı stop lambasını yakmalıdır. Biri arızalıysa arkadaki sürücüler yavaşladığınızı fark edemez.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kas_016",
+    "srcTypes": [
+      "SRC_KURYE"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosikletin hidrolik fren sıvısı haznesinde sıvı seviyesinin 'MIN' çizgisinin altına düştüğünü gören kurye ne yapmalıdır?",
+    "options": [
+      "Fren sistemi sızıntısı veya balata aşınması işareti olduğundan sefere çıkmayıp derhal yetkili serviste kontrol/bakım yaptırmalıdır",
+      "Motor yağı ilave edip teslimata çıkmalıdır",
+      "Hazneye saf su ekleyerek yola devam etmelidir",
+      "Yalnızca arka freni kullanarak tüm günü tamamlamalıdır"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hidrolik fren sıvısının MIN altına inmesi balataların aşırı aşındığını veya hatta kaçak olduğunu gösterir; su veya motor yağı kesinlikle eklenmez, araç bakıma alınmalıdır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "kas_017",
+    "srcTypes": [
+      "SRC_KURYE"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Motosikletin arka taşıma kutusu veya sırt çantası bağlanırken sarkan gevşek bağlama kayışları nasıl bir hayati tehlike oluşturur?",
+    "options": [
+      "Arka tekerleğe, zincire veya dişliye dolanarak tekerleğin ani kilitlenmesine ve devrilmeye yol açabilir",
+      "Yalnızca estetik açıdan kötü görünür, sürüşe etkisi yoktur",
+      "Sadece yakıt tüketimini %1 azaltır",
+      "Yalnızca park halinde sorun oluşturur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gevşek veya sarkan çanta/paket kayışları seyir halinde arka zincire, dişliye veya tekerlek göbeğine sarılarak ani kilitlenmeye ve ağır düşmelere neden olur; tüm uçlar sabitlenmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kas_018",
+    "srcTypes": [
+      "SRC_KURYE"
+    ],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Beyaz zeminli, kırmızı dış çerçeveli daire içinde yalnızca siyah motosiklet figürü bulunan trafik işaret levhası ne anlama gelir?",
+    "options": [
+      "Motosikletler için ayrılmış özel park yeri",
+      "Motosiklet (ve moped) hariç motorlu taşıtlar giremez",
+      "Motosiklet giremez (motosiklet giriş yasağı)",
+      "Motosikletler için zorunlu şerit"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kırmızı çerçeveli yuvarlak levhalar yasaklama bildirir; içinde motosiklet figürü bulunan TT-7 levhası 'Motosiklet (moped hariç/belirtilen kapsamda) Giremez' anlamına gelir.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "kas_019",
+    "srcTypes": [
+      "SRC_KURYE",
+      "SRC1",
+      "SRC2",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Trafik Kuralları & İşaretler",
+    "question": "Mavi zeminli, kırmızı çerçeveli ve ortasından iki kırmızı çapraz çizgi (X) geçen trafik levhası sürücüye neyi yasaklar?",
+    "options": [
+      "Yalnızca gece park etmeyi (gündüz serbesttir)",
+      "Sadece kamyonların geçişini",
+      "Yalnızca U dönüşü yapmayı",
+      "Hem duraklamayı hem de park etmeyi (Duraklamak ve Park Etmek Yasaktır)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mavi daire içinde tek eğik çizgi 'Park Etmek Yasaktır', iki çapraz çizgi (X) ise hem duraklamayı hem de park etmeyi yasaklayan 'Duraklamak ve Park Etmek Yasaktır' levhasıdır.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kas_020",
+    "srcTypes": [
+      "SRC_KURYE",
+      "SRC3",
+      "SRC4"
+    ],
+    "topic": "Kurye & Motosiklet Güvenliği",
+    "question": "Ağır bir kargo kolisini yerden elle kaldırırken bel ve omurga yaralanmalarını önlemek için en doğru ergonomik teknik hangisidir?",
+    "options": [
+      "Dizleri büküp çömelmek, sırtı/beli dik tutmak, yükü vücuda mümkün olduğunca yakın kavrayıp bacak kaslarıyla kalkmak",
+      "Bacakları düz tutup belden öne eğilerek hızla çekmek",
+      "Koliyi tek elle kaldırıp gövdeyi ani şekilde yana döndürmek",
+      "Koliyi kolları tam ileri uzatarak vücuttan uzak taşımak"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ergonomik elle taşıma kuralı: Dizler bükülür, bel düz tutulur, yük gövdeye yakın kavranır, kaldırma kuvveti belden değil güçlü bacak kaslarından alınır ve yük eldeyken bel bükülerek dönülmez.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kas_021",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR Bölüm 6.1'e göre bir tehlikeli madde ambalajı üzerindeki UN işaretlemesinde yer alan 'X', 'Y' ve 'Z' harfleri neyi ifade eder?",
+    "options": [
+      "Ambalajın hangi Ambalajlama Grupları (PG I, II, III) için test edilip onaylandığını",
+      "Ambalajın üretim tesisinin coğrafi bölgesini",
+      "Taşıyıcı aracın azami hız sınırını",
+      "Yalnızca ambalajın dış rengini"
+    ],
+    "correctIndex": 0,
+    "explanation": "UN ambalaj performans harfleri: X = Ambalajlama Grubu I, II ve III (en yüksek dayanım); Y = PG II ve III; Z = yalnızca PG III (düşük tehlikeli maddeler) için onaylı ambalajı belirtir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kas_022",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Ambalajlama Grubu I (PG I — yüksek tehlikeli) bir kimyasal madde, üzerinde 'UN 1A1/Y1.4/150/24/TR/...' işareti bulunan bir çelik varile doldurulabilir mi?",
+    "options": [
+      "Hayır; 'Y' yalnızca PG II ve PG III içindir, PG I maddeler için mutlaka 'X' harfli ambalaj gerekir",
+      "Evet, Y kodu tüm ambalajlama gruplarını kapsar",
+      "Evet, varil çelik olduğu sürece harfin önemi yoktur",
+      "Yalnızca şehir içi taşımada doldurulabilir"
+    ],
+    "correctIndex": 0,
+    "explanation": "PG I (yüksek tehlike) maddeler yalnızca 'X' performans testinden geçmiş ambalajlara konabilir. 'Y' ambalajı PG II ve III için, 'Z' ise yalnızca PG III için uygundur.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "kas_023",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Çelik bir ADR varilinin alt/yan işaretlemesinde yer alan '26 RL' ifadesindeki 'R' ve 'L' harfleri ne anlama gelir?",
+    "options": [
+      "R: Radyoaktif madde, L: Lazer sınıfı",
+      "R: Yenilenmiş (reconditioned) ambalaj, L: Sızdırmazlık testinden başarıyla geçmiş (2026 yılında yenilenmiş)",
+      "R: Sağdan açılır kapak, L: Sol şerit yasağı",
+      "R: Römork zorunlu, L: Litre kapasitesi"
+    ],
+    "correctIndex": 1,
+    "explanation": "ADR 6.1.3.4 uyarınca yenilenmiş (reconditioned) ambalajlarda ülke kodu, yenileyici işareti, yenileme yılının son iki hanesi (26), 'R' harfi ve sızdırmazlık testi uygulandıysa 'L' harfi (26 RL) bulunur.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "kas_024",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR sınıflandırmasında 'Sınıf 2.2' (yeşil zemin üzerinde gaz tüpü sembolü) etiketi hangi tehlike özelliğini gösterir?",
+    "options": [
+      "Alevlenir gaz (ör. propan, bütan)",
+      "Zehirli gaz (ör. klor)",
+      "Alevlenmeyen, zehirli olmayan gaz (ör. sıkıştırılmış azot, karbondioksit)",
+      "Kendiliğinden yanıcı katı"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sınıf 2 gaz etiketleri: 2.1 (kırmızı) = Alevlenir gazlar; 2.2 (yeşil) = Alevlenmeyen, zehirsiz gazlar (boğulma/basınç riski); 2.3 (beyaz kurukafa) = Zehirli gazlar.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kas_025",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Üst yarısı kırmızı, alt yarısı sarı zeminli ve üzerinde alev sembolü ile '5.2' rakamı bulunan ADR tehlike etiketi hangi madde sınıfını gösterir?",
+    "options": [
+      "Organik peroksitler (Sınıf 5.2)",
+      "Yükseltgen (oksitleyici) maddeler (Sınıf 5.1)",
+      "Aşındırıcı maddeler (Sınıf 8)",
+      "Bulaşıcı maddeler (Sınıf 6.2)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sınıf 5.1 (yükseltgenler) tamamen sarı zeminli çember üstü alevdir; Sınıf 5.2 (organik peroksitler) ise üst yarısı kırmızı, alt yarısı sarı zeminli alev etiketidir.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kas_026",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Beyaz zeminli eşkenar dörtgen içinde siyah 'ölü balık ve kurumuş ağaç' sembolünün bulunduğu ADR işareti neyi belirtir?",
+    "options": [
+      "Radyoaktif serpintiyi",
+      "Çevreye zararlı maddeyi (özellikle sucul çevre için tehlikeli)",
+      "Yalnızca gıda taşınabileceğini",
+      "Sıcak sıvı taşımasını"
+    ],
+    "correctIndex": 1,
+    "explanation": "ADR 5.2.1.8 uyarınca balık ve ağaç sembolü, sucul çevreye zararlı tehlikeli maddeleri belirtir; dökülme halinde kanalizasyon, dere ve yeraltı sularına karışması kesinlikle önlenmelidir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kas_027",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Turuncu ikaz levhasının üst kısmında yer alan '90' Tehlike Tanımlama Numarası (Kemler/HIN) neyi ifade eder?",
+    "options": [
+      "Çok kolay alevlenir gaz",
+      "Yüksek basınçlı zehirli sıvı",
+      "Suyla temas edince patlayan radyoaktif madde",
+      "Çevreye zararlı veya muhtelif tehlikeli madde (Sınıf 9)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kemler/HIN '90', Sınıf 9 kapsamındaki çevreye zararlı veya çeşitli tehlikeli maddeleri (ör. UN 3082 / UN 3077) gösterir; ikinci rakamdaki '0' ek ikincil tehlike bulunmadığını bildirir.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "kas_028",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Turuncu ikaz levhasının üst bölümünde '339' rakamı yazılıysa bu tehlike tanımlama numarası ne anlama gelir?",
+    "options": [
+      "Yalnızca aşındırıcı katı madde",
+      "Bulaşıcı tıbbi atık",
+      "Alevlenmeyen ve zehirsiz soğutulmuş gaz",
+      "Çok kolay alevlenir (parlama noktası <23 °C) ve kendiliğinden şiddetli reaksiyona girebilen sıvı"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kemler '33' = çok kolay alevlenir sıvı, üçüncü basamaktaki '9' = kendiliğinden şiddetli reaksiyon (polimerizasyon/bozunma) tehlikesi anlamına gelir.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "kas_029",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "Taşıma evrakında tünel kısıtlama kodu '(D/E)' olarak belirtilen bir tehlikeli madde için ADR 8.6.4 kuralı nasıl uygulanır?",
+    "options": [
+      "Hem tank hem ambalajlı taşımada yalnızca E tünelleri yasaktır",
+      "Tank veya dökme taşımada D ve E kategorisi tünellerden geçiş yasak; ambalajlı (parça) taşımada ise yalnızca E kategorisi tünellerden geçiş yasaktır",
+      "Tüm A, B, C, D ve E tünellerinden geçiş serbesttir",
+      "Yalnızca gece 22:00'den sonra tüm tünellerden geçilebilir"
+    ],
+    "correctIndex": 1,
+    "explanation": "Çift tünel kodlarında (ör. D/E) ilk harf (D) tank ve dökme taşımalara, ikinci harf (E) ise ambalajlı (diğer) taşımalara uygulanır. Yani tankla D ve E tünelleri kapalıdır, ambalajlı yükte sadece E tüneli kapalıdır.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "kas_030",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR Bölüm 3.4 kapsamındaki 'Sınırlı Miktarlarda Ambalajlanmış Tehlikeli Maddeler (LQ)' muafiyeti hakkında aşağıdakilerden hangisi kesinlikle doğrudur?",
+    "options": [
+      "Tanker ve dökme taşımacılıkta da uygulanabilir",
+      "Hiçbir dış işaret gerektirmez",
+      "Yalnızca iç ambalaj + uygun dış ambalaj (kombine ambalaj) şartıyla uygulanır; tank veya dökme taşımada kesinlikle uygulanamaz",
+      "Yalnızca Sınıf 1 patlayıcılar için geçerlidir"
+    ],
+    "correctIndex": 2,
+    "explanation": "ADR 3.4 Sınırlı Miktar (LQ) kolaylığı yalnızca öngörülen küçük iç ambalajların sağlam dış ambalaja konmasıyla (ve siyah-beyaz uçlu LQ baklava işaretiyle) geçerlidir; tank veya dökme taşımada uygulanamaz.",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kas_031",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR 1.1.3.6 muafiyetinde (taşıma ünitesi başına miktar kolaylığı) 'Taşıma Kategorisi 3' kapsamındaki bir tehlikeli madde (çarpan 1) en fazla kaç kg/litreye kadar kısmi muafiyetle taşınabilir?",
+    "options": [
+      "1.000 kg / litre",
+      "333 kg / litre",
+      "20 kg / litre",
+      "5.000 kg / litre"
+    ],
+    "correctIndex": 0,
+    "explanation": "ADR 1.1.3.6 limitleri (1000 puan kuralı): Kategori 1 = 20 (×50), Kategori 2 = 333 (×3), Kategori 3 = 1.000 kg/L (×1), Kategori 0 = muafiyet yok (0).",
+    "difficulty": "medium",
+    "isTrap": true
+  },
+  {
+    "id": "kas_032",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR 5.4.3'e göre kaza ve acil durumlarda sürücü/ekibin alacağı tedbirleri içeren 'Yazılı Talimatlar'ı sefere çıkmadan önce araç ekibine hangi taraf, hangi dilde vermek zorundadır?",
+    "options": [
+      "Alıcı, yalnızca İngilizce olarak",
+      "Taşıyıcı, her ekip üyesinin okuyup anlayabileceği dilde",
+      "Trafik polisi, yol kontrolü sırasında",
+      "Araç muayene istasyonu, muayene gününde"
+    ],
+    "correctIndex": 1,
+    "explanation": "ADR 5.4.3.2 uyarınca Yazılı Talimatlar, sefer başlamadan önce taşıyıcı tarafından araç ekibinin her bir üyesinin okuyup anlayabileceği dil(ler)de temin edilir ve sürücü kabininde kolay erişilebilir yerde tutulur.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kas_033",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "ADR 8.1.5 ve 1.10.1.4 uyarınca tehlikeli madde taşıyan bir araçtaki her bir ekip üyesinin yanında bulundurması zorunlu belge ve koruyucu ekipmanlardan hangisi doğrudur?",
+    "options": [
+      "Sadece araç ruhsatı yeterlidir, şahsi kimlik gerekmez",
+      "Her ekip üyesi için fotoğraflı kimlik belgesi, ikaz yeleği, koruyucu eldiven, göz koruyucu, kıvılcım çıkarmayan el feneri ve gerektiğinde acil kaçış maskesi",
+      "Yalnızca 1 adet yangın söndürücü yeterlidir",
+      "Sadece ilk yardım çantası bulundurulur"
+    ],
+    "correctIndex": 1,
+    "explanation": "ADR 1.10.1.4 uyarınca tehlikeli madde taşıyan taşıttaki her ekip üyesi fotoğraflı kimlik taşımak zorundadır; ayrıca ADR 8.1.5 gereği kişi başı ikaz yeleği, eldiven, göz koruyucu ve kıvılcım çıkarmayan fener kabinde bulunmalıdır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "kas_034",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tanker & Uzmanlık (SRC 5)",
+    "question": "İçindeki benzin boşaltılmış ancak henüz gazdan arındırılıp temizlenmemiş boş bir akaryakıt tankeri karayolunda seyrederken turuncu ikaz levhaları ve tehlike etiketleri ne yapılmalıdır?",
+    "options": [
+      "Tank boş olduğu için tüm levha ve etiketler derhal sökülmeli veya kapatılmalıdır",
+      "Levhalar ters çevrilerek takılır",
+      "Sadece ön plaka kalır, arka levhalar çıkarılır",
+      "Temizlenmemiş boş tank patlayıcı buhar içerdiğinden doluymuş gibi tüm turuncu plakalar ve tehlike levhaları takılı kalmalıdır"
+    ],
+    "correctIndex": 3,
+    "explanation": "ADR 5.3 gereğince temizlenmemiş ve gazdan arındırılmamış boş tanklar, içindeki yanıcı/zehirli buhar nedeniyle dolu tank kadar tehlikelidir; turuncu plakalar ve tehlike ikaz levhaları aynen korunur.",
+    "difficulty": "easy",
+    "isTrap": true
+  },
+  {
+    "id": "kas_035",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tanker & Uzmanlık (SRC 5)",
+    "question": "ADR Bölüm 9 araç tiplerine göre 'AT' tipi araç gerektiren bir tehlikeli madde yükü, 'FL' tipi onaylı bir araçla taşınabilir mi?",
+    "options": [
+      "Hayır, her araç yalnızca kendi harfindeki yükü taşıyabilir",
+      "Evet; FL aracı AT aracının tüm güvenlik şartlarını da karşıladığı için AT yerine kullanılabilir, ancak AT aracı FL yerine kullanılamaz",
+      "Evet, AT ve FL araçları birbirinin yerine her iki yönde serbestçe kullanılır",
+      "Yalnızca 50 km'den kısa mesafelerde izin verilir"
+    ],
+    "correctIndex": 1,
+    "explanation": "ADR 9.1.1.2 / 7.4.2 hiyerarşisine göre FL (parlama noktası ≤60 °C yanıcı sıvı/gaz tankeri) aracı, AT aracı şartlarını da fazlasıyla sağladığından AT yerine kullanılabilir; fakat AT aracı FL yerine kesinlikle kullanılamaz.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "kas_036",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tanker & Uzmanlık (SRC 5)",
+    "question": "ADR 5.3.1.2 ve 5.3.1.4 uyarınca 'tank-konteyner' ile 'sabit tanklı araç' arasındaki büyük tehlike ikaz levhası (placard) yerleşimi farkı nedir?",
+    "options": [
+      "Sabit tanklı araçta sadece sürücü kapısına yapıştırılır",
+      "Her ikisinde de yalnızca aracın ön tamponuna tek levha takılır",
+      "Tank-konteynerde tehlike levhası gerekmez",
+      "Tank-konteynerde her 4 dış yüze (iki yan + ön + arka), sabit tanklı araçta ise iki yan yüz ile arka yüze takılır"
+    ],
+    "correctIndex": 3,
+    "explanation": "ADR 5.3.1.2 gereğince konteynerler ve tank-konteynerler her iki yan ve her iki uç (4 yüz) olmak üzere 4 taraftan levhalanır; sabit tanklı araçlarda (5.3.1.4) iki yan ve arka tarafa büyük tehlike levhaları takılır.",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "kas_037",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tanker & Uzmanlık (SRC 5)",
+    "question": "ADR 6.8.2.4.2'ye göre sabit tankların (tanker araçların) periyodik muayene ve ara muayene azami süreleri sırasıyla kaç yıldır?",
+    "options": [
+      "Muayene sadece ilk üretimde bir kez yapılır",
+      "Periyodik muayene 10 yıl · Ara muayene 5 yıl",
+      "Periyodik muayene 2 yıl · Ara muayene 6 ay",
+      "Periyodik muayene 6 yıl · Ara muayene 3 yıl"
+    ],
+    "correctIndex": 3,
+    "explanation": "ADR 6.8.2.4.2 ve 6.8.2.4.3 uyarınca sabit tanklarda azami periyodik muayene süresi 6 yıl, ara muayene süresi 3 yıldır (tank-konteynerlerde ise sırasıyla 5 yıl ve 2,5 yıldır).",
+    "difficulty": "hard",
+    "isTrap": true
+  },
+  {
+    "id": "kas_038",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tanker & Uzmanlık (SRC 5)",
+    "question": "Sıvı taşıyan tankerlerde ani frenleme veya viraj alma sırasında sıvının öne-arkaya ve yanlara savrulmasıyla oluşan 'çalkalanma (dalga) etkisini' azaltmak için tank içinde hangi yapısal eleman bulunur?",
+    "options": [
+      "Susturucu borusu",
+      "Dalgakıran (bölme perdeleri) ve ayrı tank bölmeleri",
+      "Polen filtresi",
+      "Sadece dış branda örtüsü"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tankerlerdeki dalgakıranlar ve bölmeler sıvının hareket enerjisini kırarak ağırlık merkezi kaymasını, fren mesafesi uzamasını ve devrilme riskini azaltır; ayrıca kısmi dolumlarda (ör. %20–%80 arası) çalkalanma riski en yüksektir.",
+    "difficulty": "easy",
+    "isTrap": false
+  },
+  {
+    "id": "kas_039",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tanker & Uzmanlık (SRC 5)",
+    "question": "Her ADR tankının üzerine kalıcı olarak sabitlenen korozyona dayanıklı 'metal tanıtım plakası'nda aşağıdakilerden hangisi mutlaka yer alır?",
+    "options": [
+      "Sürücünün ev adresi ve maaş bilgisi",
+      "Yalnızca aracın sigorta poliçe numarası",
+      "Sadece akaryakıt istasyonunun telefon numarası",
+      "Onay numarası, üretici adı/seri numarası, üretim yılı, test basıncı, kapasite ve son muayene tarih/tip damgaları"
+    ],
+    "correctIndex": 3,
+    "explanation": "ADR 6.8.2.5.1 uyarınca her tankta onay numarası, üretici/seri no, üretim yılı, test basıncı, kapasite, hesaplama sıcaklığı ve en son periyodik/ara muayene tarih ve uzman damgalarını taşıyan metal plaka bulunmalıdır.",
+    "difficulty": "medium",
+    "isTrap": false
+  },
+  {
+    "id": "kas_040",
+    "srcTypes": [
+      "SRC5"
+    ],
+    "topic": "ADR Tehlikeli Madde (SRC 5)",
+    "question": "SRC 5 (ADR) sürücü eğitim ve yenileme mevzuatına göre 5 yıllık geçerlilik süresi dolmak üzere olan SRC 5 belgesini sınavsız kaybetmeden yenilemek için yenileme eğitimi ne zaman alınmalıdır?",
+    "options": [
+      "5 yıllık geçerlilik süresinin bitiminden önceki son 1 yıl içinde (temel/uzmanlık süresinin en az %50'si kadar yenileme eğitimi ve sınavı ile)",
+      "Belge süresi dolduktan en az 2 yıl sonra",
+      "Her 6 ayda bir yeniden temel eğitim alarak",
+      "SRC 5 belgesi ömür boyu geçerlidir, yenileme gerekmez"
+    ],
+    "correctIndex": 0,
+    "explanation": "ADR 8.2.2.5 ve UAB mevzuatı gereğince SRC 5 belgesi 5 yıl geçerlidir; belge süresinin bitiminden önceki son 1 yıl içinde en az %50 süreli yenileme eğitimi alınıp sınav geçildiğinde yeni 5 yıl mevcut bitiş tarihinden itibaren uzatılır.",
+    "difficulty": "medium",
+    "isTrap": true
+  }
+]

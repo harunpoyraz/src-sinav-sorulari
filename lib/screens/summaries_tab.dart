@@ -289,7 +289,7 @@ class _SummariesTabState extends State<SummariesTab> {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Doğru Cevap: ${String.fromCharCode(65 + results[i].correctIndex)}) ${results[i].options[results[i].correctIndex]}',
+                    'Doğru Cevap: ${results[i].options[results[i].correctIndex]}',
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w800,

@@ -492,6 +492,12 @@ class AdMonetizationService {
 
   Future<void> showPrivacyOptionsForm() => _driver.showPrivacyOptionsForm();
 
+  /// Debug-only helper to test the live Google UMP GDPR consent form as an EEA user.
+  Future<void> debugTestEeaConsentForm() async {
+    if (!kDebugMode || !enablePlatformSdk) return;
+    await _driver.debugTestEeaConsentForm();
+  }
+
   void dispose() {
     _driver.dispose();
   }
