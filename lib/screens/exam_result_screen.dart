@@ -38,7 +38,9 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
     super.initState();
     _allExplanationsUnlocked = widget.controller.isPro;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await widget.controller.triggerPostExamInterstitial(mode: widget.mode);
+      await widget.controller.triggerExamExitInterstitial(
+        placement: 'exam_finished',
+      );
       if (!mounted) return;
       if (widget.controller.shouldRequestInAppReview(widget.result)) {
         await Future<void>.delayed(const Duration(milliseconds: 1000));
@@ -207,6 +209,11 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
               ),
             ),
             const SizedBox(height: 14),
+            MrecBannerAdSlot(
+              controller: widget.controller,
+              placement: 'exam_result_mrec',
+              margin: const EdgeInsets.only(bottom: 14),
+            ),
             if (wrongQuestions.isNotEmpty)
               ElevatedButton.icon(
                 onPressed: () {
@@ -298,12 +305,6 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
                   ],
                 ),
               ),
-            ),
-            InlineNativeAdCard(
-              controller: widget.controller,
-              placement: 'exam_result',
-              size: NativeCardSize.compact,
-              margin: const EdgeInsets.only(top: 14, bottom: 4),
             ),
             const SizedBox(height: 14),
             // Filter toggle

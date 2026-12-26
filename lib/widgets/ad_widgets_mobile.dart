@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,23 +7,23 @@ import 'package:material_ui/material_ui.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
 
-enum NativeCardSize { compact, medium }
-
-/// Bottom Anchored Adaptive Banner — remotely switchable to Collapsible Banner
-/// via Firebase Remote Config (`home_banner_mode`: 0=off, 1=adaptive, 2=collapsible).
+/// Anchored Adaptive Banner (bottom-docked under Onboarding tutorial, or
+/// top-docked at the top of ExamScreen).
 ///
-/// Automatically hides for PRO & Temporary Rewarded PRO users, renders a
-/// subtle fixed-height shimmer skeleton while loading (zero layout shift), and
-/// reports exact ILRD (`onPaidEvent`) revenue to `RoasAnalyticsService` / Taichi.
+/// Automatically hides for PRO / Temp PRO users, reports ILRD (`onPaidEvent`)
+/// revenue + winning adapter class name, and notifies [AdMonetizationService]
+/// on click/open so returning from an ad never triggers App Open.
 class AdaptiveBannerAdSlot extends StatefulWidget {
   const AdaptiveBannerAdSlot({
     super.key,
     required this.controller,
     required this.placement,
+    this.isTopDocked = false,
   });
 
   final AppController controller;
   final String placement;
+  final bool isTopDocked;
 
   @override
   State<AdaptiveBannerAdSlot> createState() => _AdaptiveBannerAdSlotState();
@@ -32,13 +34,12 @@ class _AdaptiveBannerAdSlotState extends State<AdaptiveBannerAdSlot> {
   bool _loaded = false;
   bool _failed = false;
   bool _requested = false;
-  bool _isCollapsibleRequest = false;
   double _reservedHeight = 60;
 
   bool get _shouldRender =>
       !widget.controller.isPro &&
       widget.controller.ads.enablePlatformSdk &&
-      widget.controller.ads.canShowMainBanner &&
+      widget.controller.ads.canShowAdaptiveBanner(widget.placement) &&
       (defaultTargetPlatform == TargetPlatform.android ||
           defaultTargetPlatform == TargetPlatform.iOS);
 
@@ -62,7 +63,7 @@ class _AdaptiveBannerAdSlotState extends State<AdaptiveBannerAdSlot> {
 
   Future<void> _loadBanner() async {
     _requested = true;
-    final unitId = widget.controller.ads.bannerUnitId;
+    final unitId = widget.controller.ads.units.onboardingAdaptiveBanner;
     if (unitId.isEmpty) {
       if (mounted) setState(() => _failed = true);
       return;
@@ -73,7 +74,8 @@ class _AdaptiveBannerAdSlotState extends State<AdaptiveBannerAdSlot> {
 
     AdSize? adaptiveSize;
     try {
-      adaptiveSize = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
+      adaptiveSize =
+          await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
     } catch (_) {
       adaptiveSize = null;
     }
@@ -82,15 +84,10 @@ class _AdaptiveBannerAdSlotState extends State<AdaptiveBannerAdSlot> {
 
     setState(() => _reservedHeight = size.height.toDouble());
 
-    final useCollapsible = widget.controller.ads.shouldUseCollapsibleBanner();
-    _isCollapsibleRequest = useCollapsible;
-
     final ad = BannerAd(
       adUnitId: unitId,
       size: size,
-      request: useCollapsible
-          ? const AdRequest(extras: {'collapsible': 'bottom'})
-          : const AdRequest(),
+      request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (loadedAd) {
           if (!mounted || !_shouldRender) {
@@ -106,7 +103,9 @@ class _AdaptiveBannerAdSlotState extends State<AdaptiveBannerAdSlot> {
         onAdFailedToLoad: (failedAd, error) {
           failedAd.dispose();
           if (kDebugMode) {
-            debugPrint('[ADMOB] Banner failed (${widget.placement}): $error');
+            debugPrint(
+              '[ADMOB] Adaptive banner failed (${widget.placement}): $error',
+            );
           }
           if (mounted) {
             setState(() {
@@ -116,12 +115,16 @@ class _AdaptiveBannerAdSlotState extends State<AdaptiveBannerAdSlot> {
             });
           }
         },
+        onAdClicked: (_) => widget.controller.ads.markExternalAdClicked(),
+        onAdOpened: (_) => widget.controller.ads.markExternalAdOpened(),
         onPaidEvent: (ad, valueMicros, precision, currencyCode) {
           widget.controller.ads.recordInlinePaidImpression(
-            adFormat: _isCollapsibleRequest ? 'collapsible_banner' : 'banner',
+            adFormat: 'adaptive_banner',
             placement: widget.placement,
             value: valueMicros / 1000000.0,
             currencyCode: currencyCode,
+            adNetworkClassName:
+                ad.responseInfo?.loadedAdapterResponseInfo?.adapterClassName,
           );
         },
       ),
@@ -158,8 +161,223 @@ class _AdaptiveBannerAdSlotState extends State<AdaptiveBannerAdSlot> {
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppTheme.cardBg(context),
+        border: widget.isTopDocked
+            ? Border(
+                bottom: BorderSide(
+                  color: AppTheme.borderColor(context),
+                  width: 0.8,
+                ),
+              )
+            : Border(
+                top: BorderSide(
+                  color: AppTheme.borderColor(context),
+                  width: 0.8,
+                ),
+              ),
+      ),
+      alignment: Alignment.center,
+      child: _loaded && _bannerAd != null
+          ? SizedBox(
+              width: _bannerAd!.size.width.toDouble(),
+              height: _bannerAd!.size.height.toDouble(),
+              child: AdWidget(ad: _bannerAd!),
+            )
+          : _AdShimmerBox(
+              height: _reservedHeight,
+              borderRadius: 0,
+              dark: dark,
+              label: 'Sponsorlu alan yükleniyor...',
+            ),
+    );
+  }
+}
+
+/// Top-Docked Collapsible Banner for the Home screen (`extras: {'collapsible': 'top'}`).
+///
+/// Supports [revealAdWidget] = false during the Home startup loading screen so
+/// the collapsible banner preloads in memory without ever mounting an obscured
+/// `AdWidget` underneath an overlay, then appears immediately once revealed.
+class HomeTopCollapsibleBannerSlot extends StatefulWidget {
+  const HomeTopCollapsibleBannerSlot({
+    super.key,
+    required this.controller,
+    this.placement = 'home_top_collapsible',
+    this.revealAdWidget = true,
+    this.onAdSettled,
+  });
+
+  final AppController controller;
+  final String placement;
+  final bool revealAdWidget;
+  final VoidCallback? onAdSettled;
+
+  @override
+  State<HomeTopCollapsibleBannerSlot> createState() =>
+      _HomeTopCollapsibleBannerSlotState();
+}
+
+class _HomeTopCollapsibleBannerSlotState
+    extends State<HomeTopCollapsibleBannerSlot> {
+  BannerAd? _bannerAd;
+  bool _loaded = false;
+  bool _failed = false;
+  bool _requested = false;
+  bool _settledNotified = false;
+  double _reservedHeight = 60;
+
+  bool get _shouldRender =>
+      !widget.controller.isPro &&
+      widget.controller.ads.enablePlatformSdk &&
+      widget.controller.ads.canShowHomeTopCollapsibleBanner &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+
+  void _notifySettled() {
+    if (_settledNotified) return;
+    _settledNotified = true;
+    widget.onAdSettled?.call();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_shouldRender && !_requested) {
+      _loadCollapsibleBanner();
+    } else if (!_shouldRender) {
+      _notifySettled();
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant HomeTopCollapsibleBannerSlot oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!_shouldRender && (_bannerAd != null || _requested)) {
+      _disposeBanner();
+      _notifySettled();
+    } else if (_shouldRender && !_requested) {
+      _loadCollapsibleBanner();
+    }
+  }
+
+  Future<void> _loadCollapsibleBanner() async {
+    _requested = true;
+    final unitId = widget.controller.ads.units.homeTopCollapsibleBanner;
+    if (unitId.isEmpty) {
+      if (mounted) setState(() => _failed = true);
+      _notifySettled();
+      return;
+    }
+
+    final width = MediaQuery.sizeOf(context).width.truncate();
+    if (width <= 0) {
+      _notifySettled();
+      return;
+    }
+
+    AdSize? adaptiveSize;
+    try {
+      adaptiveSize =
+          await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
+    } catch (_) {
+      adaptiveSize = null;
+    }
+    final size = adaptiveSize ?? AdSize.banner;
+    if (!mounted || !_shouldRender) {
+      _notifySettled();
+      return;
+    }
+
+    setState(() => _reservedHeight = size.height.toDouble());
+
+    final ad = BannerAd(
+      adUnitId: unitId,
+      size: size,
+      request: const AdRequest(extras: {'collapsible': 'top'}),
+      listener: BannerAdListener(
+        onAdLoaded: (loadedAd) {
+          if (!mounted || !_shouldRender) {
+            loadedAd.dispose();
+            _notifySettled();
+            return;
+          }
+          setState(() {
+            _bannerAd = loadedAd as BannerAd;
+            _loaded = true;
+            _failed = false;
+          });
+          _notifySettled();
+        },
+        onAdFailedToLoad: (failedAd, error) {
+          failedAd.dispose();
+          if (kDebugMode) {
+            debugPrint(
+              '[ADMOB] Top collapsible banner failed (${widget.placement}): $error',
+            );
+          }
+          if (mounted) {
+            setState(() {
+              _bannerAd = null;
+              _loaded = false;
+              _failed = true;
+            });
+          }
+          _notifySettled();
+        },
+        onAdClicked: (_) => widget.controller.ads.markExternalAdClicked(),
+        onAdOpened: (_) => widget.controller.ads.markExternalAdOpened(),
+        onPaidEvent: (ad, valueMicros, precision, currencyCode) {
+          widget.controller.ads.recordInlinePaidImpression(
+            adFormat: 'collapsible_banner',
+            placement: widget.placement,
+            value: valueMicros / 1000000.0,
+            currencyCode: currencyCode,
+            adNetworkClassName:
+                ad.responseInfo?.loadedAdapterResponseInfo?.adapterClassName,
+          );
+        },
+      ),
+    );
+
+    try {
+      await ad.load();
+    } catch (_) {
+      ad.dispose();
+      if (mounted) setState(() => _failed = true);
+      _notifySettled();
+    }
+  }
+
+  void _disposeBanner() {
+    _bannerAd?.dispose();
+    _bannerAd = null;
+    _loaded = false;
+    _failed = false;
+    _requested = false;
+  }
+
+  @override
+  void dispose() {
+    _disposeBanner();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_shouldRender || _failed) return const SizedBox.shrink();
+
+    // While Home startup loading overlay is active, keep the AdWidget unmounted
+    // so Open Measurement / AdMob viewability never sees an obscured ad.
+    if (!widget.revealAdWidget) {
+      return SizedBox(height: _reservedHeight);
+    }
+
+    final dark = AppTheme.isDark(context);
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: AppTheme.cardBg(context),
         border: Border(
-          top: BorderSide(color: AppTheme.borderColor(context), width: 0.8),
+          bottom: BorderSide(color: AppTheme.borderColor(context), width: 0.8),
         ),
       ),
       alignment: Alignment.center,
@@ -179,119 +397,133 @@ class _AdaptiveBannerAdSlotState extends State<AdaptiveBannerAdSlot> {
   }
 }
 
-/// Material 3 styled Inline Native Ad Card using AdMob's built-in Native Templates
-/// (`TemplateType.small` or `TemplateType.medium`) — styled to blend cleanly with
-/// SRC cards, with shimmer loading placeholder and exact ILRD revenue reporting.
-class InlineNativeAdCard extends StatefulWidget {
-  const InlineNativeAdCard({
+/// Preloaded MREC (`AdSize.mediumRectangle`, 300x250) Banner Card.
+///
+/// Lifecycle:
+/// 1. First claims the MREC preloaded on Splash (or preloaded after the previous
+///    MREC's `onAdImpression`) for instant zero-latency rendering.
+/// 2. If the preload is still in flight, waits briefly to claim it, or falls back
+///    to loading a fresh 300x250 `BannerAd` directly.
+/// 3. Once displayed (`onAdImpression`), triggers preloading of the NEXT MREC.
+/// 4. Guards click/open callbacks so returning from an MREC click never triggers App Open.
+class MrecBannerAdSlot extends StatefulWidget {
+  const MrecBannerAdSlot({
     super.key,
     required this.controller,
     required this.placement,
-    this.size = NativeCardSize.compact,
-    this.margin = const EdgeInsets.symmetric(vertical: 10),
+    this.margin = const EdgeInsets.symmetric(vertical: 12),
   });
 
   final AppController controller;
   final String placement;
-  final NativeCardSize size;
   final EdgeInsetsGeometry margin;
 
   @override
-  State<InlineNativeAdCard> createState() => _InlineNativeAdCardState();
+  State<MrecBannerAdSlot> createState() => _MrecBannerAdSlotState();
 }
 
-class _InlineNativeAdCardState extends State<InlineNativeAdCard> {
-  NativeAd? _nativeAd;
+class _MrecBannerAdSlotState extends State<MrecBannerAdSlot> {
+  BannerAd? _mrecAd;
+  bool _claimedFromPool = false;
   bool _loaded = false;
   bool _failed = false;
   bool _requested = false;
-  bool? _loadedDarkMode;
+  Timer? _poolWaitTimer;
 
   bool get _shouldRender =>
       !widget.controller.isPro &&
       widget.controller.ads.enablePlatformSdk &&
-      widget.controller.ads.canShowNativePlacement(widget.placement) &&
+      widget.controller.ads.canShowMrecPlacement(widget.placement) &&
       (defaultTargetPlatform == TargetPlatform.android ||
           defaultTargetPlatform == TargetPlatform.iOS);
 
-  double get _minHeight => widget.size == NativeCardSize.medium ? 320 : 108;
-  double get _maxHeight => widget.size == NativeCardSize.medium ? 360 : 124;
-
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final dark = AppTheme.isDark(context);
-    if (_shouldRender && (!_requested || _loadedDarkMode != dark)) {
-      _disposeNative();
-      _loadNative(dark: dark);
+  void initState() {
+    super.initState();
+    widget.controller.addListener(_onControllerUpdated);
+    if (_shouldRender) {
+      _acquireOrLoadMrec();
     }
   }
 
   @override
-  void didUpdateWidget(covariant InlineNativeAdCard oldWidget) {
+  void didUpdateWidget(covariant MrecBannerAdSlot oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!_shouldRender && (_nativeAd != null || _requested)) {
-      _disposeNative();
-    } else if (_shouldRender && !_requested) {
-      _loadNative(dark: AppTheme.isDark(context));
+    if (!_shouldRender && (_mrecAd != null || _requested)) {
+      _disposeMrec();
+    } else if (_shouldRender && !_requested && _mrecAd == null) {
+      _acquireOrLoadMrec();
     }
   }
 
-  Future<void> _loadNative({required bool dark}) async {
+  void _onControllerUpdated() {
+    if (!mounted) return;
+    if (!_shouldRender && _mrecAd != null) {
+      setState(_disposeMrec);
+      return;
+    }
+    if (_shouldRender && _mrecAd == null && !_loaded && !_failed) {
+      final preloaded = widget.controller.ads
+          .takePreloadedMrec(placement: widget.placement) as BannerAd?;
+      if (preloaded != null) {
+        _poolWaitTimer?.cancel();
+        _poolWaitTimer = null;
+        setState(() {
+          _mrecAd = preloaded;
+          _claimedFromPool = true;
+          _loaded = true;
+          _failed = false;
+        });
+      }
+    }
+  }
+
+  void _acquireOrLoadMrec() {
     _requested = true;
-    _loadedDarkMode = dark;
-    final unitId = widget.controller.ads.nativeUnitIdFor(widget.placement);
+    final preloaded = widget.controller.ads
+        .takePreloadedMrec(placement: widget.placement) as BannerAd?;
+    if (preloaded != null) {
+      _mrecAd = preloaded;
+      _claimedFromPool = true;
+      _loaded = true;
+      _failed = false;
+      return;
+    }
+
+    // If Splash/post-impression preload is already in flight, give it a brief
+    // moment before issuing a direct fallback load.
+    if (widget.controller.ads.isLoadingMrec) {
+      _poolWaitTimer?.cancel();
+      _poolWaitTimer = Timer(const Duration(milliseconds: 1400), () {
+        if (!mounted || _mrecAd != null || !_shouldRender) return;
+        _loadDirectFallbackMrec();
+      });
+      return;
+    }
+
+    _loadDirectFallbackMrec();
+  }
+
+  Future<void> _loadDirectFallbackMrec() async {
+    final unitId = widget.controller.ads.units.mrecBanner;
     if (unitId.isEmpty) {
       if (mounted) setState(() => _failed = true);
       return;
     }
 
-    final bgColor = dark ? AppTheme.darkCard : Colors.white;
-    final primaryText = dark ? AppTheme.darkInk : AppTheme.ink;
-    final secondaryText = dark ? AppTheme.darkMuted : AppTheme.muted;
-
-    final ad = NativeAd(
+    final ad = BannerAd(
       adUnitId: unitId,
+      size: AdSize.mediumRectangle,
       request: const AdRequest(),
-      nativeTemplateStyle: NativeTemplateStyle(
-        templateType: widget.size == NativeCardSize.medium
-            ? TemplateType.medium
-            : TemplateType.small,
-        mainBackgroundColor: bgColor,
-        cornerRadius: 14,
-        callToActionTextStyle: NativeTemplateTextStyle(
-          textColor: Colors.white,
-          backgroundColor: AppTheme.emerald,
-          style: NativeTemplateFontStyle.bold,
-          size: 14,
-        ),
-        primaryTextStyle: NativeTemplateTextStyle(
-          textColor: primaryText,
-          backgroundColor: bgColor,
-          style: NativeTemplateFontStyle.bold,
-          size: 14,
-        ),
-        secondaryTextStyle: NativeTemplateTextStyle(
-          textColor: secondaryText,
-          backgroundColor: bgColor,
-          style: NativeTemplateFontStyle.normal,
-          size: 12,
-        ),
-        tertiaryTextStyle: NativeTemplateTextStyle(
-          textColor: secondaryText,
-          backgroundColor: bgColor,
-          style: NativeTemplateFontStyle.normal,
-          size: 11,
-        ),
-      ),
-      listener: NativeAdListener(
+      listener: BannerAdListener(
         onAdLoaded: (loadedAd) {
-          if (!mounted || !_shouldRender) {
+          if (!mounted || !_shouldRender || _mrecAd != null) {
             loadedAd.dispose();
             return;
           }
           setState(() {
-            _nativeAd = loadedAd as NativeAd;
+            _mrecAd = loadedAd as BannerAd;
+            _claimedFromPool = false;
             _loaded = true;
             _failed = false;
           });
@@ -299,22 +531,32 @@ class _InlineNativeAdCardState extends State<InlineNativeAdCard> {
         onAdFailedToLoad: (failedAd, error) {
           failedAd.dispose();
           if (kDebugMode) {
-            debugPrint('[ADMOB] Native failed (${widget.placement}): $error');
+            debugPrint('[ADMOB] MREC failed (${widget.placement}): $error');
           }
           if (mounted) {
             setState(() {
-              _nativeAd = null;
+              _mrecAd = null;
               _loaded = false;
               _failed = true;
             });
           }
         },
+        onAdImpression: (_) {
+          // Preload the next MREC right after this one is shown!
+          widget.controller.ads.preloadNextMrecAfterImpression(
+            isPro: widget.controller.isPro,
+          );
+        },
+        onAdClicked: (_) => widget.controller.ads.markExternalAdClicked(),
+        onAdOpened: (_) => widget.controller.ads.markExternalAdOpened(),
         onPaidEvent: (ad, valueMicros, precision, currencyCode) {
           widget.controller.ads.recordInlinePaidImpression(
-            adFormat: 'native_${widget.size.name}',
+            adFormat: 'mrec_banner',
             placement: widget.placement,
             value: valueMicros / 1000000.0,
             currencyCode: currencyCode,
+            adNetworkClassName:
+                ad.responseInfo?.loadedAdapterResponseInfo?.adapterClassName,
           );
         },
       ),
@@ -328,9 +570,18 @@ class _InlineNativeAdCardState extends State<InlineNativeAdCard> {
     }
   }
 
-  void _disposeNative() {
-    _nativeAd?.dispose();
-    _nativeAd = null;
+  void _disposeMrec() {
+    _poolWaitTimer?.cancel();
+    _poolWaitTimer = null;
+    final ad = _mrecAd;
+    if (ad != null) {
+      if (_claimedFromPool) {
+        widget.controller.ads.releaseClaimedMrec(ad);
+      }
+      ad.dispose();
+    }
+    _mrecAd = null;
+    _claimedFromPool = false;
     _loaded = false;
     _failed = false;
     _requested = false;
@@ -338,7 +589,8 @@ class _InlineNativeAdCardState extends State<InlineNativeAdCard> {
 
   @override
   void dispose() {
-    _disposeNative();
+    widget.controller.removeListener(_onControllerUpdated);
+    _disposeMrec();
     super.dispose();
   }
 
@@ -349,28 +601,31 @@ class _InlineNativeAdCardState extends State<InlineNativeAdCard> {
     final dark = AppTheme.isDark(context);
     return Padding(
       padding: widget.margin,
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppTheme.cardBg(context),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppTheme.borderColor(context)),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: _loaded && _nativeAd != null
-            ? ConstrainedBox(
-                constraints: BoxConstraints(
-                  minWidth: double.infinity,
-                  minHeight: _minHeight,
-                  maxHeight: _maxHeight,
+      child: Center(
+        child: Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: AppTheme.cardBg(context),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppTheme.borderColor(context)),
+          ),
+          child: _loaded && _mrecAd != null
+              ? SizedBox(
+                  width: _mrecAd!.size.width.toDouble(),
+                  height: _mrecAd!.size.height.toDouble(),
+                  child: AdWidget(ad: _mrecAd!),
+                )
+              : SizedBox(
+                  width: 300,
+                  height: 250,
+                  child: _AdShimmerBox(
+                    height: 250,
+                    borderRadius: 10,
+                    dark: dark,
+                    label: 'Sponsorlu alan yükleniyor...',
+                  ),
                 ),
-                child: AdWidget(ad: _nativeAd!),
-              )
-            : _AdShimmerBox(
-                height: _minHeight,
-                borderRadius: 16,
-                dark: dark,
-                label: 'Önerilen içerik yükleniyor...',
-              ),
+        ),
       ),
     );
   }
@@ -433,8 +688,9 @@ class _AdShimmerBoxState extends State<_AdShimmerBox>
             borderRadius: BorderRadius.circular(widget.borderRadius),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          alignment: Alignment.centerLeft,
+          alignment: Alignment.center,
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -452,7 +708,7 @@ class _AdShimmerBoxState extends State<_AdShimmerBox>
                 ),
               ),
               const SizedBox(width: 10),
-              Expanded(
+              Flexible(
                 child: Text(
                   widget.label,
                   maxLines: 1,

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/src_models.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/ad_widgets.dart';
 import 'exam_screen.dart';
 
 class MistakesTab extends StatefulWidget {
@@ -40,12 +41,23 @@ class _MistakesTabState extends State<MistakesTab> {
             ),
           ],
           selected: {_segment},
-          onSelectionChanged: (s) => setState(() => _segment = s.first),
+          onSelectionChanged: (s) {
+            final next = s.first;
+            if (next == _segment) return;
+            setState(() => _segment = next);
+            widget.controller.triggerMenuInterstitial(
+              placement: next == 0 ? 'menu_mistakes_list' : 'menu_favorites_list',
+            );
+          },
         ),
         const SizedBox(height: 14),
         if (_segment == 0 && mistakes.isNotEmpty) ...[
           ElevatedButton.icon(
-            onPressed: () {
+            onPressed: () async {
+              await widget.controller.triggerMenuInterstitial(
+                placement: 'menu_start_mistakes_review',
+              );
+              if (!context.mounted) return;
               Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (_) => ExamScreen(
@@ -102,6 +114,11 @@ class _MistakesTabState extends State<MistakesTab> {
               ),
             ),
           ),
+        MrecBannerAdSlot(
+          controller: widget.controller,
+          placement: 'mistakes_mrec',
+          margin: const EdgeInsets.only(bottom: 12),
+        ),
         ...list.map((q) {
           return Padding(
             padding: const EdgeInsets.only(bottom: 10),

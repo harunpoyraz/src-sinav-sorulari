@@ -11,10 +11,17 @@ class DefaultFirebaseOptions {
       String.fromEnvironment('FIREBASE_WEB_API_KEY', defaultValue: '');
   static const String _webAppId =
       String.fromEnvironment('FIREBASE_WEB_APP_ID', defaultValue: '');
+  static const String _iosApiKey =
+      String.fromEnvironment('FIREBASE_IOS_API_KEY', defaultValue: '');
+  static const String _iosAppId =
+      String.fromEnvironment('FIREBASE_IOS_APP_ID', defaultValue: '');
 
   static bool get isConfiguredForCurrentPlatform {
     if (kIsWeb) {
       return _webApiKey.isNotEmpty && _webAppId.isNotEmpty;
+    }
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      return _iosApiKey.isNotEmpty && _iosAppId.isNotEmpty;
     }
     return defaultTargetPlatform == TargetPlatform.android;
   }
@@ -26,6 +33,14 @@ class DefaultFirebaseOptions {
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         return android;
+      case TargetPlatform.iOS:
+        if (_iosApiKey.isNotEmpty && _iosAppId.isNotEmpty) {
+          return ios;
+        }
+        throw UnsupportedError(
+          'iOS Firebase is not yet configured. Add `ios/Runner/GoogleService-Info.plist` '
+          'or run `flutterfire configure` before App Store release.',
+        );
       default:
         throw UnsupportedError(
           'Firebase options are configured for Android (`com.ppoyrazapps.srcsinav`). '
@@ -40,6 +55,15 @@ class DefaultFirebaseOptions {
     messagingSenderId: '464299866047',
     projectId: 'ppoyraz-src-sinav',
     storageBucket: 'ppoyraz-src-sinav.firebasestorage.app',
+  );
+
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: _iosApiKey,
+    appId: _iosAppId,
+    messagingSenderId: '464299866047',
+    projectId: 'ppoyraz-src-sinav',
+    storageBucket: 'ppoyraz-src-sinav.firebasestorage.app',
+    iosBundleId: 'com.ppoyrazapps.srcsinav',
   );
 
   static const FirebaseOptions web = FirebaseOptions(

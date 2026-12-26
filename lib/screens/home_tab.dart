@@ -4,7 +4,6 @@ import '../models/src_models.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
 import '../widgets/ad_widgets.dart';
-import '../widgets/rewarded_pro_dialogs.dart';
 import 'exam_screen.dart';
 import 'paywall_sheet.dart';
 
@@ -45,6 +44,10 @@ class HomeTab extends StatelessWidget {
     );
 
     if (!context.mounted) return;
+    await controller.triggerMenuInterstitial(
+      placement: 'menu_start_official_exam',
+    );
+    if (!context.mounted) return;
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => ExamScreen(
@@ -59,7 +62,7 @@ class HomeTab extends StatelessWidget {
     );
   }
 
-  void _startQuickQuiz(BuildContext context) {
+  Future<void> _startQuickQuiz(BuildContext context) async {
     final questions = controller.repository.buildQuickQuiz(
       srcType: controller.selectedSrcType,
       solvedIds: controller.solvedCorrectIds,
@@ -67,6 +70,10 @@ class HomeTab extends StatelessWidget {
     );
     if (questions.isEmpty) return;
 
+    await controller.triggerMenuInterstitial(
+      placement: 'menu_start_quick_quiz',
+    );
+    if (!context.mounted) return;
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => ExamScreen(
@@ -81,13 +88,17 @@ class HomeTab extends StatelessWidget {
     );
   }
 
-  void _startTrapExam(BuildContext context) {
+  Future<void> _startTrapExam(BuildContext context) async {
     final traps = controller.repository
         .trapQuestionsFor(controller.selectedSrcType)
       ..shuffle();
     final take = traps.take(15).toList();
     if (take.isEmpty) return;
 
+    await controller.triggerMenuInterstitial(
+      placement: 'menu_start_trap_exam',
+    );
+    if (!context.mounted) return;
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => ExamScreen(
@@ -101,12 +112,16 @@ class HomeTab extends StatelessWidget {
     );
   }
 
-  void _startTopicPractice(
+  Future<void> _startTopicPractice(
     BuildContext context,
     String topic,
     List<Question> questions,
-  ) {
+  ) async {
     final shuffled = List<Question>.from(questions)..shuffle();
+    await controller.triggerMenuInterstitial(
+      placement: 'menu_start_topic_practice',
+    );
+    if (!context.mounted) return;
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => ExamScreen(
@@ -120,7 +135,9 @@ class HomeTab extends StatelessWidget {
     );
   }
 
-  void _openSrcSelector(BuildContext context) {
+  Future<void> _openSrcSelector(BuildContext context) async {
+    await controller.triggerMenuInterstitial(placement: 'menu_src_selector');
+    if (!context.mounted) return;
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppTheme.cardBg(context),
@@ -199,14 +216,10 @@ class HomeTab extends StatelessWidget {
     final trapCount = controller.repository.trapQuestionsFor(src).length;
     final totalPool = controller.activeQuestions.length;
     final dark = AppTheme.isDark(context);
-    final useTopStickyNative = controller.remoteConfig.homeTopStickyNative &&
-        !controller.isPro &&
-        controller.ads.canShowNativePlacement('home_top_sticky');
-    final tempProMinutes = controller.remoteConfig.rewardedTempProMinutes;
     final tempRemMinutes =
         (controller.tempProRemaining.inSeconds / 60).ceil().clamp(1, 999);
 
-    final listContent = ListView(
+    return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
         // Top SRC Switcher + Streak + Dark toggle + Pro
@@ -487,72 +500,6 @@ class HomeTab extends StatelessWidget {
             ],
           ),
         ),
-        if (!controller.isPro && controller.ads.isTempProRewardFeatureEnabled) ...[
-          const SizedBox(height: 10),
-          InkWell(
-            onTap: () => RewardedProDialogs.runDirectTempProUnlock(
-              context,
-              controller: controller,
-              placement: 'home_reward_banner',
-            ),
-            borderRadius: BorderRadius.circular(14),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
-              decoration: BoxDecoration(
-                color: dark
-                    ? AppTheme.amber.withValues(alpha: 0.16)
-                    : AppTheme.amberSoft,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: AppTheme.amber.withValues(alpha: 0.45),
-                ),
-              ),
-              child: Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      color: AppTheme.amber,
-                      borderRadius: BorderRadius.circular(9),
-                    ),
-                    child: const Icon(
-                      Icons.play_arrow_rounded,
-                      size: 18,
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '1 Video İzle → $tempProMinutes Dk Reklamsız PRO',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w800,
-                            color: AppTheme.textPrimary(context),
-                          ),
-                        ),
-                        Text(
-                          'Tüm reklamları kapat + sınırsız e-Sınav ve çözüm açıklamaları',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: AppTheme.textSecondary(context),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Icon(
-                    Icons.chevron_right_rounded,
-                    color: AppTheme.amber,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
         const SizedBox(height: 12),
         // Updated MEB Notice Strip
         Container(
@@ -620,7 +567,7 @@ class HomeTab extends StatelessWidget {
                 iconBg: AppTheme.danger.withValues(alpha: 0.14),
                 title: 'Yanlışlarım',
                 subtitle: '${controller.activeMistakeQuestions.length} tekrar',
-                onTap: () {
+                onTap: () async {
                   final mistakes = controller.activeMistakeQuestions;
                   if (mistakes.isEmpty) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -632,6 +579,10 @@ class HomeTab extends StatelessWidget {
                     );
                     return;
                   }
+                  await controller.triggerMenuInterstitial(
+                    placement: 'menu_start_mistakes_exam',
+                  );
+                  if (!context.mounted) return;
                   Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (_) => ExamScreen(
@@ -647,6 +598,11 @@ class HomeTab extends StatelessWidget {
               ),
             ),
           ],
+        ),
+        MrecBannerAdSlot(
+          controller: controller,
+          placement: 'home_mrec',
+          margin: const EdgeInsets.only(top: 14, bottom: 2),
         ),
         if (onOpenVisualSigns != null) ...[
           const SizedBox(height: 12),
@@ -704,13 +660,6 @@ class HomeTab extends StatelessWidget {
             ),
           ),
         ],
-        if (!useTopStickyNative)
-          InlineNativeAdCard(
-            controller: controller,
-            placement: 'home_inline',
-            size: NativeCardSize.compact,
-            margin: const EdgeInsets.only(top: 14, bottom: 2),
-          ),
         const SizedBox(height: 18),
         // Topic Practice Section
         Text(
@@ -784,25 +733,6 @@ class HomeTab extends StatelessWidget {
             ),
           );
         }),
-      ],
-    );
-
-    if (!useTopStickyNative) {
-      return listContent;
-    }
-
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-          child: InlineNativeAdCard(
-            controller: controller,
-            placement: 'home_top_sticky',
-            size: NativeCardSize.compact,
-            margin: EdgeInsets.zero,
-          ),
-        ),
-        Expanded(child: listContent),
       ],
     );
   }

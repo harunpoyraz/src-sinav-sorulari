@@ -77,9 +77,11 @@ class AppController extends ChangeNotifier {
   static const _kDailyRemindersEnabled = 'daily_reminders_enabled';
   static const _kInAppReviewRequestedAtMs = 'in_app_review_requested_at_ms';
   static const _kInAppReviewCount = 'in_app_review_count';
+  static const _kAppLaunchCount = 'app_launch_count';
 
   SharedPreferences? _prefs;
   bool _initialized = false;
+  int _appLaunchCount = 1;
   bool _hasCompletedOnboarding = false;
   bool _pendingOnboardingPaywall = false;
   bool _pendingReminderPermissionPrompt = false;
@@ -112,6 +114,8 @@ class AppController extends ChangeNotifier {
   final List<ExamResult> _examHistory = [];
 
   bool get isInitialized => _initialized;
+  int get appLaunchCount => _appLaunchCount;
+  bool get isFirstAppLaunch => _appLaunchCount <= 1;
   bool get hasCompletedOnboarding => _hasCompletedOnboarding;
   SrcType get selectedSrcType => _selectedSrcType;
   DateTime get examDate => _examDate;
@@ -222,12 +226,15 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> initialize() async {
-    await repository.loadAll();
-    _prefs = await SharedPreferences.getInstance();
-
-    await remoteConfig.initialize();
+    final initResults = await Future.wait([
+      repository.loadAll(),
+      SharedPreferences.getInstance(),
+    ]);
+    _prefs = initResults[1] as SharedPreferences;
 
     _hasCompletedOnboarding = _prefs!.getBool(_kOnboardingDone) ?? false;
+    _appLaunchCount = (_prefs!.getInt(_kAppLaunchCount) ?? 0) + 1;
+    await _prefs!.setInt(_kAppLaunchCount, _appLaunchCount);
     _selectedSrcType =
         SrcType.fromKey(_prefs!.getString(_kSelectedSrc) ?? SrcType.src4.key);
 
@@ -317,13 +324,30 @@ class AppController extends ChangeNotifier {
     ads.attachTaichiChangeListener(_persistTaichiAndLogs);
     ads.attachAvailabilityListener(notifyListeners);
 
-    await subscriptions.initialize(
-      onEntitlementGranted: _handleEntitlementGranted,
-      onEntitlementRevoked: _handleEntitlementRevoked,
-      currentlyHasPro: _isPro,
-      preserveReviewerSession: isReviewerProSession,
-    );
-    await ads.initialize();
+    // Run RemoteConfig, Play/StoreKit Billing, and AdMob SDK + UMP + AppOpen/MREC
+    // preloading IN PARALLEL so AppOpenAd.load() & MREC preload start immediately
+    // on Splash instead of waiting 3-4 seconds behind network/IPC calls!
+    await Future.wait([
+      remoteConfig.initialize(),
+      subscriptions.initialize(
+        onEntitlementGranted: _handleEntitlementGranted,
+        onEntitlementRevoked: _handleEntitlementRevoked,
+        currentlyHasPro: _isPro,
+        preserveReviewerSession: isReviewerProSession,
+      ),
+      ads.initialize(
+        isFirstAppLaunch: isFirstAppLaunch,
+        isPro: isPro,
+        hasCompletedOnboarding: _hasCompletedOnboarding,
+      ),
+    ]);
+
+    // On Splash/Loading screen: MREC is preloaded right away inside ads.initialize();
+    // for launch #2+, wait up to appOpenSplashTimeoutMs (8s ceiling; proceeds
+    // immediately as soon as loaded) and show App Open before entering Home.
+    if (!isFirstAppLaunch && !isPro) {
+      await ads.loadAndShowSplashAppOpen(isPro: isPro);
+    }
 
     _scheduleTempProExpiryTimer();
 
@@ -366,6 +390,7 @@ class AppController extends ChangeNotifier {
     final remaining = _tempProUntil!.difference(DateTime.now());
     if (remaining <= Duration.zero) return;
     _tempProExpiryTimer = Timer(remaining + const Duration(milliseconds: 250), () {
+      ads.setProState(isPro);
       notifyListeners();
     });
   }
@@ -376,6 +401,7 @@ class AppController extends ChangeNotifier {
   ) async {
     _isPro = true;
     _proPackageId = productId;
+    ads.setProState(true);
     _tempProExpiryTimer?.cancel();
     _tempProExpiryTimer = null;
     _tempProExpiredNotified = true;
@@ -395,6 +421,7 @@ class AppController extends ChangeNotifier {
     if (!_isPro) return;
     _isPro = false;
     _proPackageId = null;
+    ads.setProState(isPro);
     await _prefs?.setBool(_kIsPro, false);
     await _prefs?.remove(_kProPackageId);
     await analytics.setUserProperties(
@@ -425,6 +452,7 @@ class AppController extends ChangeNotifier {
   }) async {
     _tempProUntil = DateTime.now().add(duration);
     _tempProExpiredNotified = false;
+    ads.setProState(true);
     await _prefs?.setInt(_kTempProUntilMs, _tempProUntil!.millisecondsSinceEpoch);
     await _prefs?.setBool(_kTempProExpiredNotified, false);
     _scheduleTempProExpiryTimer();
@@ -475,15 +503,48 @@ class AppController extends ChangeNotifier {
     );
   }
 
-  /// Eligible to trigger native Google Play In-App Review right after a passing
-  /// exam score (≥60) — capped at 2 total requests and at least 60 days apart.
+  /// Eligible to trigger native Google Play / App Store In-App Review right
+  /// after a passing exam score (≥60) — capped at 2 total requests and ≥60 days apart.
   bool shouldRequestInAppReview(ExamResult result) {
     if (!result.passed) return false;
+    return _isReviewQuotaEligible();
+  }
+
+  /// Eligible to trigger native In-App Review on the user's 3rd app launch
+  /// (after onboarding is complete), respecting the same 60-day / max-2 guard.
+  bool shouldRequestInAppReviewOnLaunch() {
+    if (!_hasCompletedOnboarding) return false;
+    if (_appLaunchCount < 3) return false;
+    return _isReviewQuotaEligible();
+  }
+
+  bool _isReviewQuotaEligible() {
     if (_inAppReviewCount >= 2) return false;
     if (_lastInAppReviewAt != null &&
         DateTime.now().difference(_lastInAppReviewAt!).inDays < 60) {
       return false;
     }
+    return true;
+  }
+
+  Future<bool> maybeRequestInAppReviewOnLaunch() async {
+    if (!shouldRequestInAppReviewOnLaunch()) return false;
+    final shown = await reviewService.requestInAppReview();
+    if (!shown) return false;
+    _lastInAppReviewAt = DateTime.now();
+    _inAppReviewCount += 1;
+    await _prefs?.setInt(
+      _kInAppReviewRequestedAtMs,
+      _lastInAppReviewAt!.millisecondsSinceEpoch,
+    );
+    await _prefs?.setInt(_kInAppReviewCount, _inAppReviewCount);
+    analytics.logEvent('in_app_review_requested', {
+      'src_type': _selectedSrcType.key,
+      'trigger': 'third_launch',
+      'launch_count': _appLaunchCount,
+      'request_count': _inAppReviewCount,
+    });
+    await _persistLogs();
     return true;
   }
 
@@ -647,6 +708,8 @@ class AppController extends ChangeNotifier {
     await _prefs?.setString(_kExamDateIso, examDate.toIso8601String());
     await _prefs?.setBool(_kOnboardingDone, true);
 
+    ads.onOnboardingCompleted(isPro: isPro);
+
     analytics.logEvent('onboarding_complete', {
       'src_type': srcType.key,
       'days_to_exam': daysUntilExam,
@@ -807,13 +870,33 @@ class AppController extends ChangeNotifier {
   Future<void> triggerPostExamInterstitial({
     ExamMode mode = ExamMode.officialSimulation,
   }) async {
-    await ads.showPostExamInterstitial(
+    await triggerExamExitInterstitial(placement: 'exam_finished');
+  }
+
+  /// Triggers an interstitial when entering a menu/tab (respecting 60s global cooldown).
+  Future<bool> triggerMenuInterstitial({required String placement}) async {
+    final shown = await ads.showInterstitialIfReady(
       isPro: isPro,
-      placement: 'post_exam_result',
-      mode: mode,
+      placement: placement,
     );
-    await _persistLogs();
-    notifyListeners();
+    if (shown) {
+      await _persistLogs();
+      notifyListeners();
+    }
+    return shown;
+  }
+
+  /// Triggers an interstitial when exiting or finishing an exam/test (60s cooldown).
+  Future<bool> triggerExamExitInterstitial({required String placement}) async {
+    final shown = await ads.showInterstitialIfReady(
+      isPro: isPro,
+      placement: placement,
+    );
+    if (shown) {
+      await _persistLogs();
+      notifyListeners();
+    }
+    return shown;
   }
 
   /// Unlocks PRO features for Google Play Store reviewers using the private
@@ -826,6 +909,7 @@ class AppController extends ChangeNotifier {
     }
     _isPro = true;
     _proPackageId = reviewerAccessPackageId;
+    ads.setProState(true);
     await _prefs?.setBool(_kIsPro, true);
     await _prefs?.setString(_kProPackageId, reviewerAccessPackageId);
     notifyListeners();
@@ -837,6 +921,7 @@ class AppController extends ChangeNotifier {
     if (!isReviewerProSession) return;
     _isPro = false;
     _proPackageId = null;
+    ads.setProState(isPro);
     await _prefs?.setBool(_kIsPro, false);
     await _prefs?.remove(_kProPackageId);
     notifyListeners();
@@ -845,6 +930,7 @@ class AppController extends ChangeNotifier {
   Future<void> setDebugPro(bool value) async {
     if (!isDebugOverridesEnabled) return;
     _isPro = value;
+    ads.setProState(isPro);
     await _prefs?.setBool(_kIsPro, value);
     notifyListeners();
   }

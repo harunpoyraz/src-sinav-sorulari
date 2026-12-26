@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/src_models.dart';
@@ -434,12 +435,19 @@ class _PaywallSheetState extends State<PaywallSheet> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      widget.controller.subscriptions
-                                  .isSimulatorFallbackEnabled &&
-                              !widget.controller.subscriptions
-                                  .isLiveStoreAvailable
-                          ? 'Debug test modu: Release sürümde yalnızca Google Play Faturalandırma aktiftir. Haftalık abonelik otomatik yenilenir; Google Play\'den dilediğin zaman iptal edebilirsin. Resmi MEB uygulaması değildir.'
-                          : 'Ödemeler Google Play Faturalandırma güvencesiyle işlenir. Haftalık abonelik dönem sonunda otomatik yenilenir; Google Play\'den dilediğin zaman iptal edebilirsin. Resmi MEB uygulaması değildir.',
+                      () {
+                        final store =
+                            defaultTargetPlatform == TargetPlatform.iOS
+                                ? 'App Store'
+                                : 'Google Play';
+                        final isSim = widget.controller.subscriptions
+                                .isSimulatorFallbackEnabled &&
+                            !widget.controller.subscriptions
+                                .isLiveStoreAvailable;
+                        return isSim
+                            ? 'Debug test modu: Release sürümde yalnızca $store Faturalandırma aktiftir. Haftalık abonelik otomatik yenilenir; $store ayarlarından dilediğin zaman iptal edebilirsin. Resmi MEB uygulaması değildir.'
+                            : 'Ödemeler $store Faturalandırma güvencesiyle işlenir. Haftalık abonelik dönem sonunda otomatik yenilenir; $store ayarlarından dilediğin zaman iptal edebilirsin. Resmi MEB uygulaması değildir.';
+                      }(),
                       textAlign: TextAlign.center,
                       style:
                           const TextStyle(fontSize: 11, color: AppTheme.muted),

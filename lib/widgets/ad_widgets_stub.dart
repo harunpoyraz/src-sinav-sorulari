@@ -8,29 +8,60 @@ class AdaptiveBannerAdSlot extends StatelessWidget {
     super.key,
     required this.controller,
     required this.placement,
+    this.isTopDocked = false,
   });
 
   final AppController controller;
   final String placement;
+  final bool isTopDocked;
 
   @override
   Widget build(BuildContext context) => const SizedBox.shrink();
 }
 
-enum NativeCardSize { compact, medium }
-
-class InlineNativeAdCard extends StatelessWidget {
-  const InlineNativeAdCard({
+class HomeTopCollapsibleBannerSlot extends StatefulWidget {
+  const HomeTopCollapsibleBannerSlot({
     super.key,
     required this.controller,
-    required this.placement,
-    this.size = NativeCardSize.compact,
-    this.margin = const EdgeInsets.symmetric(vertical: 10),
+    this.placement = 'home_top_collapsible',
+    this.revealAdWidget = true,
+    this.onAdSettled,
   });
 
   final AppController controller;
   final String placement;
-  final NativeCardSize size;
+  final bool revealAdWidget;
+  final VoidCallback? onAdSettled;
+
+  @override
+  State<HomeTopCollapsibleBannerSlot> createState() =>
+      _HomeTopCollapsibleBannerSlotState();
+}
+
+class _HomeTopCollapsibleBannerSlotState
+    extends State<HomeTopCollapsibleBannerSlot> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.onAdSettled?.call();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
+class MrecBannerAdSlot extends StatelessWidget {
+  const MrecBannerAdSlot({
+    super.key,
+    required this.controller,
+    required this.placement,
+    this.margin = const EdgeInsets.symmetric(vertical: 12),
+  });
+
+  final AppController controller;
+  final String placement;
   final EdgeInsetsGeometry margin;
 
   @override

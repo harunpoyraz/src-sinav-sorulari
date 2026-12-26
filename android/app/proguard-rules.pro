@@ -10,3 +10,6 @@
 # Keep flutter_local_notifications & Google Play In-App Review reflection targets under R8.
 -keep class com.dexterous.flutterlocalnotifications.** { *; }
 -keep class com.google.android.play.core.review.** { *; }
+
+# Keep future AdMob Mediation adapter classes (currently inactive — zero size impact)
+-keep class com.google.ads.mediation.** { *; }

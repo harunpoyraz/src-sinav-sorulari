@@ -71,7 +71,15 @@ class _SummariesTabState extends State<SummariesTab> {
             ),
           ],
           selected: {_subTab},
-          onSelectionChanged: (s) => setState(() => _subTab = s.first),
+          onSelectionChanged: (s) {
+            final next = s.first;
+            if (next == _subTab) return;
+            setState(() => _subTab = next);
+            const names = ['summaries', 'signs', 'search'];
+            widget.controller.triggerMenuInterstitial(
+              placement: 'menu_guide_${names[next]}',
+            );
+          },
         ),
         const SizedBox(height: 14),
         if (_subTab == 0) ..._buildSummariesSection(context, src),
@@ -111,10 +119,9 @@ class _SummariesTabState extends State<SummariesTab> {
       const SizedBox(height: 10),
       for (var i = 0; i < summaries.length; i++) ...[
         if (i == 2)
-          InlineNativeAdCard(
+          MrecBannerAdSlot(
             controller: widget.controller,
-            placement: 'guide_summaries',
-            size: NativeCardSize.compact,
+            placement: 'guide_summaries_mrec',
             margin: const EdgeInsets.only(bottom: 12),
           ),
         Padding(
@@ -254,10 +261,9 @@ class _SummariesTabState extends State<SummariesTab> {
       const SizedBox(height: 10),
       for (var i = 0; i < (results.length > 40 ? 40 : results.length); i++) ...[
         if (i == 2)
-          InlineNativeAdCard(
+          MrecBannerAdSlot(
             controller: widget.controller,
-            placement: 'guide_search',
-            size: NativeCardSize.compact,
+            placement: 'guide_search_mrec',
             margin: const EdgeInsets.only(bottom: 10),
           ),
         Padding(

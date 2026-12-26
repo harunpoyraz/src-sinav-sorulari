@@ -86,6 +86,23 @@ dependencies {
     // pulled transitively by play-services-ads, which crashes on startup under R8 full mode
     // and lacks Android 12-16 WorkManager fixes.
     implementation("androidx.work:work-runtime:2.12.0")
+
+    // =========================================================================
+    // FUTURE AD MEDIATION ADAPTERS (CURRENTLY INACTIVE — DO NOT UNCOMMENT YET)
+    // When activating AdMob Mediation in the future:
+    // 1. Add desired Google AdMob Mediation adapters below (AppLovin, Meta,
+    //    Unity Ads, Pangle, Liftoff/Vungle, Mintegral).
+    // 2. Configure Bidding / Waterfall groups in AdMob Console with dedicated
+    //    placement Ad Unit IDs (see lib/services/ad_mediation_layer.dart).
+    // 3. Flip `mediationEnabled = true` in RemoteMonetizationConfig.
+    // Example adapters:
+    // implementation("com.google.ads.mediation:applovin:13.0.1.0")
+    // implementation("com.google.ads.mediation:facebook:6.18.0.0")
+    // implementation("com.google.ads.mediation:unity:4.12.5.0")
+    // implementation("com.google.ads.mediation:pangle:6.4.0.6.0")
+    // implementation("com.google.ads.mediation:vungle:7.4.3.0")
+    // implementation("com.google.ads.mediation:mintegral:16.9.21.0")
+    // =========================================================================
 }
 
 kotlin {

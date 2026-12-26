@@ -6,6 +6,7 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 
 import '../models/src_models.dart';
+import 'ad_mediation_layer.dart';
 import 'admob_driver_stub.dart'
     if (dart.library.io) 'admob_driver_mobile.dart';
 import 'firebase_bootstrap.dart';
@@ -116,18 +117,20 @@ class RoasAnalyticsService {
     required double value,
     required String currencyCode,
     required RemoteMonetizationConfig config,
+    String? adNetwork,
   }) {
     final normalizedCurrency = currencyCode.trim().isEmpty
         ? 'USD'
         : currencyCode.trim().toUpperCase();
     final cleanValue = double.parse(value.toStringAsFixed(6));
+    final network = AdMediationRegistry.normalizeNetworkName(adNetwork);
 
     // Kept in local debug log only — AdMob <-> Firebase native SDK auto-logs
     // canonical `ad_impression` so we never double-count ad revenue in GA4/tROAS.
     logEvent(
       'ad_impression',
       {
-        'ad_platform': 'AdMob',
+        'ad_platform': network,
         'ad_format': adFormat,
         'placement': placement,
         'value': cleanValue,
@@ -138,6 +141,7 @@ class RoasAnalyticsService {
 
     final sanitizedPlacement = placement.replaceAll(RegExp(r'[^a-zA-Z0-9_]'), '_');
     logEvent('ad_impr_$sanitizedPlacement', {
+      'ad_platform': network,
       'ad_format': adFormat,
       'value': cleanValue,
       'currency': normalizedCurrency,
@@ -269,119 +273,221 @@ class RoasAnalyticsService {
 }
 
 /// Multi-Format Google Mobile Ads (AdMob) Monetization Engine controlled via
-/// [RemoteMonetizationConfig] with 6 dedicated placement units:
-/// 1. `appOpenUnitId` — Warm-resume App Open Ad (preloaded, anti-collision)
-/// 2. `bannerUnitId` — Main shell Anchored Adaptive or Collapsible Banner
-/// 3. `homeNativeUnitId` — Home tab inline/sticky Material 3 Native Ad
-/// 4. `guideNativeUnitId` — Guide & Exam Result inline Native Ad
-/// 5. `interstitialUnitId` — Preloaded post-exam Interstitial Ad
-/// 6. `rewardedUnitId` — Rewarded Video (10-min Temp PRO, +1 Exam, Explanations)
-///
-/// Safety guarantees:
-/// - In Debug builds (`kDebugMode`), resolves Google's official Android Test Ad Unit IDs
-///   automatically so every placement can be verified live on an emulator/device.
-/// - In Release builds (`!kDebugMode`), NEVER uses test IDs; each placement activates
-///   only when its live AdMob Ad Unit ID is supplied via `--dart-define` (or constants).
-/// - Zero ads are requested, shown, or logged while `isPro` (permanent OR Temp PRO)
-///   or while `isInActiveExam == true`.
+/// [RemoteMonetizationConfig] with Mediation-ready architecture (currently
+/// dormant — direct AdMob only, Native ads removed):
+/// 1. `App Open` — Runs on Splash/Loading (launch #2+) & warm resume; never on
+///    launch #1, stops preloading after 2nd impression, never fires when returning
+///    from any ad interaction.
+/// 2. `Onboarding Adaptive Banner` — Fixed standard adaptive banner at bottom
+///    of Onboarding tutorial.
+/// 3. `Home Top Collapsible Banner` — Top-docked collapsible banner (`top`)
+///    with brief Home startup loading gate.
+/// 4. `MREC (300x250) Banner` — Preloaded at Splash, displayed in Home, Guide,
+///    Mistakes & Exam Result, and preloads the next MREC right after impression.
+/// 5. `Interstitial` — Triggered on menu entries & exam exits/finishes with
+///    strict 60s global cooldown and in-exam preloading.
+/// 6. `Rewarded Video` — 10-min Temp PRO, +1 Exam, and solution unlocks.
 class AdMonetizationService {
   AdMonetizationService(
     this._analytics, {
     RemoteMonetizationConfig? config,
+    AdMediationRegistry? mediation,
     bool? adsEnabled,
     this.enablePlatformSdk = true,
     String? appOpenUnitId,
     String? bannerUnitId,
-    String? homeNativeUnitId,
-    String? guideNativeUnitId,
+    String? onboardingBannerUnitId,
+    String? homeCollapsibleBannerUnitId,
+    String? mrecUnitId,
     String? interstitialUnitId,
     String? rewardedUnitId,
     this._debugRewardedOverride,
+    this._debugInterstitialOverride,
+    this._debugAppOpenOverride,
     this._onTaichiStateChanged,
+    DateTime Function()? clock,
   })  : _config = config ?? RemoteMonetizationConfig(),
+        mediation = mediation ?? AdMediationRegistry(),
         _explicitAdsEnabled = adsEnabled,
-        _appOpenUnitId =
-            appOpenUnitId ?? _resolveUnitId(_liveAppOpenId, _testAppOpenId),
-        _bannerUnitId =
-            bannerUnitId ?? _resolveUnitId(_liveBannerId, _testBannerId),
-        _homeNativeUnitId =
-            homeNativeUnitId ?? _resolveUnitId(_liveHomeNativeId, _testNativeId),
-        _guideNativeUnitId =
-            guideNativeUnitId ?? _resolveUnitId(_liveGuideNativeId, _testNativeId),
-        _interstitialUnitId = interstitialUnitId ??
-            _resolveUnitId(_liveInterstitialId, _testInterstitialId),
-        _rewardedUnitId =
-            rewardedUnitId ?? _resolveUnitId(_liveRewardedId, _testRewardedId) {
+        _clock = clock ?? DateTime.now,
+        units = AdPlacementUnits(
+          appOpenSplashAndResume: appOpenUnitId ??
+              _resolvePlatformUnitId(
+                androidLiveId: _liveAndroidAppOpenId,
+                androidTestId: _testAndroidAppOpenId,
+                iosLiveId: _liveIosAppOpenId,
+                iosTestId: _testIosAppOpenId,
+              ),
+          onboardingAdaptiveBanner: onboardingBannerUnitId ??
+              bannerUnitId ??
+              _resolvePlatformUnitId(
+                androidLiveId: _liveAndroidOnboardingBannerId.isNotEmpty
+                    ? _liveAndroidOnboardingBannerId
+                    : _liveAndroidBannerId,
+                androidTestId: _testAndroidAdaptiveBannerId,
+                iosLiveId: _liveIosOnboardingBannerId.isNotEmpty
+                    ? _liveIosOnboardingBannerId
+                    : _liveIosBannerId,
+                iosTestId: _testIosAdaptiveBannerId,
+              ),
+          homeTopCollapsibleBanner: homeCollapsibleBannerUnitId ??
+              bannerUnitId ??
+              _resolvePlatformUnitId(
+                androidLiveId: _liveAndroidHomeCollapsibleBannerId.isNotEmpty
+                    ? _liveAndroidHomeCollapsibleBannerId
+                    : _liveAndroidBannerId,
+                androidTestId: _testAndroidAdaptiveBannerId,
+                iosLiveId: _liveIosHomeCollapsibleBannerId.isNotEmpty
+                    ? _liveIosHomeCollapsibleBannerId
+                    : _liveIosBannerId,
+                iosTestId: _testIosAdaptiveBannerId,
+              ),
+          mrecBanner: mrecUnitId ??
+              bannerUnitId ??
+              _resolvePlatformUnitId(
+                androidLiveId: _liveAndroidMrecBannerId.isNotEmpty
+                    ? _liveAndroidMrecBannerId
+                    : _liveAndroidBannerId,
+                androidTestId: _testAndroidMrecBannerId,
+                iosLiveId: _liveIosMrecBannerId.isNotEmpty
+                    ? _liveIosMrecBannerId
+                    : _liveIosBannerId,
+                iosTestId: _testIosMrecBannerId,
+              ),
+          interstitial: interstitialUnitId ??
+              _resolvePlatformUnitId(
+                androidLiveId: _liveAndroidInterstitialId,
+                androidTestId: _testAndroidInterstitialId,
+                iosLiveId: _liveIosInterstitialId,
+                iosTestId: _testIosInterstitialId,
+              ),
+          rewarded: rewardedUnitId ??
+              _resolvePlatformUnitId(
+                androidLiveId: _liveAndroidRewardedId,
+                androidTestId: _testAndroidRewardedId,
+                iosLiveId: _liveIosRewardedId,
+                iosTestId: _testIosRewardedId,
+              ),
+        ) {
     _driver = PlatformAdMobDriver(
-      appOpenUnitId: _appOpenUnitId,
-      interstitialUnitId: _interstitialUnitId,
-      rewardedUnitId: _rewardedUnitId,
+      appOpenUnitId: units.appOpenSplashAndResume,
+      mrecUnitId: units.mrecBanner,
+      interstitialUnitId: units.interstitial,
+      rewardedUnitId: units.rewarded,
       onPaidImpression: _handlePaidImpression,
+      shouldPreloadAppOpen: () => canPreloadMoreAppOpen,
+      shouldPreloadMrec: () => _canPreloadMrecNow,
+      onExternalAdClicked: markExternalAdClicked,
+      onExternalAdOpened: markExternalAdOpened,
+      onFullscreenAdStarted: markFullscreenAdStarted,
+      onFullscreenAdEnded: markFullscreenAdEnded,
+      onSdkAdapterStatuses: this.mediation.recordSdkAdapterStatuses,
     );
   }
 
-  // Live Android AdMob Ad Unit IDs (can be overridden via --dart-define).
-  // Verified formats in AdMob Console for ca-app-pub-8579841777334675~8398775163:
+  // Live Android AdMob Ad Unit IDs (can be overridden per-placement via --dart-define
+  // when creating dedicated AdMob Mediation groups in the future):
   // - App Open:     /1150840532 (Uygulama açıkken)
-  // - Banner:       /9272873130 (Banner)
-  // - Home Native:  /4567341363 (Yerel gelişmiş — ANASAYFA)
-  // - Guide Native: /8207203479 (Yerel gelişmiş — Rehber & Sınav Sonucu)
+  // - Banner:       /9272873130 (Banner — Adaptive, Collapsible & MREC)
   // - Interstitial: /6590869475 (Geçiş)
   // - Rewarded:     /3828974765 (Ödüllü)
-  static const String _liveAppOpenId = String.fromEnvironment(
+  static const String _liveAndroidAppOpenId = String.fromEnvironment(
     'ADMOB_ANDROID_APP_OPEN_ID',
     defaultValue: 'ca-app-pub-8579841777334675/1150840532',
   );
-  static const String _liveBannerId = String.fromEnvironment(
+  static const String _liveAndroidBannerId = String.fromEnvironment(
     'ADMOB_ANDROID_BANNER_ID',
     defaultValue: 'ca-app-pub-8579841777334675/9272873130',
   );
-  static const String _liveHomeNativeId = String.fromEnvironment(
-    'ADMOB_ANDROID_HOME_NATIVE_ID',
-    defaultValue: 'ca-app-pub-8579841777334675/4567341363',
+  static const String _liveAndroidOnboardingBannerId = String.fromEnvironment(
+    'ADMOB_ANDROID_ONBOARDING_BANNER_ID',
+    defaultValue: '',
   );
-  static const String _liveGuideNativeId = String.fromEnvironment(
-    'ADMOB_ANDROID_GUIDE_NATIVE_ID',
-    defaultValue: 'ca-app-pub-8579841777334675/8207203479',
+  static const String _liveAndroidHomeCollapsibleBannerId =
+      String.fromEnvironment(
+    'ADMOB_ANDROID_HOME_COLLAPSIBLE_BANNER_ID',
+    defaultValue: '',
   );
-  static const String _liveInterstitialId = String.fromEnvironment(
+  static const String _liveAndroidMrecBannerId = String.fromEnvironment(
+    'ADMOB_ANDROID_MREC_ID',
+    defaultValue: '',
+  );
+  static const String _liveAndroidInterstitialId = String.fromEnvironment(
     'ADMOB_ANDROID_INTERSTITIAL_ID',
     defaultValue: 'ca-app-pub-8579841777334675/6590869475',
   );
-  static const String _liveRewardedId = String.fromEnvironment(
+  static const String _liveAndroidRewardedId = String.fromEnvironment(
     'ADMOB_ANDROID_REWARDED_ID',
     defaultValue: 'ca-app-pub-8579841777334675/3828974765',
   );
 
-  // Official Google AdMob Android Test Ad Unit IDs (used ALWAYS in kDebugMode
-  // so local development never generates live impressions or ban risk):
-  static const String _testAppOpenId =
+  // Live iOS AdMob Ad Unit IDs (supply via --dart-define when iOS AdMob app is created;
+  // empty defaults ensure an unconfigured iOS release never sends Android IDs):
+  static const String _liveIosAppOpenId =
+      String.fromEnvironment('ADMOB_IOS_APP_OPEN_ID', defaultValue: '');
+  static const String _liveIosBannerId =
+      String.fromEnvironment('ADMOB_IOS_BANNER_ID', defaultValue: '');
+  static const String _liveIosOnboardingBannerId = String.fromEnvironment(
+    'ADMOB_IOS_ONBOARDING_BANNER_ID',
+    defaultValue: '',
+  );
+  static const String _liveIosHomeCollapsibleBannerId = String.fromEnvironment(
+    'ADMOB_IOS_HOME_COLLAPSIBLE_BANNER_ID',
+    defaultValue: '',
+  );
+  static const String _liveIosMrecBannerId =
+      String.fromEnvironment('ADMOB_IOS_MREC_ID', defaultValue: '');
+  static const String _liveIosInterstitialId =
+      String.fromEnvironment('ADMOB_IOS_INTERSTITIAL_ID', defaultValue: '');
+  static const String _liveIosRewardedId =
+      String.fromEnvironment('ADMOB_IOS_REWARDED_ID', defaultValue: '');
+
+  // Official Google AdMob Android Test Ad Unit IDs (used ALWAYS in kDebugMode):
+  static const String _testAndroidAppOpenId =
       'ca-app-pub-3940256099942544/9257395921';
-  static const String _testBannerId =
+  static const String _testAndroidAdaptiveBannerId =
       'ca-app-pub-3940256099942544/9214589741';
-  static const String _testNativeId =
-      'ca-app-pub-3940256099942544/2247696110';
-  static const String _testInterstitialId =
+  static const String _testAndroidMrecBannerId =
+      'ca-app-pub-3940256099942544/6300978111';
+  static const String _testAndroidInterstitialId =
       'ca-app-pub-3940256099942544/1033173712';
-  static const String _testRewardedId =
+  static const String _testAndroidRewardedId =
       'ca-app-pub-3940256099942544/5224354917';
 
-  static String _resolveUnitId(String liveId, String debugTestId) {
-    if (kDebugMode) return debugTestId;
-    return liveId;
+  // Official Google AdMob iOS Test Ad Unit IDs (used ALWAYS in kDebugMode on iOS):
+  static const String _testIosAppOpenId =
+      'ca-app-pub-3940256099942544/5575463023';
+  static const String _testIosAdaptiveBannerId =
+      'ca-app-pub-3940256099942544/2435281174';
+  static const String _testIosMrecBannerId =
+      'ca-app-pub-3940256099942544/2934735716';
+  static const String _testIosInterstitialId =
+      'ca-app-pub-3940256099942544/4411468910';
+  static const String _testIosRewardedId =
+      'ca-app-pub-3940256099942544/1712485313';
+
+  static String _resolvePlatformUnitId({
+    required String androidLiveId,
+    required String androidTestId,
+    required String iosLiveId,
+    required String iosTestId,
+  }) {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      return kDebugMode ? iosTestId : iosLiveId;
+    }
+    return kDebugMode ? androidTestId : androidLiveId;
   }
 
   final RoasAnalyticsService _analytics;
   final RemoteMonetizationConfig _config;
+  final AdMediationRegistry mediation;
+  final AdPlacementUnits units;
   final bool? _explicitAdsEnabled;
   final bool enablePlatformSdk;
-  final String _appOpenUnitId;
-  final String _bannerUnitId;
-  final String _homeNativeUnitId;
-  final String _guideNativeUnitId;
-  final String _interstitialUnitId;
-  final String _rewardedUnitId;
+  final DateTime Function() _clock;
   final Future<bool> Function(String placement)? _debugRewardedOverride;
+  final Future<bool> Function(String placement)? _debugInterstitialOverride;
+  final Future<bool> Function(String placement)? _debugAppOpenOverride;
   VoidCallback? _onTaichiStateChanged;
   VoidCallback? _onAvailabilityChanged;
 
@@ -390,68 +496,102 @@ class AdMonetizationService {
   DateTime? _lastInterstitialAt;
   DateTime? _lastAppOpenAt;
   DateTime? _backgroundedAt;
+  DateTime? _lastAdInteractionAt;
+  DateTime? _lastFullscreenAdEndedAt;
+
   bool _isInActiveExam = false;
-  int _completedQuickTestsCount = 0;
-  int _bannerRequestCounter = 0;
+  bool _isFirstAppLaunch = false;
+  bool _hasCompletedOnboarding = false;
+  bool _isProUser = false;
+  bool _isFullscreenAdActive = false;
+  bool _returningFromAdClick = false;
+  bool _backgroundedDueToAd = false;
+  int _appOpenShownCount = 0;
 
   RemoteMonetizationConfig get config => _config;
-  String get bannerUnitId => _bannerUnitId;
+  String get bannerUnitId => units.onboardingAdaptiveBanner;
+  String get homeCollapsibleBannerUnitId => units.homeTopCollapsibleBanner;
+  String get mrecUnitId => units.mrecBanner;
   bool get isInActiveExam => _isInActiveExam;
+  bool get isFirstAppLaunch => _isFirstAppLaunch;
+  int get appOpenShownCount => _appOpenShownCount;
+  bool get hasPreloadedMrec => _driver.hasLoadedMrec;
+  int get preloadedMrecCount => _driver.preloadedMrecCount;
+  bool get isLoadingMrec => _driver.isLoadingMrec;
   bool get isPrivacyOptionsRequired => _driver.isPrivacyOptionsRequired;
-
-  bool get _hasAnyConfiguredUnit =>
-      _appOpenUnitId.isNotEmpty ||
-      _bannerUnitId.isNotEmpty ||
-      _homeNativeUnitId.isNotEmpty ||
-      _guideNativeUnitId.isNotEmpty ||
-      _interstitialUnitId.isNotEmpty ||
-      _rewardedUnitId.isNotEmpty;
 
   /// Effective master switch combining explicit override, Remote Config, and unit availability.
   bool get adsEnabled {
     if (_explicitAdsEnabled != null) {
       return _explicitAdsEnabled && _config.adsMasterEnabled;
     }
-    return _config.adsMasterEnabled && _hasAnyConfiguredUnit;
+    return _config.adsMasterEnabled && units.hasAnyUnit;
   }
 
-  bool get canShowMainBanner =>
+  bool get _canPreloadMrecNow =>
+      adsEnabled && !_isProUser && units.mrecBanner.isNotEmpty;
+
+  /// True while App Open ads may still be preloaded this session.
+  /// - Suppressed on cold Launch #1 BEFORE onboarding completes.
+  /// - Once onboarding finishes (or on Launch #2+), preloads cleanly up to the
+  ///   2-App-Open session cap, then stops preloading completely!
+  bool get canPreloadMoreAppOpen =>
       adsEnabled &&
-      !_isInActiveExam &&
-      _config.homeBannerMode > 0 &&
-      _bannerUnitId.isNotEmpty;
+      !_isProUser &&
+      (!_isFirstAppLaunch || _hasCompletedOnboarding) &&
+      _config.appOpenEnabled &&
+      _appOpenShownCount < _config.appOpenMaxPerSession &&
+      units.appOpenSplashAndResume.isNotEmpty;
 
-  bool canShowNativePlacement(String placement) {
-    if (!adsEnabled) return false;
-    final unitId = nativeUnitIdFor(placement);
-    if (unitId.isEmpty) return false;
-    return switch (placement) {
-      'home_inline' || 'home_top_sticky' => _config.homeNativeEnabled,
-      'guide_summaries' || 'guide_search' => _config.guideNativeEnabled,
-      'exam_result' => _config.resultNativeEnabled,
-      _ => _config.homeNativeEnabled,
-    };
+  bool get canShowOnboardingBanner =>
+      adsEnabled &&
+      !_isProUser &&
+      _config.onboardingBannerEnabled &&
+      units.onboardingAdaptiveBanner.isNotEmpty;
+
+  bool get canShowExamTopBanner =>
+      adsEnabled &&
+      !_isProUser &&
+      _config.examTopBannerEnabled &&
+      units.onboardingAdaptiveBanner.isNotEmpty;
+
+  bool canShowAdaptiveBanner(String placement) {
+    if (placement == 'exam_top_adaptive') return canShowExamTopBanner;
+    return canShowOnboardingBanner;
   }
 
-  String nativeUnitIdFor(String placement) {
+  /// Note: Intentionally does NOT flip to false during `_isInActiveExam` so
+  /// MainShell's already-loaded Home Top Collapsible Banner stays alive (hidden
+  /// cleanly via `Offstage` + `RouteAware`) without reloading on return or
+  /// re-expanding behind `ExamResultScreen`.
+  bool get canShowHomeTopCollapsibleBanner =>
+      adsEnabled &&
+      !_isProUser &&
+      _config.homeTopCollapsibleEnabled &&
+      units.homeTopCollapsibleBanner.isNotEmpty;
+
+  bool canShowMrecPlacement(String placement) {
+    if (!adsEnabled || _isProUser || units.mrecBanner.isEmpty) {
+      return false;
+    }
     return switch (placement) {
-      'home_inline' || 'home_top_sticky' => _homeNativeUnitId,
-      _ => _guideNativeUnitId.isNotEmpty ? _guideNativeUnitId : _homeNativeUnitId,
+      'home_mrec' => _config.mrecHomeEnabled,
+      'guide_summaries_mrec' || 'guide_search_mrec' => _config.mrecGuideEnabled,
+      'mistakes_mrec' => _config.mrecMistakesEnabled,
+      'exam_result_mrec' => _config.mrecResultEnabled,
+      _ => _config.mrecHomeEnabled,
     };
   }
 
   /// True only when a preloaded RewardedAd is actually ready to play (or debug
-  /// test override is wired). Prevents broken/no-fill rewarded buttons during
-  /// Google Play review or low-fill periods.
+  /// test override is wired).
   bool get isRewardedAdReady =>
       (kDebugMode && _debugRewardedOverride != null) ||
       _driver.hasLoadedRewarded;
 
-  /// Whether rewarded-video UI CTAs should be shown to non-PRO users.
   bool get isRewardedAdFeatureEnabled =>
-      adsEnabled && _rewardedUnitId.isNotEmpty && isRewardedAdReady;
+      adsEnabled && units.rewarded.isNotEmpty && isRewardedAdReady;
 
-  /// Whether the Temporary Rewarded PRO feature is active for non-PRO users.
   bool get isTempProRewardFeatureEnabled =>
       isRewardedAdFeatureEnabled && _config.rewardedTempProEnabled;
 
@@ -460,7 +600,9 @@ class AdMonetizationService {
       return 'AdMob SDK kurulu — Reklamlar devre dışı';
     }
     final mode = kDebugMode ? 'Test ID (Debug)' : 'Canlı';
-    return 'AdMob $mode · AppOpen:${_driver.hasLoadedAppOpen ? "✓" : "…"} '
+    return 'AdMob $mode · AppOpen:$_appOpenShownCount/${_config.appOpenMaxPerSession}'
+        '(${_driver.hasLoadedAppOpen ? "✓" : "–"}) '
+        'MREC:${_driver.preloadedMrecCount} '
         'Inter:${_driver.hasLoadedInterstitial ? "✓" : "…"} '
         'Rew:${_driver.hasLoadedRewarded ? "✓" : "…"}';
   }
@@ -474,25 +616,62 @@ class AdMonetizationService {
     _driver.onAvailabilityChanged = listener;
   }
 
+  void setFirstAppLaunch(bool isFirstLaunch) {
+    _isFirstAppLaunch = isFirstLaunch;
+  }
+
+  /// Called once Onboarding finishes so warm-resume App Open can preload
+  /// (cold Launch #1 Splash still never showed App Open).
+  void onOnboardingCompleted({required bool isPro}) {
+    _hasCompletedOnboarding = true;
+    _isProUser = isPro;
+    if (canPreloadMoreAppOpen && enablePlatformSdk) {
+      _driver.preloadAppOpen();
+    }
+  }
+
+  void setProState(bool isPro) {
+    _isProUser = isPro;
+    if (isPro) {
+      _driver.clearPreloadedMrec();
+    } else if (adsEnabled && enablePlatformSdk) {
+      _driver.preloadMrec();
+      _driver.ensurePreloaded(preloadAppOpen: canPreloadMoreAppOpen);
+    }
+  }
+
   void setInActiveExam(bool inExam) {
     if (_isInActiveExam == inExam) return;
     _isInActiveExam = inExam;
-    // Defer notification to a microtask so calling from initState/dispose never
-    // triggers "setState/markNeedsBuild called during build".
     final cb = _onAvailabilityChanged;
     if (cb != null) {
       Future<void>.microtask(cb);
     }
   }
 
-  Future<void> initialize() async {
-    if (!adsEnabled || !enablePlatformSdk) return;
-    await _driver.initialize(preloadAppOpen: _config.appOpenEnabled);
+  /// Initializes AdMob SDK (and UMP GDPR flow), preloads MREC on Splash,
+  /// and preloads App Open ONLY if launch #2+ (or onboarding already completed)
+  /// and under the 2-ad session cap.
+  Future<void> initialize({
+    required bool isFirstAppLaunch,
+    required bool isPro,
+    bool hasCompletedOnboarding = false,
+  }) async {
+    _isFirstAppLaunch = isFirstAppLaunch;
+    _hasCompletedOnboarding = hasCompletedOnboarding;
+    _isProUser = isPro;
+    // Mediation stays strictly dormant until enabled in a future release.
+    mediation.enabled = _config.mediationEnabled;
+    if (!adsEnabled || !enablePlatformSdk || isPro) return;
+    await _driver.initialize(
+      preloadAppOpen: canPreloadMoreAppOpen,
+      preloadMrec: true,
+    );
+    await mediation.initializeIfEnabled(hasUserConsent: true);
   }
 
   Future<void> showPrivacyOptionsForm() => _driver.showPrivacyOptionsForm();
 
-  /// Debug-only helper to test the live Google UMP GDPR consent form as an EEA user.
   Future<void> debugTestEeaConsentForm() async {
     if (!kDebugMode || !enablePlatformSdk) return;
     await _driver.debugTestEeaConsentForm();
@@ -502,14 +681,31 @@ class AdMonetizationService {
     _driver.dispose();
   }
 
-  /// Determines whether the next banner load should request a Collapsible Banner
-  /// (mode 2) respecting Remote Config `collapsible_banner_every_n`.
-  bool shouldUseCollapsibleBanner() {
-    if (_config.homeBannerMode != 2) return false;
-    _bannerRequestCounter += 1;
-    final everyN = _config.collapsibleBannerEveryN;
-    return _bannerRequestCounter == 1 ||
-        (_bannerRequestCounter - 1) % everyN == 0;
+  // ---- MREC (300x250) Pool Controls ----
+
+  void preloadMrec({required bool isPro}) {
+    _isProUser = isPro;
+    if (!adsEnabled || isPro || !enablePlatformSdk) return;
+    _driver.preloadMrec();
+  }
+
+  /// Ensures at least 1 MREC is ready in the preload pool (e.g. called inside
+  /// `ExamScreen` so `ExamResultScreen` renders its 300x250 MREC in 0ms).
+  void ensureMrecPreloaded({required bool isPro}) => preloadMrec(isPro: isPro);
+
+  dynamic takePreloadedMrec({required String placement}) {
+    if (!canShowMrecPlacement(placement)) return null;
+    return _driver.takePreloadedMrec(placement: placement);
+  }
+
+  void releaseClaimedMrec(dynamic ad) {
+    _driver.releaseClaimedMrec(ad);
+  }
+
+  /// Called by any fallback MREC slot on `onAdImpression` so the next MREC is
+  /// preloaded right after the current one is shown.
+  void preloadNextMrecAfterImpression({required bool isPro}) {
+    preloadMrec(isPro: isPro);
   }
 
   void recordInlinePaidImpression({
@@ -517,12 +713,14 @@ class AdMonetizationService {
     required String placement,
     required double value,
     required String currencyCode,
+    String? adNetworkClassName,
   }) {
     _handlePaidImpression(
       adFormat: adFormat,
       placement: placement,
       value: value,
       currencyCode: currencyCode,
+      adNetworkClassName: adNetworkClassName,
     );
   }
 
@@ -531,6 +729,7 @@ class AdMonetizationService {
     required String placement,
     required double value,
     required String currencyCode,
+    String? adNetworkClassName,
   }) {
     _analytics.recordTaichiAdRevenue(
       adFormat: adFormat,
@@ -538,56 +737,179 @@ class AdMonetizationService {
       value: value,
       currencyCode: currencyCode,
       config: _config,
+      adNetwork: adNetworkClassName,
     );
     _onTaichiStateChanged?.call();
   }
 
-  // ---- App Open Ad (Warm Resume Only + Anti-Collision) ----
+  // ---- Return-From-Ad Guards (Prevents App Open after returning from ANY ad) ----
 
-  void onAppBackgrounded() {
-    _backgroundedAt = DateTime.now();
+  void markExternalAdClicked() {
+    _returningFromAdClick = true;
+    _lastAdInteractionAt = _clock();
   }
 
-  Future<bool> onAppResumed({required bool isPro}) async {
-    final bgAt = _backgroundedAt;
-    _backgroundedAt = null;
-    if (adsEnabled && enablePlatformSdk && !isPro) {
-      _driver.ensurePreloaded(preloadAppOpen: _config.appOpenEnabled);
-    }
+  void markExternalAdOpened() {
+    _lastAdInteractionAt = _clock();
+  }
+
+  void markFullscreenAdStarted() {
+    _isFullscreenAdActive = true;
+    _lastAdInteractionAt = _clock();
+  }
+
+  void markFullscreenAdEnded() {
+    _isFullscreenAdActive = false;
+    _lastFullscreenAdEndedAt = _clock();
+  }
+
+  // ---- App Open Ad (Splash Launch #2+ & Warm Resume, Max 2 Preloads/Session) ----
+
+  bool canShowSplashAppOpen({required bool isPro}) {
     if (!adsEnabled ||
         isPro ||
-        _isInActiveExam ||
+        _isFirstAppLaunch ||
         !_config.appOpenEnabled ||
-        _appOpenUnitId.isEmpty ||
-        bgAt == null) {
+        _appOpenShownCount >= _config.appOpenMaxPerSession ||
+        units.appOpenSplashAndResume.isEmpty) {
       return false;
     }
+    return true;
+  }
 
-    final bgSeconds = DateTime.now().difference(bgAt).inSeconds;
-    if (bgSeconds < _config.appOpenMinBgSeconds) return false;
+  /// Waits briefly during the Splash/Loading screen for App Open to load, then
+  /// displays it (launch #2+ only). Never shows on first launch; stops preloading
+  /// after the 2nd App Open impression.
+  Future<bool> loadAndShowSplashAppOpen({required bool isPro}) async {
+    if (!canShowSplashAppOpen(isPro: isPro)) return false;
 
-    if (_lastAppOpenAt != null &&
-        DateTime.now().difference(_lastAppOpenAt!).inSeconds <
-            _config.appOpenCooldownSeconds) {
-      return false;
+    if (kDebugMode && _debugAppOpenOverride != null) {
+      final shown = await _debugAppOpenOverride('app_open_splash');
+      if (shown) {
+        _recordAppOpenShown();
+      }
+      return shown;
     }
 
     if (!enablePlatformSdk) return false;
-    final shown = await _driver.showAppOpen();
+    final ready = await _driver.waitForAppOpenReady(
+      timeout: Duration(milliseconds: _config.appOpenSplashTimeoutMs),
+    );
+    if (!ready) return false;
+
+    final preloadNext =
+        (_appOpenShownCount + 1) < _config.appOpenMaxPerSession;
+    final shown = await _driver.showAppOpen(
+      placement: 'app_open_splash',
+      preloadNextAfterDismiss: preloadNext,
+    );
     if (shown) {
-      final now = DateTime.now();
-      _lastAppOpenAt = now;
-      // Anti-collision: prevent interstitial from firing right after an App Open ad
-      _pushInterstitialCooldown(const Duration(seconds: 60));
+      _recordAppOpenShown();
     }
     return shown;
   }
 
-  // ---- Interstitial Ad (Preloaded-Only + Cadence + Cooldown) ----
+  void _recordAppOpenShown() {
+    _appOpenShownCount += 1;
+    _lastAppOpenAt = _clock();
+    // Anti-collision: full interstitial cooldown after an App Open impression
+    _pushInterstitialCooldown(
+      Duration(seconds: _config.interGlobalCooldownSeconds),
+    );
+  }
+
+  void onAppBackgrounded() {
+    final now = _clock();
+    _backgroundedAt = now;
+    final recentAdTouch = _lastAdInteractionAt != null &&
+        now.difference(_lastAdInteractionAt!).inSeconds < 5;
+    _backgroundedDueToAd = _isFullscreenAdActive ||
+        _driver.isShowingFullscreenAd ||
+        _returningFromAdClick ||
+        recentAdTouch;
+  }
+
+  Future<bool> onAppResumed({required bool isPro}) async {
+    final now = _clock();
+    final bgAt = _backgroundedAt;
+    final returnedFromAd = _backgroundedDueToAd ||
+        _returningFromAdClick ||
+        _isFullscreenAdActive ||
+        _driver.isShowingFullscreenAd ||
+        (_lastFullscreenAdEndedAt != null &&
+            now.difference(_lastFullscreenAdEndedAt!).inSeconds < 10);
+
+    _backgroundedAt = null;
+    _backgroundedDueToAd = false;
+    _returningFromAdClick = false;
+    _isProUser = isPro;
+
+    if (adsEnabled && enablePlatformSdk && !isPro) {
+      // Respects the 2-App-Open preload cap automatically via canPreloadMoreAppOpen
+      _driver.ensurePreloaded(preloadAppOpen: canPreloadMoreAppOpen);
+    }
+
+    // Never show App Open when returning from ANY ad interaction or fullscreen ad
+    if (returnedFromAd) return false;
+
+    if (!adsEnabled ||
+        isPro ||
+        _isInActiveExam ||
+        (_isFirstAppLaunch && !_hasCompletedOnboarding) ||
+        !_config.appOpenEnabled ||
+        _appOpenShownCount >= _config.appOpenMaxPerSession ||
+        units.appOpenSplashAndResume.isEmpty ||
+        bgAt == null) {
+      return false;
+    }
+
+    final bgSeconds = now.difference(bgAt).inSeconds;
+    if (bgSeconds < _config.appOpenResumeMinBgSeconds) return false;
+
+    if (_lastAppOpenAt != null &&
+        now.difference(_lastAppOpenAt!).inSeconds <
+            _config.appOpenResumeCooldownSeconds) {
+      return false;
+    }
+
+    if (kDebugMode && _debugAppOpenOverride != null) {
+      final shown = await _debugAppOpenOverride('app_open_resume');
+      if (shown) {
+        _recordAppOpenShown();
+      }
+      return shown;
+    }
+
+    if (!enablePlatformSdk) return false;
+    final preloadNext =
+        (_appOpenShownCount + 1) < _config.appOpenMaxPerSession;
+    final shown = await _driver.showAppOpen(
+      placement: 'app_open_resume',
+      preloadNextAfterDismiss: preloadNext,
+    );
+    if (shown) {
+      _recordAppOpenShown();
+    }
+    return shown;
+  }
+
+  // ---- Interstitial Ad (Menu Entries + Exam Exit/Finish, Strict 60s Cooldown) ----
+
+  void preloadInterstitial({required bool isPro}) {
+    _isProUser = isPro;
+    if (!adsEnabled ||
+        isPro ||
+        !enablePlatformSdk ||
+        !_config.interstitialEnabled ||
+        units.interstitial.isEmpty) {
+      return;
+    }
+    _driver.preloadInterstitial();
+  }
 
   void _pushInterstitialCooldown(Duration minimumRemaining) {
-    final desiredFloor = DateTime.now()
-        .subtract(Duration(seconds: _config.interPostExamCooldownSeconds))
+    final desiredFloor = _clock()
+        .subtract(Duration(seconds: _config.interGlobalCooldownSeconds))
         .add(minimumRemaining);
     if (_lastInterstitialAt == null ||
         _lastInterstitialAt!.isBefore(desiredFloor)) {
@@ -595,45 +917,52 @@ class AdMonetizationService {
     }
   }
 
+  bool canShowInterstitial({required bool isPro}) {
+    if (!adsEnabled ||
+        isPro ||
+        !_config.interstitialEnabled ||
+        units.interstitial.isEmpty) {
+      return false;
+    }
+    if (_lastInterstitialAt == null) return true;
+    return _clock().difference(_lastInterstitialAt!).inSeconds >=
+        _config.interGlobalCooldownSeconds;
+  }
+
   bool canShowPostExamInterstitial({
     required bool isPro,
     ExamMode mode = ExamMode.officialSimulation,
-  }) {
-    if (!adsEnabled ||
-        isPro ||
-        !_config.interPostExamEnabled ||
-        _interstitialUnitId.isEmpty) {
-      return false;
-    }
+  }) =>
+      canShowInterstitial(isPro: isPro);
 
-    if (mode != ExamMode.officialSimulation) {
-      final everyN = _config.interQuickTestEveryN;
-      if (everyN > 1 && _completedQuickTestsCount % everyN != 0) {
-        return false;
+  Future<bool> showInterstitialIfReady({
+    required bool isPro,
+    required String placement,
+  }) async {
+    if (!canShowInterstitial(isPro: isPro)) return false;
+
+    if (kDebugMode && _debugInterstitialOverride != null) {
+      final shown = await _debugInterstitialOverride(placement);
+      if (shown) {
+        _lastInterstitialAt = _clock();
       }
+      return shown;
     }
 
-    if (_lastInterstitialAt == null) return true;
-    return DateTime.now().difference(_lastInterstitialAt!).inSeconds >=
-        _config.interPostExamCooldownSeconds;
+    if (!enablePlatformSdk) return false;
+    final shown = await _driver.showInterstitial(placement: placement);
+    if (shown) {
+      _lastInterstitialAt = _clock();
+    }
+    return shown;
   }
 
   Future<bool> showPostExamInterstitial({
     required bool isPro,
     required String placement,
     ExamMode mode = ExamMode.officialSimulation,
-  }) async {
-    if (mode != ExamMode.officialSimulation) {
-      _completedQuickTestsCount += 1;
-    }
-    if (!canShowPostExamInterstitial(isPro: isPro, mode: mode)) return false;
-    if (!enablePlatformSdk) return false;
-    final shown = await _driver.showInterstitial(placement: placement);
-    if (shown) {
-      _lastInterstitialAt = DateTime.now();
-    }
-    return shown;
-  }
+  }) =>
+      showInterstitialIfReady(isPro: isPro, placement: placement);
 
   // ---- Rewarded Video ----
 
@@ -721,19 +1050,22 @@ class SubscriptionService {
   bool get isSimulatorFallbackEnabled => kDebugMode && _allowSimulatorFallback;
   int get loadedStoreProductsCount => _storeProducts.length;
 
+  String get _storeName =>
+      defaultTargetPlatform == TargetPlatform.iOS ? 'App Store' : 'Google Play';
+
   String get storeStatusLabel {
     if (isLiveStoreAvailable) {
-      return 'Google Play Faturalandırma Aktif (${_storeProducts.length} ürün)';
+      return '$_storeName Faturalandırma Aktif (${_storeProducts.length} ürün)';
     }
     if (_storeAvailable) {
       return isSimulatorFallbackEnabled
-          ? 'Play Store bağlı — Play Console ürünleri (SKU) bekleniyor'
-          : 'Google Play mağaza paketleri yükleniyor — bağlantınızı kontrol edin';
+          ? '$_storeName bağlı — mağaza ürünleri (SKU) bekleniyor'
+          : '$_storeName mağaza paketleri yükleniyor — bağlantınızı kontrol edin';
     }
     if (isSimulatorFallbackEnabled) {
       return 'Debug Simülatör Modu (Release sürümde otomatik kapalıdır)';
     }
-    return 'Google Play Faturalandırma bu cihazda kullanılamıyor';
+    return '$_storeName Faturalandırma bu cihazda kullanılamıyor';
   }
 
   Future<void> initialize({
@@ -953,9 +1285,9 @@ class SubscriptionService {
             await InAppPurchase.instance.buyNonConsumable(purchaseParam: param);
         if (!launched) {
           _activePurchaseCompleter = null;
-          return const PurchaseOutcome(
+          return PurchaseOutcome(
             success: false,
-            message: 'Google Play ödeme ekranı başlatılamadı.',
+            message: '$_storeName ödeme ekranı başlatılamadı.',
             isLiveStore: true,
           );
         }
@@ -988,8 +1320,8 @@ class SubscriptionService {
         isLiveStore: _storeAvailable,
         productId: package.id,
         message: _storeAvailable
-            ? 'Seçilen paket şu anda Google Play üzerinden yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.'
-            : 'Google Play Faturalandırma bu cihazda kullanılamıyor. Lütfen Google Play Store hesabınızı kontrol edin.',
+            ? 'Seçilen paket şu anda $_storeName üzerinden yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.'
+            : '$_storeName Faturalandırma bu cihazda kullanılamıyor. Lütfen mağaza hesabınızı kontrol edin.',
       );
     }
 
@@ -1028,11 +1360,11 @@ class SubscriptionService {
     }
     try {
       await InAppPurchase.instance.restorePurchases();
-      return const PurchaseOutcome(
+      return PurchaseOutcome(
         success: true,
         isLiveStore: true,
         message:
-            'Google Play geçmiş satın almalarınız kontrol ediliyor; aktif paketiniz varsa otomatik açılır.',
+            '$_storeName geçmiş satın almalarınız kontrol ediliyor; aktif paketiniz varsa otomatik açılır.',
       );
     } catch (e) {
       return PurchaseOutcome(

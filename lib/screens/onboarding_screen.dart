@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/src_models.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/ad_widgets.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key, required this.controller});
@@ -40,13 +41,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Future<void> _finishOnboarding({required bool openPaywall}) async {
-    final shouldShowPaywall =
-        openPaywall || widget.controller.remoteConfig.paywallAfterOnboarding;
+    // Respect the user's explicit choice on Step 4 ("Ücretsiz Başla" goes
+    // straight to Home without forcing a duplicate purchase prompt).
     await widget.controller.completeOnboarding(
       srcType: _chosenSrc,
       examDate: _chosenDate,
       diagnosticCorrect: _diagCorrectCount,
-      requestPostOnboardingPaywall: shouldShowPaywall,
+      requestPostOnboardingPaywall: openPaywall,
     );
   }
 
@@ -101,6 +102,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 2 => _buildDiagnosticStep(),
                 _ => _buildPlanStep(),
               },
+            ),
+            AdaptiveBannerAdSlot(
+              controller: widget.controller,
+              placement: 'onboarding_bottom',
             ),
           ],
         ),

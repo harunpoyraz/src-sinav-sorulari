@@ -11,6 +11,7 @@ import 'package:src_sinav_roas/screens/exam_result_screen.dart';
 import 'package:src_sinav_roas/screens/exam_screen.dart';
 import 'package:src_sinav_roas/screens/paywall_sheet.dart';
 import 'package:src_sinav_roas/screens/profile_tab.dart';
+import 'package:src_sinav_roas/services/ad_mediation_layer.dart';
 import 'package:src_sinav_roas/services/growth_services.dart';
 import 'package:src_sinav_roas/services/remote_monetization_config.dart';
 import 'package:src_sinav_roas/services/roas_services.dart';
@@ -474,7 +475,13 @@ void main() {
       () {
     final config = RemoteMonetizationConfig();
     expect(config.rewardedTempProMinutes, equals(10));
-    expect(config.homeBannerMode, equals(1));
+    expect(config.onboardingBannerEnabled, isTrue);
+    expect(config.homeTopCollapsibleEnabled, isTrue);
+    expect(config.mrecHomeEnabled, isTrue);
+    expect(config.mrecResultEnabled, isTrue);
+    expect(config.appOpenMaxPerSession, equals(2));
+    expect(config.interGlobalCooldownSeconds, equals(60));
+    expect(config.mediationEnabled, isFalse);
     expect(config.taichiRevenueThresholdUsd, equals(0.05));
     expect(config.taichiAdCountThreshold, equals(10));
 
@@ -493,8 +500,8 @@ void main() {
     // #10 crosses 10-ad count threshold -> troas_ad_count_milestone
     for (var i = 0; i < 10; i++) {
       ads.recordInlinePaidImpression(
-        adFormat: 'native_compact',
-        placement: 'home_inline',
+        adFormat: 'mrec_banner',
+        placement: 'home_mrec',
         value: 0.006,
         currencyCode: 'USD',
       );
@@ -508,7 +515,7 @@ void main() {
       equals(10),
     );
     expect(
-      analytics.recentLogs.where((e) => e.name == 'ad_impr_home_inline').length,
+      analytics.recentLogs.where((e) => e.name == 'ad_impr_home_mrec').length,
       equals(10),
     );
     final revMilestones = analytics.recentLogs
@@ -676,7 +683,8 @@ void main() {
     controller.dispose();
   });
 
-  test('Active exam blocks App Open ad and collapsible cadence respects config',
+  test(
+      'Active exam blocks App Open, top collapsible & MREC; dormant mediation layer is ready but inactive',
       () async {
     final config = RemoteMonetizationConfig();
     final analytics = RoasAnalyticsService();
@@ -687,33 +695,170 @@ void main() {
       enablePlatformSdk: false,
     );
 
-    // Banner mode 1 = standard adaptive (never collapsible)
-    expect(ads.shouldUseCollapsibleBanner(), isFalse);
-    expect(ads.shouldUseCollapsibleBanner(), isFalse);
+    // Mediation architecture is ready & dormant (not active yet)
+    expect(ads.mediation.isMediationActive, isFalse);
+    expect(ads.mediation.mode, equals(AdMediationMode.admobDirect));
+    expect(
+      AdMediationRegistry.normalizeNetworkName(
+        'com.google.ads.mediation.applovin.AppLovinMediationAdapter',
+      ),
+      equals('AppLovin'),
+    );
+    expect(
+      AdMediationRegistry.normalizeNetworkName(
+        'com.google.ads.mediation.facebook.FacebookMediationAdapter',
+      ),
+      equals('Meta'),
+    );
+    expect(AdMediationRegistry.normalizeNetworkName(null), equals('AdMob'));
 
-    // Banner mode 2 = collapsible every N requests
-    config.homeBannerMode = 2;
-    config.collapsibleBannerEveryN = 2;
-    expect(ads.shouldUseCollapsibleBanner(), isTrue);
-    expect(ads.shouldUseCollapsibleBanner(), isFalse);
-    expect(ads.shouldUseCollapsibleBanner(), isTrue);
-    expect(ads.shouldUseCollapsibleBanner(), isFalse);
+    // Active exam blocks App Open ONLY; Home Collapsible & MREC stay alive in
+    // MainShell's IndexedStack/Offstage (zero reload on return), and Exam has
+    // its own top Adaptive Banner.
+    expect(ads.canShowOnboardingBanner, isTrue);
+    expect(ads.canShowExamTopBanner, isTrue);
+    expect(ads.canShowAdaptiveBanner('exam_top_adaptive'), isTrue);
+    expect(ads.canShowHomeTopCollapsibleBanner, isTrue);
+    expect(ads.canShowMrecPlacement('home_mrec'), isTrue);
+    expect(ads.canShowMrecPlacement('exam_result_mrec'), isTrue);
 
-    // Active exam strictly blocks App Open Ad AND hides main shell banner
-    // (prevents AdMob obscured-ad background refresh policy violations)
-    expect(ads.canShowMainBanner, isTrue);
     ads.setInActiveExam(true);
-    expect(ads.canShowMainBanner, isFalse);
+    expect(ads.canShowHomeTopCollapsibleBanner, isTrue);
+    expect(ads.canShowMrecPlacement('home_mrec'), isTrue);
     ads.onAppBackgrounded();
     final shownDuringExam = await ads.onAppResumed(isPro: false);
     expect(shownDuringExam, isFalse);
     ads.setInActiveExam(false);
-    expect(ads.canShowMainBanner, isTrue);
 
     // No-fill review safety: without a loaded RewardedAd, rewarded CTAs stay hidden
     expect(ads.isRewardedAdReady, isFalse);
     expect(ads.isRewardedAdFeatureEnabled, isFalse);
     expect(ads.isTempProRewardFeatureEnabled, isFalse);
+  });
+
+  test(
+      'App Open rules: suppressed on 1st launch, stops preloading after 2nd impression, and never fires returning from ANY ad',
+      () async {
+    var fakeNow = DateTime(2026, 12, 26, 18, 0, 0);
+    final config = RemoteMonetizationConfig();
+    final analytics = RoasAnalyticsService();
+    final appOpenCalls = <String>[];
+    final ads = AdMonetizationService(
+      analytics,
+      config: config,
+      adsEnabled: true,
+      enablePlatformSdk: false,
+      clock: () => fakeNow,
+      debugAppOpenOverride: (placement) async {
+        appOpenCalls.add(placement);
+        return true;
+      },
+    );
+
+    // 1) Very first app launch (before onboarding): Splash App Open must NOT show or preload
+    await ads.initialize(isFirstAppLaunch: true, isPro: false);
+    expect(ads.canPreloadMoreAppOpen, isFalse);
+    expect(ads.canShowSplashAppOpen(isPro: false), isFalse);
+    expect(await ads.loadAndShowSplashAppOpen(isPro: false), isFalse);
+    expect(appOpenCalls, isEmpty);
+
+    // Once onboarding completes on Launch #1, warm-resume App Open can preload
+    // (Splash App Open still never showed on Launch #1)
+    ads.onOnboardingCompleted(isPro: false);
+    expect(ads.canPreloadMoreAppOpen, isTrue);
+
+    // 2) Launch #2+: Splash App Open (#1) shows cleanly and keeps preload enabled for #2
+    ads.setFirstAppLaunch(false);
+    expect(ads.canPreloadMoreAppOpen, isTrue);
+    expect(await ads.loadAndShowSplashAppOpen(isPro: false), isTrue);
+    expect(ads.appOpenShownCount, equals(1));
+    expect(ads.canPreloadMoreAppOpen, isTrue);
+
+    // 3) Returning from ANY ad click (e.g. Banner/MREC/Interstitial) must NEVER trigger App Open
+    fakeNow = fakeNow.add(const Duration(minutes: 5));
+    ads.markExternalAdClicked();
+    ads.onAppBackgrounded();
+    fakeNow = fakeNow.add(const Duration(minutes: 2));
+    expect(await ads.onAppResumed(isPro: false), isFalse);
+    expect(ads.appOpenShownCount, equals(1));
+
+    // Also returning right after a fullscreen ad closed must NEVER trigger App Open
+    ads.markFullscreenAdStarted();
+    ads.onAppBackgrounded();
+    ads.markFullscreenAdEnded();
+    fakeNow = fakeNow.add(const Duration(seconds: 40));
+    expect(await ads.onAppResumed(isPro: false), isFalse);
+    expect(ads.appOpenShownCount, equals(1));
+
+    // 4) Genuine background -> resume shows 2nd App Open (#2), then STOPS preloading!
+    fakeNow = fakeNow.add(const Duration(minutes: 5));
+    ads.onAppBackgrounded();
+    fakeNow = fakeNow.add(const Duration(seconds: 45));
+    expect(await ads.onAppResumed(isPro: false), isTrue);
+    expect(ads.appOpenShownCount, equals(2));
+    expect(ads.canPreloadMoreAppOpen, isFalse);
+
+    // 5) 3rd resume later in same session must NOT show App Open
+    fakeNow = fakeNow.add(const Duration(minutes: 10));
+    ads.onAppBackgrounded();
+    fakeNow = fakeNow.add(const Duration(minutes: 2));
+    expect(await ads.onAppResumed(isPro: false), isFalse);
+    expect(ads.appOpenShownCount, equals(2));
+    expect(appOpenCalls, equals(['app_open_splash', 'app_open_resume']));
+  });
+
+  test(
+      'Interstitial triggers on menu entry & exam exit with strict 60-second global cooldown',
+      () async {
+    var fakeNow = DateTime(2026, 12, 26, 18, 0, 0);
+    final config = RemoteMonetizationConfig();
+    final analytics = RoasAnalyticsService();
+    final interPlacements = <String>[];
+    final ads = AdMonetizationService(
+      analytics,
+      config: config,
+      adsEnabled: true,
+      enablePlatformSdk: false,
+      clock: () => fakeNow,
+      debugInterstitialOverride: (placement) async {
+        interPlacements.add(placement);
+        return true;
+      },
+    );
+
+    // 1st menu entry -> shows immediately
+    expect(
+      await ads.showInterstitialIfReady(isPro: false, placement: 'menu_tab_guide'),
+      isTrue,
+    );
+
+    // 30s & 59s later -> strictly blocked by 60s cooldown
+    fakeNow = fakeNow.add(const Duration(seconds: 30));
+    expect(
+      await ads.showInterstitialIfReady(isPro: false, placement: 'exam_abandoned'),
+      isFalse,
+    );
+    fakeNow = fakeNow.add(const Duration(seconds: 29));
+    expect(
+      await ads.showInterstitialIfReady(isPro: false, placement: 'exam_finished'),
+      isFalse,
+    );
+
+    // 60s after previous interstitial -> fires cleanly on exam exit!
+    fakeNow = fakeNow.add(const Duration(seconds: 1));
+    expect(
+      await ads.showInterstitialIfReady(isPro: false, placement: 'exam_finished'),
+      isTrue,
+    );
+
+    // PRO users never see interstitials
+    fakeNow = fakeNow.add(const Duration(minutes: 5));
+    expect(
+      await ads.showInterstitialIfReady(isPro: true, placement: 'menu_tab_profile'),
+      isFalse,
+    );
+
+    expect(interPlacements, equals(['menu_tab_guide', 'exam_finished']));
   });
 
   testWidgets(
@@ -796,11 +941,11 @@ void main() {
   });
 
   testWidgets(
-      'Post-onboarding auto-Paywall opens once on MainShell via Remote Config',
+      'Post-onboarding Paywall opens ONLY when user explicitly chooses PRO (never forces double prompt on Ücretsiz Başla)',
       (tester) async {
     SharedPreferences.setMockInitialValues({});
     final config = RemoteMonetizationConfig();
-    expect(config.paywallAfterOnboarding, isTrue);
+    expect(config.paywallAfterOnboarding, isFalse);
 
     final analytics = RoasAnalyticsService();
     final controller = AppController(
@@ -914,6 +1059,46 @@ void main() {
     expect(await controller.maybeRequestInAppReview(passedExam), isFalse);
     expect(fakeReview.calls, equals(1));
     controller.dispose();
+
+    // 3rd app launch triggers In-App Review cleanly (Launch #1 and #2 stay silent)
+    SharedPreferences.setMockInitialValues({
+      'onboarding_done': true,
+      'app_launch_count': 2, // initialize() increments to 3!
+    });
+    final analyticsLaunch = RoasAnalyticsService();
+    final fakeLaunchReview = _FakeReviewPromptService();
+    final launchController = AppController(
+      repository: QuestionRepository(),
+      analytics: analyticsLaunch,
+      ads: AdMonetizationService(
+        analyticsLaunch,
+        adsEnabled: false,
+        enablePlatformSdk: false,
+      ),
+      subscriptions: SubscriptionService(
+        analyticsLaunch,
+        allowSimulatorFallback: false,
+        enablePlatformBilling: false,
+      ),
+      reviewService: fakeLaunchReview,
+      reminderService: StudyReminderService(enablePlatformNotifications: false),
+    );
+    await launchController.initialize();
+    expect(launchController.appLaunchCount, equals(3));
+    expect(launchController.shouldRequestInAppReviewOnLaunch(), isTrue);
+    expect(await launchController.maybeRequestInAppReviewOnLaunch(), isTrue);
+    expect(fakeLaunchReview.calls, equals(1));
+    expect(
+      analyticsLaunch.recentLogs.any(
+        (e) =>
+            e.name == 'in_app_review_requested' &&
+            e.params['trigger'] == 'third_launch',
+      ),
+      isTrue,
+    );
+    // Cooldown prevents repeating immediately on 4th launch
+    expect(launchController.shouldRequestInAppReviewOnLaunch(), isFalse);
+    launchController.dispose();
   });
 
   test(

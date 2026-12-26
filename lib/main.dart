@@ -9,6 +9,12 @@ import 'services/roas_services.dart';
 import 'state/app_controller.dart';
 import 'theme/app_theme.dart';
 
+/// Shared route observer so `MainShell` knows immediately when `ExamScreen` or
+/// `ExamResultScreen` is pushed above it (hiding Home's Collapsible Banner via
+/// `Offstage` without disposing/reloading already-loaded Home ads).
+final RouteObserver<ModalRoute<void>> appRouteObserver =
+    RouteObserver<ModalRoute<void>>();
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await FirebaseBootstrap.initialize();
@@ -68,6 +74,7 @@ class _SrcSinavAppState extends State<SrcSinavApp>
         return MaterialApp(
           title: 'SRC 1-5 & Kurye Sınav Soruları',
           debugShowCheckedModeBanner: false,
+          navigatorObservers: [appRouteObserver],
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),
           themeMode:
@@ -82,18 +89,47 @@ class _SrcSinavAppState extends State<SrcSinavApp>
             );
           },
           home: !widget.controller.isInitialized
-              ? const Scaffold(
+              ? Scaffold(
                   body: Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        CircularProgressIndicator(),
-                        SizedBox(height: 14),
-                        Text(
-                          '700+ SRC 1-5 & Kurye soru arşivi yükleniyor...',
-                          style: TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                      ],
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 28),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 68,
+                            height: 68,
+                            decoration: BoxDecoration(
+                              color: AppTheme.navy,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: const Icon(
+                              Icons.directions_bus_filled_rounded,
+                              color: AppTheme.emerald,
+                              size: 36,
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+                          const CircularProgressIndicator(),
+                          const SizedBox(height: 16),
+                          const Text(
+                            '700+ SRC 1-5 & Kurye soru arşivi yükleniyor...',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 15,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          const Text(
+                            'Sınav verilerin hazırlanıyor',
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              color: AppTheme.muted,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 )

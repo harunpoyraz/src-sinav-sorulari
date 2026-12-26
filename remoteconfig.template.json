@@ -1,7 +1,7 @@
 {
   "parameterGroups": {
     "1_Reklam_Yerlesimleri": {
-      "description": "Ana şalter, Banner modu (Adaptive/Collapsible) ve Native reklam yerleşimleri",
+      "description": "Ana şalter, Öğretici Adaptive Banner, Ana Sayfa Üst Collapsible Banner ve MREC (300x250) yerleşimleri (Native kapalı)",
       "parameters": {
         "ads_master_enabled": {
           "defaultValue": {
@@ -10,70 +10,98 @@
           "description": "Acil durum ana şalteri (false yapılırsa tüm reklamlar anında kapanır)",
           "valueType": "BOOLEAN"
         },
-        "home_banner_mode": {
+        "onboarding_banner_enabled": {
           "defaultValue": {
-            "value": "1"
+            "value": "true"
           },
-          "description": "0: Kapalı, 1: Anchored Adaptive Banner, 2: Collapsible Banner",
+          "description": "Öğretici (Onboarding) ekranı altında sabit Anchored Adaptive Banner",
+          "valueType": "BOOLEAN"
+        },
+        "exam_top_banner_enabled": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "Sınav esnasında üstte sabit Anchored Adaptive Banner",
+          "valueType": "BOOLEAN"
+        },
+        "home_top_collapsible_enabled": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "Ana sayfa üstünde Collapsible Banner (collapsible: top)",
+          "valueType": "BOOLEAN"
+        },
+        "home_loading_gate_max_ms": {
+          "defaultValue": {
+            "value": "2800"
+          },
+          "description": "Ana sayfa açılışında Collapsible Banner yüklemesi için maksimum kısa bekleme (ms)",
           "valueType": "NUMBER"
         },
-        "collapsible_banner_every_n": {
-          "defaultValue": {
-            "value": "2"
-          },
-          "description": "home_banner_mode=2 iken her N banner isteğinde bir Collapsible istenir",
-          "valueType": "NUMBER"
-        },
-        "home_native_enabled": {
+        "mrec_home_enabled": {
           "defaultValue": {
             "value": "true"
           },
-          "description": "Ana sayfa Material 3 Native reklam kartı",
+          "description": "Ana sayfa akış içi MREC (300x250) banner",
           "valueType": "BOOLEAN"
         },
-        "home_top_sticky_native": {
-          "defaultValue": {
-            "value": "false"
-          },
-          "description": "true yapılırsa Ana Sayfa Native kartını Hero kartının üstüne sabitler",
-          "valueType": "BOOLEAN"
-        },
-        "guide_native_enabled": {
+        "mrec_guide_enabled": {
           "defaultValue": {
             "value": "true"
           },
-          "description": "Rehber (Özetler) ve Soru Ara liste içi Native reklam",
+          "description": "Rehber (Özetler ve Soru Ara) MREC (300x250) banner",
           "valueType": "BOOLEAN"
         },
-        "result_native_enabled": {
+        "mrec_mistakes_enabled": {
           "defaultValue": {
             "value": "true"
           },
-          "description": "Sınav Sonucu ekranı Native reklam kartı",
+          "description": "Yanlışlarım sekmesi MREC (300x250) banner",
+          "valueType": "BOOLEAN"
+        },
+        "mrec_result_enabled": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "Sınavı bitirme / sonuç ekranı MREC (300x250) banner",
           "valueType": "BOOLEAN"
         }
       }
     },
     "2_Tam_Ekran_Reklam_Kadansi": {
-      "description": "App Open (warm resume) ve Sınav Sonu Interstitial bekleme süreleri",
+      "description": "Splash App Open (max 2 preload) ve Menü/Sınav Çıkışı Geçiş (60 sn) kuralları",
       "parameters": {
         "app_open_enabled": {
           "defaultValue": {
             "value": "true"
           },
-          "description": "Arka plandan dönüşte App Open reklamı (aktif sınavda asla çıkmaz)",
+          "description": "Splash (2. açılıştan itibaren) ve arka plandan dönüşte App Open reklamı",
           "valueType": "BOOLEAN"
         },
-        "app_open_min_bg_seconds": {
+        "app_open_max_per_session": {
           "defaultValue": {
-            "value": "45"
+            "value": "2"
           },
-          "description": "App Open çıkması için minimum arka planda kalma süresi (saniye)",
+          "description": "Oturum başına maksimum App Open gösterimi (2. gösterimden sonra preload durur)",
           "valueType": "NUMBER"
         },
-        "app_open_cooldown_seconds": {
+        "app_open_splash_timeout_ms": {
           "defaultValue": {
-            "value": "180"
+            "value": "8000"
+          },
+          "description": "Splash yükleniyor ekranında App Open yüklenmesi için maksimum bekleme (ms)",
+          "valueType": "NUMBER"
+        },
+        "app_open_resume_min_bg_sec": {
+          "defaultValue": {
+            "value": "8"
+          },
+          "description": "Arka plandan dönüşte App Open çıkması için minimum arka plan süresi (saniye)",
+          "valueType": "NUMBER"
+        },
+        "app_open_resume_cooldown_sec": {
+          "defaultValue": {
+            "value": "45"
           },
           "description": "İki App Open reklamı arası minimum bekleme süresi (saniye)",
           "valueType": "NUMBER"
@@ -82,21 +110,14 @@
           "defaultValue": {
             "value": "true"
           },
-          "description": "Sınav bitişinde ön yüklemeli Geçiş (Interstitial) reklamı",
+          "description": "Menü geçişlerinde ve sınavdan çıkışta ön yüklemeli Geçiş (Interstitial) reklamı",
           "valueType": "BOOLEAN"
         },
-        "inter_post_exam_cooldown_sec": {
+        "inter_global_cooldown_sec": {
           "defaultValue": {
-            "value": "240"
+            "value": "60"
           },
-          "description": "İki Geçiş reklamı arası minimum bekleme süresi (saniye)",
-          "valueType": "NUMBER"
-        },
-        "inter_quick_test_every_n": {
-          "defaultValue": {
-            "value": "2"
-          },
-          "description": "Hızlı Test ve Konu Testlerinde her N testte bir Geçiş reklamı",
+          "description": "İki Geçiş reklamı arası zorunlu minimum bekleme süresi (60 saniye)",
           "valueType": "NUMBER"
         }
       }
@@ -141,9 +162,9 @@
         },
         "paywall_after_onboarding": {
           "defaultValue": {
-            "value": "true"
+            "value": "false"
           },
-          "description": "Onboarding tamamlanınca Ana Sayfa üstünde tek seferlik Paywall aç",
+          "description": "Onboarding Step 4'te Ücretsiz Başla seçen kullanıcıya zorla 2. kez Paywall açma (kapalı)",
           "valueType": "BOOLEAN"
         },
         "paywall_after_first_exam": {
@@ -155,8 +176,8 @@
         }
       }
     },
-    "4_Taichi_tROAS_Esikleri": {
-      "description": "Google Ads tROAS for Ad Revenue kümülatif eşik ayarları",
+    "4_Taichi_ve_Arabuluculuk": {
+      "description": "Google Ads tROAS eşikleri ve gelecekteki Arabuluculuk (Mediation) şalteri",
       "parameters": {
         "taichi_revenue_threshold_usd": {
           "defaultValue": {
@@ -171,6 +192,13 @@
           },
           "description": "troas_ad_count_milestone toplam reklam gösterim eşiği",
           "valueType": "NUMBER"
+        },
+        "mediation_enabled": {
+          "defaultValue": {
+            "value": "false"
+          },
+          "description": "Arabuluculuk (Mediation) şalteri — partner SDK adaptörleri eklenene kadar pasif (false)",
+          "valueType": "BOOLEAN"
         }
       }
     }

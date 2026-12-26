@@ -543,6 +543,14 @@ class ProfileTab extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
+                        controller.ads.mediation.statusLabel,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          color: AppTheme.textSecondary(context),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
                         'Taichi tROAS: ${controller.analytics.taichiAccumulatedRevenueNative.toStringAsFixed(4)} '
                         '${controller.analytics.taichiCurrencyCode} '
                         '(~\$${controller.analytics.taichiAccumulatedRevenueUsd.toStringAsFixed(4)} / '
@@ -670,8 +678,8 @@ class _ReviewerAccessDialogState extends State<_ReviewerAccessDialog> {
         children: [
           Text(
             active
-                ? 'Google Play inceleme PRO oturumu aktif. Standart ücretsiz moda dönebilirsiniz.'
-                : 'Google Play inceleme ekibi için verilen erişim kodunu girin:',
+                ? 'İnceleme PRO oturumu aktif. Standart ücretsiz moda dönebilirsiniz.'
+                : 'Mağaza inceleme ekibi için verilen erişim kodunu girin:',
             style: const TextStyle(fontSize: 13),
           ),
           if (!active) ...[

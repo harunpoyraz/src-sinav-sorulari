@@ -6,72 +6,88 @@ import 'firebase_bootstrap.dart';
 /// Centralized Firebase Remote Config control plane for Ads, Paywall A/B tests,
 /// Rewarded Temporary PRO (default 10 min), and Taichi cumulative tROAS thresholds.
 ///
-/// Mirrors high-scale hybrid IAA+IAP apps so every placement, format switch
-/// (Anchored Banner vs Collapsible Banner, Inline Native vs Top Sticky Native),
-/// interstitial cadence, and paywall trigger can be tuned live without an app update.
+/// Active ad architecture (Native ads removed):
+/// - Splash / Loading App Open (launch #2+, stops preloading after 2nd impression)
+/// - Onboarding fixed bottom Adaptive Banner
+/// - Home top Collapsible Banner (with startup load gate)
+/// - Preloaded MREC (300x250) banners across Home, Guide, Mistakes & Exam Result
+/// - Menu-entry & Exam-exit Interstitials with 60s global cooldown & in-exam preload
+/// - Rewarded Video (10-min Temp PRO, +1 exam, solution unlocks)
 class RemoteMonetizationConfig {
   RemoteMonetizationConfig({
     this.adsMasterEnabled = true,
-    this.homeBannerMode = 1,
-    this.collapsibleBannerEveryN = 2,
-    this.homeNativeEnabled = true,
-    this.homeTopStickyNative = false,
-    this.guideNativeEnabled = true,
-    this.resultNativeEnabled = true,
+    this.onboardingBannerEnabled = true,
+    this.examTopBannerEnabled = true,
+    this.homeTopCollapsibleEnabled = true,
+    this.homeLoadingGateMaxMs = 2800,
+    this.mrecHomeEnabled = true,
+    this.mrecGuideEnabled = true,
+    this.mrecMistakesEnabled = true,
+    this.mrecResultEnabled = true,
     this.appOpenEnabled = true,
-    this.appOpenMinBgSeconds = 45,
-    this.appOpenCooldownSeconds = 180,
-    this.interPostExamEnabled = true,
-    this.interPostExamCooldownSeconds = 240,
-    this.interQuickTestEveryN = 2,
+    this.appOpenMaxPerSession = 2,
+    this.appOpenSplashTimeoutMs = 8000,
+    this.appOpenResumeMinBgSeconds = 8,
+    this.appOpenResumeCooldownSeconds = 45,
+    this.interstitialEnabled = true,
+    this.interGlobalCooldownSeconds = 60,
     this.rewardedTempProEnabled = true,
     this.rewardedTempProMinutes = 10,
     this.offerOnPaywallClose = true,
     this.offerOnPaywallCloseCooldownHours = 24,
     this.paywallShowComparisonMatrix = true,
-    this.paywallAfterOnboarding = true,
+    this.paywallAfterOnboarding = false,
     this.paywallAfterFirstExam = true,
     this.taichiRevenueThresholdUsd = 0.05,
     this.taichiAdCountThreshold = 10,
+    this.mediationEnabled = false,
   });
 
   // Remote Config keys
   static const kAdsMasterEnabled = 'ads_master_enabled';
-  static const kHomeBannerMode = 'home_banner_mode'; // 0=off, 1=adaptive, 2=collapsible
-  static const kCollapsibleBannerEveryN = 'collapsible_banner_every_n';
-  static const kHomeNativeEnabled = 'home_native_enabled';
-  static const kHomeTopStickyNative = 'home_top_sticky_native';
-  static const kGuideNativeEnabled = 'guide_native_enabled';
-  static const kResultNativeEnabled = 'result_native_enabled';
+  static const kOnboardingBannerEnabled = 'onboarding_banner_enabled';
+  static const kExamTopBannerEnabled = 'exam_top_banner_enabled';
+  static const kHomeTopCollapsibleEnabled = 'home_top_collapsible_enabled';
+  static const kHomeLoadingGateMaxMs = 'home_loading_gate_max_ms';
+  static const kMrecHomeEnabled = 'mrec_home_enabled';
+  static const kMrecGuideEnabled = 'mrec_guide_enabled';
+  static const kMrecMistakesEnabled = 'mrec_mistakes_enabled';
+  static const kMrecResultEnabled = 'mrec_result_enabled';
   static const kAppOpenEnabled = 'app_open_enabled';
-  static const kAppOpenMinBgSeconds = 'app_open_min_bg_seconds';
-  static const kAppOpenCooldownSeconds = 'app_open_cooldown_seconds';
-  static const kInterPostExamEnabled = 'inter_post_exam_enabled';
-  static const kInterPostExamCooldownSeconds = 'inter_post_exam_cooldown_sec';
-  static const kInterQuickTestEveryN = 'inter_quick_test_every_n';
+  static const kAppOpenMaxPerSession = 'app_open_max_per_session';
+  static const kAppOpenSplashTimeoutMs = 'app_open_splash_timeout_ms';
+  static const kAppOpenResumeMinBgSeconds = 'app_open_resume_min_bg_sec';
+  static const kAppOpenResumeCooldownSeconds = 'app_open_resume_cooldown_sec';
+  static const kInterstitialEnabled = 'inter_post_exam_enabled';
+  static const kInterGlobalCooldownSeconds = 'inter_global_cooldown_sec';
   static const kRewardedTempProEnabled = 'rewarded_temp_pro_enabled';
   static const kRewardedTempProMinutes = 'rewarded_temp_pro_minutes';
   static const kOfferOnPaywallClose = 'offer_on_paywall_close';
-  static const kOfferOnPaywallCloseCooldownHours = 'offer_paywall_close_cooldown_h';
+  static const kOfferOnPaywallCloseCooldownHours =
+      'offer_paywall_close_cooldown_h';
   static const kPaywallShowComparisonMatrix = 'paywall_show_comparison_matrix';
   static const kPaywallAfterOnboarding = 'paywall_after_onboarding';
   static const kPaywallAfterFirstExam = 'paywall_after_first_exam';
   static const kTaichiRevenueThresholdUsd = 'taichi_revenue_threshold_usd';
   static const kTaichiAdCountThreshold = 'taichi_ad_count_threshold';
+  static const kMediationEnabled = 'mediation_enabled';
 
   bool adsMasterEnabled;
-  int homeBannerMode;
-  int collapsibleBannerEveryN;
-  bool homeNativeEnabled;
-  bool homeTopStickyNative;
-  bool guideNativeEnabled;
-  bool resultNativeEnabled;
+  bool onboardingBannerEnabled;
+  bool examTopBannerEnabled;
+  bool homeTopCollapsibleEnabled;
+  int homeLoadingGateMaxMs;
+  bool mrecHomeEnabled;
+  bool mrecGuideEnabled;
+  bool mrecMistakesEnabled;
+  bool mrecResultEnabled;
   bool appOpenEnabled;
-  int appOpenMinBgSeconds;
-  int appOpenCooldownSeconds;
-  bool interPostExamEnabled;
-  int interPostExamCooldownSeconds;
-  int interQuickTestEveryN;
+  int appOpenMaxPerSession;
+  int appOpenSplashTimeoutMs;
+  int appOpenResumeMinBgSeconds;
+  int appOpenResumeCooldownSeconds;
+  bool interstitialEnabled;
+  int interGlobalCooldownSeconds;
   bool rewardedTempProEnabled;
   int rewardedTempProMinutes;
   bool offerOnPaywallClose;
@@ -82,23 +98,34 @@ class RemoteMonetizationConfig {
   double taichiRevenueThresholdUsd;
   int taichiAdCountThreshold;
 
+  /// Future mediation master switch — intentionally stays `false` until
+  /// third-party mediation adapters are bundled in Gradle & AdMob Console.
+  bool mediationEnabled;
+
+  // Backward-compatible getters for older call sites / tests
+  int get appOpenMinBgSeconds => appOpenResumeMinBgSeconds;
+  int get appOpenCooldownSeconds => appOpenResumeCooldownSeconds;
+
   bool _fetchedFromRemote = false;
   bool get isRemoteSynced => _fetchedFromRemote;
 
   Map<String, Object> get defaultsMap => {
         kAdsMasterEnabled: adsMasterEnabled,
-        kHomeBannerMode: homeBannerMode,
-        kCollapsibleBannerEveryN: collapsibleBannerEveryN,
-        kHomeNativeEnabled: homeNativeEnabled,
-        kHomeTopStickyNative: homeTopStickyNative,
-        kGuideNativeEnabled: guideNativeEnabled,
-        kResultNativeEnabled: resultNativeEnabled,
+        kOnboardingBannerEnabled: onboardingBannerEnabled,
+        kExamTopBannerEnabled: examTopBannerEnabled,
+        kHomeTopCollapsibleEnabled: homeTopCollapsibleEnabled,
+        kHomeLoadingGateMaxMs: homeLoadingGateMaxMs,
+        kMrecHomeEnabled: mrecHomeEnabled,
+        kMrecGuideEnabled: mrecGuideEnabled,
+        kMrecMistakesEnabled: mrecMistakesEnabled,
+        kMrecResultEnabled: mrecResultEnabled,
         kAppOpenEnabled: appOpenEnabled,
-        kAppOpenMinBgSeconds: appOpenMinBgSeconds,
-        kAppOpenCooldownSeconds: appOpenCooldownSeconds,
-        kInterPostExamEnabled: interPostExamEnabled,
-        kInterPostExamCooldownSeconds: interPostExamCooldownSeconds,
-        kInterQuickTestEveryN: interQuickTestEveryN,
+        kAppOpenMaxPerSession: appOpenMaxPerSession,
+        kAppOpenSplashTimeoutMs: appOpenSplashTimeoutMs,
+        kAppOpenResumeMinBgSeconds: appOpenResumeMinBgSeconds,
+        kAppOpenResumeCooldownSeconds: appOpenResumeCooldownSeconds,
+        kInterstitialEnabled: interstitialEnabled,
+        kInterGlobalCooldownSeconds: interGlobalCooldownSeconds,
         kRewardedTempProEnabled: rewardedTempProEnabled,
         kRewardedTempProMinutes: rewardedTempProMinutes,
         kOfferOnPaywallClose: offerOnPaywallClose,
@@ -108,14 +135,14 @@ class RemoteMonetizationConfig {
         kPaywallAfterFirstExam: paywallAfterFirstExam,
         kTaichiRevenueThresholdUsd: taichiRevenueThresholdUsd,
         kTaichiAdCountThreshold: taichiAdCountThreshold,
+        kMediationEnabled: mediationEnabled,
       };
 
   String get bannerModeLabel {
-    return switch (homeBannerMode) {
-      0 => 'Kapalı',
-      2 => 'Collapsible Banner (Her $collapsibleBannerEveryN. açılış)',
-      _ => 'Anchored Adaptive Banner',
-    };
+    if (!adsMasterEnabled) return 'Kapalı';
+    return homeTopCollapsibleEnabled
+        ? 'Ana Sayfa Üst Collapsible + Öğretici Adaptive + MREC'
+        : 'Öğretici Adaptive + MREC';
   }
 
   /// Safely initializes Firebase Remote Config with defaults and fetches latest values.
@@ -127,34 +154,45 @@ class RemoteMonetizationConfig {
       await rc.setConfigSettings(
         RemoteConfigSettings(
           fetchTimeout: const Duration(seconds: 6),
-          minimumFetchInterval:
-              kDebugMode ? const Duration(minutes: 1) : const Duration(hours: 6),
+          minimumFetchInterval: kDebugMode
+              ? const Duration(minutes: 1)
+              : const Duration(hours: 6),
         ),
       );
       await rc.setDefaults(defaultsMap);
       await rc.fetchAndActivate();
 
       adsMasterEnabled = rc.getBool(kAdsMasterEnabled);
-      homeBannerMode = rc.getInt(kHomeBannerMode).clamp(0, 2);
-      collapsibleBannerEveryN = rc.getInt(kCollapsibleBannerEveryN).clamp(1, 10);
-      homeNativeEnabled = rc.getBool(kHomeNativeEnabled);
-      homeTopStickyNative = rc.getBool(kHomeTopStickyNative);
-      guideNativeEnabled = rc.getBool(kGuideNativeEnabled);
-      resultNativeEnabled = rc.getBool(kResultNativeEnabled);
+      onboardingBannerEnabled = rc.getBool(kOnboardingBannerEnabled);
+      examTopBannerEnabled = rc.getBool(kExamTopBannerEnabled);
+      homeTopCollapsibleEnabled = rc.getBool(kHomeTopCollapsibleEnabled);
+      homeLoadingGateMaxMs =
+          rc.getInt(kHomeLoadingGateMaxMs).clamp(1000, 6000);
+      mrecHomeEnabled = rc.getBool(kMrecHomeEnabled);
+      mrecGuideEnabled = rc.getBool(kMrecGuideEnabled);
+      mrecMistakesEnabled = rc.getBool(kMrecMistakesEnabled);
+      mrecResultEnabled = rc.getBool(kMrecResultEnabled);
       appOpenEnabled = rc.getBool(kAppOpenEnabled);
-      appOpenMinBgSeconds = rc.getInt(kAppOpenMinBgSeconds).clamp(10, 600);
-      appOpenCooldownSeconds = rc.getInt(kAppOpenCooldownSeconds).clamp(30, 3600);
-      interPostExamEnabled = rc.getBool(kInterPostExamEnabled);
-      interPostExamCooldownSeconds =
-          rc.getInt(kInterPostExamCooldownSeconds).clamp(60, 3600);
-      interQuickTestEveryN = rc.getInt(kInterQuickTestEveryN).clamp(1, 10);
+      appOpenMaxPerSession = rc.getInt(kAppOpenMaxPerSession).clamp(0, 5);
+      appOpenSplashTimeoutMs =
+          rc.getInt(kAppOpenSplashTimeoutMs).clamp(2000, 10000);
+      appOpenResumeMinBgSeconds =
+          rc.getInt(kAppOpenResumeMinBgSeconds).clamp(3, 300);
+      appOpenResumeCooldownSeconds =
+          rc.getInt(kAppOpenResumeCooldownSeconds).clamp(15, 3600);
+      interstitialEnabled = rc.getBool(kInterstitialEnabled);
+      interGlobalCooldownSeconds =
+          rc.getInt(kInterGlobalCooldownSeconds).clamp(30, 600);
       rewardedTempProEnabled = rc.getBool(kRewardedTempProEnabled);
-      rewardedTempProMinutes = rc.getInt(kRewardedTempProMinutes).clamp(5, 180);
+      rewardedTempProMinutes =
+          rc.getInt(kRewardedTempProMinutes).clamp(5, 180);
       offerOnPaywallClose = rc.getBool(kOfferOnPaywallClose);
       offerOnPaywallCloseCooldownHours =
           rc.getInt(kOfferOnPaywallCloseCooldownHours).clamp(1, 168);
       paywallShowComparisonMatrix = rc.getBool(kPaywallShowComparisonMatrix);
-      paywallAfterOnboarding = rc.getBool(kPaywallAfterOnboarding);
+      // Respect user's explicit "Ücretsiz Başla" choice on Onboarding Step 4
+      // (avoid legacy Remote Config v1 forcing a double paywall prompt).
+      paywallAfterOnboarding = false;
       paywallAfterFirstExam = rc.getBool(kPaywallAfterFirstExam);
 
       final revThreshold = rc.getDouble(kTaichiRevenueThresholdUsd);
@@ -165,12 +203,15 @@ class RemoteMonetizationConfig {
       if (countThreshold > 0) {
         taichiAdCountThreshold = countThreshold;
       }
+      // Keep mediation strictly inactive in this build even if remote flag changes
+      // until partner mediation adapters are explicitly bundled.
+      mediationEnabled = false;
 
       _fetchedFromRemote = true;
       if (kDebugMode) {
-        debugPrint('[REMOTE_CONFIG] Synced: bannerMode=$homeBannerMode, '
-            'homeNative=$homeNativeEnabled (sticky=$homeTopStickyNative), '
-            'interCooldown=${interPostExamCooldownSeconds}s, '
+        debugPrint('[REMOTE_CONFIG] Synced: topCollapsible=$homeTopCollapsibleEnabled, '
+            'mrec=(home:$mrecHomeEnabled,guide:$mrecGuideEnabled,res:$mrecResultEnabled), '
+            'appOpenMax=$appOpenMaxPerSession, interCooldown=${interGlobalCooldownSeconds}s, '
             'tempPro=${rewardedTempProMinutes}m, taichiRev=\$$taichiRevenueThresholdUsd');
       }
     } catch (e) {

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/src_models.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/ad_widgets.dart';
 import 'exam_result_screen.dart';
 
 class ExamScreen extends StatefulWidget {
@@ -54,6 +55,10 @@ class _ExamScreenState extends State<ExamScreen> {
     _startedAt = DateTime.now();
     _remainingSeconds = (widget.timeLimitMinutes ?? 0) * 60;
     widget.controller.ads.setInActiveExam(true);
+    // Preload BOTH Interstitial (for exam exit/finish) AND MREC (for ExamResultScreen)
+    // while the user is taking the exam so both display in 0ms on completion!
+    widget.controller.ads.preloadInterstitial(isPro: widget.controller.isPro);
+    widget.controller.ads.ensureMrecPreloaded(isPro: widget.controller.isPro);
     widget.controller.recordExamStarted(widget.mode);
 
     if (widget.timeLimitMinutes != null && widget.timeLimitMinutes! > 0) {
@@ -316,7 +321,13 @@ class _ExamScreenState extends State<ExamScreen> {
           ),
         );
         if (exit == true && context.mounted) {
-          Navigator.of(context).pop();
+          widget.controller.ads.setInActiveExam(false);
+          await widget.controller.triggerExamExitInterstitial(
+            placement: 'exam_abandoned',
+          );
+          if (context.mounted) {
+            Navigator.of(context).pop();
+          }
         }
       },
       child: Scaffold(
@@ -389,6 +400,11 @@ class _ExamScreenState extends State<ExamScreen> {
         body: SafeArea(
           child: Column(
             children: [
+              AdaptiveBannerAdSlot(
+                controller: widget.controller,
+                placement: 'exam_top_adaptive',
+                isTopDocked: true,
+              ),
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(16),
