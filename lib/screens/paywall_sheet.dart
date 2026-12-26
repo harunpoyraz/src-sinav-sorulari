@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import '../models/src_models.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
-import '../widgets/rewarded_pro_dialogs.dart';
 
 class PaywallSheet extends StatefulWidget {
   const PaywallSheet({
@@ -29,7 +28,6 @@ class PaywallSheet extends StatefulWidget {
     String? headline,
     String? rewardedFallbackLabel,
     Future<bool> Function()? onRewardedFallback,
-    bool allowExitOffer = false,
   }) async {
     await controller.logPaywallViewed(triggerScreen);
     if (!context.mounted) return false;
@@ -45,18 +43,7 @@ class PaywallSheet extends StatefulWidget {
         onRewardedFallback: onRewardedFallback,
       ),
     );
-    final unlocked = result ?? false;
-    if (!unlocked &&
-        allowExitOffer &&
-        context.mounted &&
-        controller.canShowPaywallExitOffer) {
-      final unlockedViaOffer = await RewardedProDialogs.showPaywallExitOffer(
-        context,
-        controller: controller,
-      );
-      return unlockedViaOffer;
-    }
-    return unlocked;
+    return result ?? false;
   }
 
   @override

@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -263,10 +264,24 @@ void main() {
 
     // Scroll to the bottom of ProfileTab
     await tester.scrollUntilVisible(
-      find.text('Resmi Kurum Feragatnamesi'),
+      find.text('Sürüm ${AppController.appVersionLabel}'),
       300,
     );
     expect(find.text('Resmi Kurum Feragatnamesi'), findsOneWidget);
+    expect(
+      find.text('Sürüm ${AppController.appVersionLabel}'),
+      findsOneWidget,
+    );
+
+    // Ensure ProfileTab's displayed version matches pubspec.yaml exactly
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    final match = RegExp(r'^version:\s*([^\s+]+)\+(\d+)', multiLine: true)
+        .firstMatch(pubspec);
+    expect(match, isNotNull);
+    expect(
+      AppController.appVersionLabel,
+      equals('${match!.group(1)} (${match.group(2)})'),
+    );
 
     // Developer ROAS panel & Test PRO button must NOT exist in release mode
     expect(find.text('ROAS & tROAS Analitik Kontrol Paneli'), findsNothing);

@@ -39,6 +39,10 @@ class AppController extends ChangeNotifier {
 
   static const int freeDailyExamLimit = 2;
 
+  /// Visible release version label displayed at the bottom of ProfileTab
+  /// (verified by unit test against `pubspec.yaml`).
+  static const String appVersionLabel = '1.0.9 (11)';
+
   /// Dedicated package marker for Google Play App Access reviewer sessions.
   /// Never logs fake `in_app_purchase` revenue to Firebase / Google Ads tROAS.
   static const String reviewerAccessPackageId = 'google_play_reviewer_access';

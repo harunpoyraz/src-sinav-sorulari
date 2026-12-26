@@ -643,6 +643,17 @@ class ProfileTab extends StatelessWidget {
             ),
           ),
         ],
+        const SizedBox(height: 16),
+        Center(
+          child: Text(
+            'Sürüm ${AppController.appVersionLabel}',
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppTheme.textSecondary(context),
+            ),
+          ),
+        ),
       ],
     );
   }
