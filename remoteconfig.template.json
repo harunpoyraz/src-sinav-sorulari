@@ -141,9 +141,9 @@
         },
         "offer_on_paywall_close": {
           "defaultValue": {
-            "value": "true"
+            "value": "false"
           },
-          "description": "Paywall kapatıldığında 10 dk Geçici PRO Exit-Intent teklifi göster",
+          "description": "Paywall kapatıldığında 10 dk Geçici PRO popup teklifi (kapalı — Ana Sayfa küçük teklif kullanılır)",
           "valueType": "BOOLEAN"
         },
         "offer_paywall_close_cooldown_h": {

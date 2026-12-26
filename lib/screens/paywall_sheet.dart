@@ -29,7 +29,7 @@ class PaywallSheet extends StatefulWidget {
     String? headline,
     String? rewardedFallbackLabel,
     Future<bool> Function()? onRewardedFallback,
-    bool allowExitOffer = true,
+    bool allowExitOffer = false,
   }) async {
     await controller.logPaywallViewed(triggerScreen);
     if (!context.mounted) return false;

@@ -33,7 +33,7 @@ class RemoteMonetizationConfig {
     this.interGlobalCooldownSeconds = 60,
     this.rewardedTempProEnabled = true,
     this.rewardedTempProMinutes = 10,
-    this.offerOnPaywallClose = true,
+    this.offerOnPaywallClose = false,
     this.offerOnPaywallCloseCooldownHours = 24,
     this.paywallShowComparisonMatrix = true,
     this.paywallAfterOnboarding = false,
@@ -186,7 +186,9 @@ class RemoteMonetizationConfig {
       rewardedTempProEnabled = rc.getBool(kRewardedTempProEnabled);
       rewardedTempProMinutes =
           rc.getInt(kRewardedTempProMinutes).clamp(5, 180);
-      offerOnPaywallClose = rc.getBool(kOfferOnPaywallClose);
+      // Keep intrusive paywall exit-intent rewarded popup disabled even if
+      // legacy Remote Config v1 had it enabled.
+      offerOnPaywallClose = false;
       offerOnPaywallCloseCooldownHours =
           rc.getInt(kOfferOnPaywallCloseCooldownHours).clamp(1, 168);
       paywallShowComparisonMatrix = rc.getBool(kPaywallShowComparisonMatrix);

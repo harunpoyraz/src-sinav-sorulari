@@ -862,10 +862,12 @@ void main() {
   });
 
   testWidgets(
-      'Paywall comparison matrix and 10-min Exit-Intent Rewarded PRO downsell work end-to-end',
+      'Paywall comparison matrix renders cleanly and closing Paywall does NOT pop up intrusive rewarded dialog',
       (tester) async {
     SharedPreferences.setMockInitialValues({'onboarding_done': true});
     final config = RemoteMonetizationConfig();
+    expect(config.offerOnPaywallClose, isFalse);
+
     final analytics = RoasAnalyticsService();
     final ads = AdMonetizationService(
       analytics,
@@ -917,26 +919,13 @@ void main() {
     expect(find.text('ÜCRETSİZ'), findsOneWidget);
     expect(find.text('Tamamen Reklamsız Deneyim'), findsOneWidget);
 
-    // Closing paywall triggers the 10-min Exit-Intent Rewarded PRO dialog
+    // Closing paywall dismisses cleanly with NO intrusive rewarded popup
     await tester.tap(find.byIcon(Icons.close_rounded));
     await tester.pumpAndSettle();
 
-    expect(find.text('10 Dakika Reklamsız PRO Dene!'), findsOneWidget);
-    expect(find.text('1 Video İzle → 10 Dk PRO Aç'), findsOneWidget);
-
-    // Accepting the offer grants 10-min Temp PRO & shows celebration dialog
-    await tester.tap(find.text('1 Video İzle → 10 Dk PRO Aç'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Tebrikler! 10 Dk PRO Aktif'), findsOneWidget);
-    expect(controller.isPro, isTrue);
-    expect(controller.isTempProActive, isTrue);
-    expect(controller.hasPermanentPro, isFalse);
-    // 24h cooldown prevents spamming exit-intent offer again
-    expect(controller.canShowPaywallExitOffer, isFalse);
-
-    await tester.tap(find.text('Çalışmaya Başla'));
-    await tester.pumpAndSettle();
+    expect(find.byType(PaywallSheet), findsNothing);
+    expect(find.text('10 Dakika Reklamsız PRO Dene!'), findsNothing);
+    expect(controller.isPro, isFalse);
     controller.dispose();
   });
 
@@ -1060,7 +1049,8 @@ void main() {
     expect(fakeReview.calls, equals(1));
     controller.dispose();
 
-    // 3rd app launch triggers In-App Review cleanly (Launch #1 and #2 stay silent)
+    // 3rd+ app launch makes ExamResultScreen eligible for the polite pre-review prompt
+    // (even on a sub-60 practice test), and declining defers cleanly without burning quota.
     SharedPreferences.setMockInitialValues({
       'onboarding_done': true,
       'app_launch_count': 2, // initialize() increments to 3!
@@ -1085,19 +1075,12 @@ void main() {
     );
     await launchController.initialize();
     expect(launchController.appLaunchCount, equals(3));
-    expect(launchController.shouldRequestInAppReviewOnLaunch(), isTrue);
-    expect(await launchController.maybeRequestInAppReviewOnLaunch(), isTrue);
-    expect(fakeLaunchReview.calls, equals(1));
-    expect(
-      analyticsLaunch.recentLogs.any(
-        (e) =>
-            e.name == 'in_app_review_requested' &&
-            e.params['trigger'] == 'third_launch',
-      ),
-      isTrue,
-    );
-    // Cooldown prevents repeating immediately on 4th launch
-    expect(launchController.shouldRequestInAppReviewOnLaunch(), isFalse);
+    expect(launchController.shouldRequestInAppReview(failedExam), isTrue);
+
+    // Declining "Şimdi Değil" defers for 60 days without firing native In-App Review
+    await launchController.markInAppReviewDeclined();
+    expect(fakeLaunchReview.calls, equals(0));
+    expect(launchController.shouldRequestInAppReview(failedExam), isFalse);
     launchController.dispose();
   });
 

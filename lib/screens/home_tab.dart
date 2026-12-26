@@ -4,6 +4,7 @@ import '../models/src_models.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
 import '../widgets/ad_widgets.dart';
+import '../widgets/rewarded_pro_dialogs.dart';
 import 'exam_screen.dart';
 import 'paywall_sheet.dart';
 
@@ -216,6 +217,7 @@ class HomeTab extends StatelessWidget {
     final trapCount = controller.repository.trapQuestionsFor(src).length;
     final totalPool = controller.activeQuestions.length;
     final dark = AppTheme.isDark(context);
+    final tempProMinutes = controller.remoteConfig.rewardedTempProMinutes;
     final tempRemMinutes =
         (controller.tempProRemaining.inSeconds / 60).ceil().clamp(1, 999);
 
@@ -656,6 +658,51 @@ class HomeTab extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
+            ),
+          ),
+        ],
+        if (!controller.isPro &&
+            controller.ads.isTempProRewardFeatureEnabled) ...[
+          const SizedBox(height: 10),
+          InkWell(
+            onTap: () => RewardedProDialogs.runDirectTempProUnlock(
+              context,
+              controller: controller,
+              placement: 'home_subtle_temp_pro',
+            ),
+            borderRadius: BorderRadius.circular(12),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+              decoration: BoxDecoration(
+                color: AppTheme.cardBg(context),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppTheme.borderColor(context)),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.play_circle_outline_rounded,
+                    size: 16,
+                    color: AppTheme.textSecondary(context),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      '$tempProMinutes dk reklamsız mod (1 kısa video)',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppTheme.textSecondary(context),
+                      ),
+                    ),
+                  ),
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    size: 16,
+                    color: AppTheme.textSecondary(context),
+                  ),
+                ],
               ),
             ),
           ),

@@ -1,7 +1,7 @@
 name: src_sinav_roas
 description: "SRC 1-5 ve Kurye e-Sınav Hazırlık — Flutter Android ROAS MVP"
 publish_to: 'none'
-version: 1.0.7+9
+version: 1.0.8+10
 
 environment:
   sdk: ^3.14.0

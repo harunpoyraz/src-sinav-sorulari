@@ -75,12 +75,6 @@ class _MainShellState extends State<MainShell> with RouteAware {
       }
       await _maybeShowPostOnboardingPaywall();
       await _checkTempProExpired();
-      if (mounted && widget.controller.shouldRequestInAppReviewOnLaunch()) {
-        await Future<void>.delayed(const Duration(milliseconds: 1200));
-        if (mounted && _isMainRouteTop) {
-          await widget.controller.maybeRequestInAppReviewOnLaunch();
-        }
-      }
     });
   }
 
@@ -193,9 +187,8 @@ class _MainShellState extends State<MainShell> with RouteAware {
     });
   }
 
-  Future<void> _onTabSelected(int idx) async {
+  void _onTabSelected(int idx) {
     if (idx == _tabIndex) return;
-    const tabKeys = ['home', 'mistakes', 'guide', 'profile'];
     setState(() {
       _visitedTabs.add(idx);
       if (idx == 2 && _tabIndex != 2) {
@@ -203,9 +196,6 @@ class _MainShellState extends State<MainShell> with RouteAware {
       }
       _tabIndex = idx;
     });
-    await widget.controller.triggerMenuInterstitial(
-      placement: 'menu_tab_${tabKeys[idx]}',
-    );
   }
 
   @override

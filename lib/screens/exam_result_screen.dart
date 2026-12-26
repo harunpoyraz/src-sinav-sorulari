@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/src_models.dart';
@@ -43,9 +44,9 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
       );
       if (!mounted) return;
       if (widget.controller.shouldRequestInAppReview(widget.result)) {
-        await Future<void>.delayed(const Duration(milliseconds: 1000));
+        await Future<void>.delayed(const Duration(milliseconds: 900));
         if (!mounted) return;
-        await widget.controller.maybeRequestInAppReview(widget.result);
+        await _showPreReviewPromptDialog();
         return;
       }
       if (widget.controller.shouldTriggerPostFirstExamPaywall(widget.result)) {
@@ -61,6 +62,64 @@ class _ExamResultScreenState extends State<ExamResultScreen> {
         );
       }
     });
+  }
+
+  Future<void> _showPreReviewPromptDialog() async {
+    final storeName = defaultTargetPlatform == TargetPlatform.iOS
+        ? 'App Store'
+        : 'Google Play';
+    final accepted = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: const Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.star_rounded, color: AppTheme.amber, size: 28),
+                Icon(Icons.star_rounded, color: AppTheme.amber, size: 28),
+                Icon(Icons.star_rounded, color: AppTheme.amber, size: 28),
+                Icon(Icons.star_rounded, color: AppTheme.amber, size: 28),
+                Icon(Icons.star_rounded, color: AppTheme.amber, size: 28),
+              ],
+            ),
+            SizedBox(height: 10),
+            Text(
+              'Bizi Değerlendirmek İster misin?',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+            ),
+          ],
+        ),
+        content: Text(
+          'SRC 1-5 & Kurye Sınav Soruları sınav hazırlığında işine yaradıysa $storeName üzerinden puan vererek bize destek olabilirsin.',
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 13.5, height: 1.45),
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Şimdi Değil'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.emerald,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Evet, Değerlendir'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    if (accepted == true) {
+      await widget.controller.maybeRequestInAppReview(widget.result);
+    } else {
+      await widget.controller.markInAppReviewDeclined();
+    }
   }
 
   Map<String, List<bool>> _topicBreakdown() {

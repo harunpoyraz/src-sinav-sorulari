@@ -503,18 +503,11 @@ class AppController extends ChangeNotifier {
     );
   }
 
-  /// Eligible to trigger native Google Play / App Store In-App Review right
-  /// after a passing exam score (≥60) — capped at 2 total requests and ≥60 days apart.
+  /// Eligible to show the polite "Bizi Değerlendirmek İster misin?" pre-prompt
+  /// on `ExamResultScreen` (after any interstitial closes — zero ad overlap):
+  /// triggers on passing exams (≥60) OR once the user reaches their 3rd+ app launch.
   bool shouldRequestInAppReview(ExamResult result) {
-    if (!result.passed) return false;
-    return _isReviewQuotaEligible();
-  }
-
-  /// Eligible to trigger native In-App Review on the user's 3rd app launch
-  /// (after onboarding is complete), respecting the same 60-day / max-2 guard.
-  bool shouldRequestInAppReviewOnLaunch() {
-    if (!_hasCompletedOnboarding) return false;
-    if (_appLaunchCount < 3) return false;
+    if (!result.passed && _appLaunchCount < 3) return false;
     return _isReviewQuotaEligible();
   }
 
@@ -527,25 +520,19 @@ class AppController extends ChangeNotifier {
     return true;
   }
 
-  Future<bool> maybeRequestInAppReviewOnLaunch() async {
-    if (!shouldRequestInAppReviewOnLaunch()) return false;
-    final shown = await reviewService.requestInAppReview();
-    if (!shown) return false;
+  /// Defers future review prompts for 60 days when the user chooses "Şimdi Değil"
+  /// without wasting Google Play / App Store's strict native In-App Review quota.
+  Future<void> markInAppReviewDeclined() async {
     _lastInAppReviewAt = DateTime.now();
-    _inAppReviewCount += 1;
     await _prefs?.setInt(
       _kInAppReviewRequestedAtMs,
       _lastInAppReviewAt!.millisecondsSinceEpoch,
     );
-    await _prefs?.setInt(_kInAppReviewCount, _inAppReviewCount);
-    analytics.logEvent('in_app_review_requested', {
+    analytics.logEvent('in_app_review_declined', {
       'src_type': _selectedSrcType.key,
-      'trigger': 'third_launch',
       'launch_count': _appLaunchCount,
-      'request_count': _inAppReviewCount,
     });
     await _persistLogs();
-    return true;
   }
 
   Future<bool> maybeRequestInAppReview(ExamResult result) async {
